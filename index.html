@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZKid · Tiếng Anh thiếu nhi</title>
+<meta name="description" content="AZKid – tiếng Anh thiếu nhi 5–9 tuổi tại AZEnglish Nha Trang: nhóm kèm 5 bạn, 90 phút, mạnh phát âm và giao tiếp thực tế, lộ trình Cambridge Starters → IELTS.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AZKid · Tiếng Anh thiếu nhi 5–9 tuổi">
+<meta property="og:description" content="Nhóm kèm 5 bạn · 90 phút · T7 & CN sáng · khai giảng 05/12. Xem lộ trình, lịch học và học phí.">
+<meta property="og:url" content="https://nguyentruongquangtung1994-beep.github.io/azkid/">
+<meta property="og:image" content="https://nguyentruongquangtung1994-beep.github.io/azkid/assets/og-azkid.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ấm, rõ ràng, đáng tin, nói với phụ huynh như một trung tâm chu đáo.
+   IDEA: một bàn học nhỏ 5 chỗ, giáo viên ngồi sát từng bạn; lộ trình là con đường có trạm.
+   PICTURE: 2 bạn nhỏ AZEnglish Kids (ảnh AZ) chuyển động nhẹ, thẻ từ vựng có hình + phiên âm bay quanh, bấm để nghe.
+   COLOUR and TYPE: theme AZIELTS Academy: xanh đêm #0B1424, vàng #B8913A, đỏ AZ cho nút chính; Playfair Display + Be Vietnam Pro.
+   LAYOUT: hero xanh đêm tràn mép, các dải trắng/kem xen kẽ, học phí là khối tối kết trang. */
+:root{color-scheme:light;--navy:#0B1424;--navy2:#14213a;--gold:#B8913A;--gold2:#e7d3a3;--red:#E02020;--ink:#1b2333;--mut:#5b6476;--bg:#fff;--soft:#f6f3ec;--line:#e6e0d2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);color:var(--navy)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.dark{background:var(--navy);color:#fff}.dark h2{color:#fff}
+.lead{font-size:17px;color:var(--mut);max-width:62ch;margin-top:12px}
+.dark .lead{color:#c9cfdb}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#c41818}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn.ghost:hover{border-color:var(--gold)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* thanh trên */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,20,36,.96);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;flex:none}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--red);font-size:15px}
+.logo span{font-family:"Playfair Display",serif;font-size:20px}.logo i{font-style:normal;color:var(--gold)}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;color:#d5dbe6}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px;flex:none}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% 0%,#1d3157 0%,var(--navy) 60%);color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--gold2);background:rgba(184,145,58,.14);border:1px solid rgba(184,145,58,.4);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(36px,5.4vw,58px);margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{font-size:18px;color:#d3d9e4;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;max-width:540px}
+.facts div{border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+.facts b{display:block;font-family:"Playfair Display",serif;font-size:26px;color:#fff;white-space:nowrap}
+.facts span{font-size:13px;color:#aab3c4}
+.stage{position:relative;width:100%;aspect-ratio:.98;max-width:600px;margin:0 auto}
+.stage .glow{position:absolute;left:8%;right:8%;top:8%;bottom:10%;border-radius:50%;background:radial-gradient(circle at 50% 55%,rgba(184,145,58,.38),rgba(184,145,58,.08) 55%,transparent 70%)}
+.stage .floor{position:absolute;left:6%;right:6%;bottom:10%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.kidimg{position:absolute;bottom:13%;height:58%;width:auto;transform-origin:50% 100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.kidimg.boy{left:7%}.kidimg.girl{right:6%}
+.say{position:absolute;background:#fff;color:var(--navy);font-weight:700;font-size:15px;padding:7px 14px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}
+.say::after{content:"";position:absolute;bottom:-7px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+.say.s1{left:3%;top:21%}.say.s1::after{right:22px}
+.say.s2{right:1%;top:22%;background:var(--red);color:#fff}.say.s2::after{left:20px}
+.word{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.97);color:var(--navy);border-radius:18px;padding:6px 14px 6px 6px;box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 -3px 0 rgba(11,20,36,.06);border:0;font:inherit;cursor:pointer;text-align:left}
+.word .ic{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:radial-gradient(circle at 35% 30%,#fff 0,var(--c) 70%)}
+.word .ic img{width:42px;height:42px;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18));transition:transform .25s}
+.word b{display:block;font-size:17px;line-height:1.1;font-weight:700}
+.word i{display:block;font-style:normal;font-size:12.5px;color:#6b7385;font-family:"Charis SIL","Gentium Plus","Times New Roman",serif;line-height:1.3}
+.word em{display:block;font-style:normal;font-size:12px;color:#9a7426;font-weight:600;line-height:1.2}
+.word:hover .ic img,.word.said .ic img{transform:scale(1.15) rotate(-6deg)}
+.word:hover{box-shadow:0 14px 30px rgba(0,0,0,.38),0 0 0 2px var(--gold)}
+.word.said{background:#fff7e3}
+@media(prefers-reduced-motion:no-preference){
+ .kidimg.boy{animation:sway 3.6s ease-in-out infinite}.kidimg.girl{animation:sway 3.6s ease-in-out -1.8s infinite}
+ .say{animation:pop 3.6s ease-in-out infinite}.say.s2{animation-delay:-1.8s}
+ .word{animation:float var(--d,6s) ease-in-out var(--w,0s) infinite}
+}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-1.5deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-5px) rotate(1.2deg)}}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes float{0%,100%{transform:translate(0,0)}33%{transform:translate(6px,-12px)}66%{transform:translate(-5px,-5px)}}
+@media(max-width:600px){.word{padding:4px 10px 4px 4px;gap:7px;border-radius:14px}.word .ic{width:38px;height:38px;border-radius:11px}.word .ic img{width:32px;height:32px}.word b{font-size:14px}.word i{font-size:11px}.word em{font-size:10.5px}.word.hm{display:none}.say{font-size:13px;padding:5px 10px}}
+/* lưới thẻ */
+.grid{display:grid;gap:16px;margin-top:30px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p{color:var(--mut);margin-top:8px}
+.ico{width:44px;height:44px;border-radius:12px;background:#fbf5e6;display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* lớp */
+.cls{border-radius:20px;padding:28px;color:#fff;position:relative;overflow:hidden}
+.cls.a{background:linear-gradient(140deg,#16284a,#0B1424)}.cls.b{background:linear-gradient(140deg,#3b2a10,#1a1408)}
+.cls .age{font-family:"Playfair Display",serif;font-size:44px;color:var(--gold);line-height:1}
+.cls h3{margin:8px 0 6px;font-size:24px}
+.cls ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.cls li{padding-left:22px;position:relative;color:#d9dee8}
+.cls li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:4px}
+/* lịch */
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.day{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.day h3{background:var(--navy);color:#fff;padding:14px 20px;font-size:20px}
+.slot{display:flex;align-items:center;gap:16px;padding:16px 20px;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot b{font-size:22px;font-family:"Playfair Display",serif;white-space:nowrap;color:var(--navy)}
+.slot span{color:var(--mut);font-size:14px}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+/* buổi học */
+.timeline{margin-top:30px;display:grid;gap:0;border-left:2px solid var(--gold2);margin-left:8px}
+.step{position:relative;padding:0 0 22px 28px}
+.step::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.step .m{font-weight:700;color:var(--gold);font-size:14px;white-space:nowrap}
+.step h3{font-family:"Be Vietnam Pro",sans-serif;font-size:17px;font-weight:700;margin:2px 0 4px}
+.step p{color:var(--mut)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+/* lộ trình */
+.agepick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.agepick span{font-weight:600;margin-right:6px}
+.agepick button{min-width:52px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 16px "Be Vietnam Pro";cursor:pointer;color:var(--ink)}
+.agepick button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.road{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:24px;counter-reset:s}
+.stop{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative;transition:.25s}
+.stop .lv{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.stop h3{font-size:18px;margin:4px 0 6px}
+.stop p{font-size:13px;color:var(--mut);line-height:1.45}
+.stop .t{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--navy)}
+.stop.start{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-4px);box-shadow:0 12px 24px rgba(11,20,36,.2)}
+.stop.start p,.stop.start .t{color:#cfd6e2}.stop.start h3{color:#fff}
+.stop.start::after{content:"Con bắt đầu ở đây";position:absolute;top:-11px;left:12px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.stop.past{opacity:.45}
+.verdict{margin-top:20px;padding:16px 20px;background:#fff;border-left:4px solid var(--gold);border-radius:0 12px 12px 0}
+/* học phí */
+.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.fee{border-radius:20px;padding:30px;background:var(--navy2);border:1px solid rgba(255,255,255,.1);position:relative}
+.fee.best{background:linear-gradient(160deg,#2a2210,#14213a);border-color:var(--gold)}
+.fee .rib{position:absolute;top:18px;right:18px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.fee h3{color:#fff;font-size:22px}
+.fee .pr{font-family:"Playfair Display",serif;font-size:clamp(40px,6vw,54px);color:var(--gold);margin:14px 0 2px;white-space:nowrap}
+.fee .pr small{font:500 16px "Be Vietnam Pro";color:#b9c1cf}
+.fee table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.fee td{padding:9px 0;border-top:1px solid rgba(255,255,255,.12);color:#cfd6e2}
+.fee td:last-child{text-align:right;color:#fff;font-weight:600;white-space:nowrap}
+.inc{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.inc div{background:rgba(255,255,255,.05);border-radius:12px;padding:14px 16px;font-size:15px;color:#d6dce6}
+.inc b{color:#fff;display:block;margin-bottom:2px}
+/* đăng ký */
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.s4{padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.s4 i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:12px}
+.s4 p{color:var(--mut);font-size:15px;margin-top:6px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px;max-width:70ch}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.cbox{background:var(--navy2);border-radius:18px;padding:26px;border:1px solid rgba(255,255,255,.1)}
+.cbox p{color:#cfd6e2;margin-top:6px}.cbox b{color:#fff}
+.copy{margin-top:14px}
+footer{background:#070d18;color:#8c95a6;font-size:14px;padding:22px max(5vw,16px);text-align:center}
+@media(max-width:1000px){.road{grid-template-columns:repeat(4,minmax(0,1fr))}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.split,.contact{grid-template-columns:minmax(0,1fr)}.g3,.inc{grid-template-columns:minmax(0,1fr)}.nav{display:none}.top .btn{margin-left:auto}}
+@media(max-width:600px){.g2,.sched,.fees,.steps4{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:22px}.hero p.sub{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><b>AZ</b><span>AZ<i>Kid</i></span></a>
+  <nav class="nav" aria-label="Mục">
+    <a href="#nhom-kem">Nhóm kèm 5 bạn</a><a href="#lop-hoc">Hai lớp</a><a href="#lich-hoc">Lịch học</a><a href="#buoi-hoc">Một buổi học</a><a href="#lo-trinh">Lộ trình</a><a href="#hoc-phi">Học phí</a><a href="#hoi-dap">Hỏi đáp</a>
+  </nav>
+  <a class="btn red" href="#dang-ky">Đăng ký test</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="kick">Khai giảng thứ Bảy 05/12/2026 · Nha Trang</span>
+    <h1>Tiếng Anh thiếu nhi, <em>mỗi lớp chỉ 5 bạn</em></h1>
+    <p class="sub">Giáo viên kèm sát từng con trong 90 phút: sửa phát âm từng âm, cho con nói thật nhiều bằng những tình huống quen thuộc hằng ngày. Dành cho bé từ 5 đến 9 tuổi.</p>
+    <div class="cta"><a class="btn red" href="#dang-ky">Đăng ký test đầu vào</a><a class="btn ghost" href="#hoc-phi">Xem học phí</a></div>
+    <div class="facts">
+      <div><b>5 bạn</b><span>tối đa mỗi lớp</span></div>
+      <div><b>90 phút</b><span>mỗi buổi học</span></div>
+      <div><b>T7 · CN</b><span>2 suất buổi sáng</span></div>
+    </div>
+  </div>
+  <div class="stage" aria-label="Hai bạn nhỏ AZEnglish Kids và các thẻ từ vựng">
+    <div class="glow"></div><div class="floor"></div>
+    <img class="kidimg boy" src="assets/ban-nam.webp" alt="Bạn nam AZEnglish Kids vẫy tay chào" width="412" height="560">
+    <img class="kidimg girl" src="assets/ban-nu.webp" alt="Bạn nữ AZEnglish Kids giơ ngón cái" width="421" height="560">
+    <span class="say s1">Hello!</span><span class="say s2">Let's speak!</span>
+    <button type="button" class="word" data-w="apple" style="left:0;top:3%;--d:6.5s;--w:0s" aria-label="Nghe từ apple"><span class="ic" style="--c:#ffe4e4"><img src="assets/tu-vung/apple.webp" alt="" width="64" height="64"></span><span><b>apple</b><i>/ˈæp.əl/</i><em>quả táo</em></span></button>
+    <button type="button" class="word" data-w="star" style="right:0;top:3%;--d:7s;--w:-2s" aria-label="Nghe từ star"><span class="ic" style="--c:#fff6cc"><img src="assets/tu-vung/star.webp" alt="" width="64" height="64"></span><span><b>star</b><i>/stɑːr/</i><em>ngôi sao</em></span></button>
+    <button type="button" class="word hm" data-w="cat" style="left:calc(50% - 70px);top:0;--d:6s;--w:-1s" aria-label="Nghe từ cat"><span class="ic" style="--c:#fff0d6"><img src="assets/tu-vung/cat.webp" alt="" width="64" height="64"></span><span><b>cat</b><i>/kæt/</i><em>con mèo</em></span></button>
+    <button type="button" class="word" data-w="ball" style="left:0;top:87%;--d:7.2s;--w:-2.5s" aria-label="Nghe từ ball"><span class="ic" style="--c:#e8ecf7"><img src="assets/tu-vung/ball.webp" alt="" width="64" height="64"></span><span><b>ball</b><i>/bɑːl/</i><em>quả bóng</em></span></button>
+    <button type="button" class="word" data-w="fish" style="right:0;top:87%;--d:6.2s;--w:-1.5s" aria-label="Nghe từ fish"><span class="ic" style="--c:#ddf2ff"><img src="assets/tu-vung/fish.webp" alt="" width="64" height="64"></span><span><b>fish</b><i>/fɪʃ/</i><em>con cá</em></span></button>
+    <button type="button" class="word hm" data-w="dog" style="left:calc(50% - 68px);top:90%;--d:7.8s;--w:-5s" aria-label="Nghe từ dog"><span class="ic" style="--c:#f6e8dc"><img src="assets/tu-vung/dog.webp" alt="" width="64" height="64"></span><span><b>dog</b><i>/dɑːɡ/</i><em>con chó</em></span></button>
+  </div>
+</div></section>
+
+<section class="band" id="nhom-kem"><div class="wrap">
+  <h2>Vì sao chỉ 5 bạn một lớp</h2>
+  <p class="lead">Lớp đông, mỗi con chỉ được nói vài câu mỗi buổi. Ở nhóm kèm 5 bạn, giáo viên nghe được từng con, sửa ngay khi con nói sai, và con nói nhiều hơn hẳn.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Phát âm chuẩn từ đầu</h3><p>Học phonics: nhìn chữ đọc ra âm. Giáo viên nghe và sửa từng âm của từng con mỗi buổi, nhất là những âm người Việt hay sai như /θ/, /ʃ/, âm cuối /s/, /t/.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></div><h3>Giao tiếp như đời thật</h3><p>Chào hỏi, giới thiệu bản thân, nói về gia đình, đồ chơi, món ăn, trường lớp. Con nói theo cặp, đóng vai, kể chuyện, không học thuộc lòng câu mẫu rời rạc.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M17 4l2 2 3-3"/></svg></div><h3>Theo dõi riêng từng con</h3><p>Giáo viên ghi nhận bé nào còn rụt rè, phát âm còn yếu, chưa theo kịp, rồi báo phụ huynh để cùng hỗ trợ. Con được chú ý, không bị lẫn trong lớp đông.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="lop-hoc"><div class="wrap">
+  <h2>Hai lớp theo độ tuổi</h2>
+  <p class="lead">Bé được làm bài test đầu vào miễn phí trước khi xếp lớp. Bé 7 tuổi vào lớp nào là do kết quả test, không chỉ dựa vào tuổi.</p>
+  <div class="grid g2">
+    <div class="cls a"><div class="age">5 – 7 tuổi</div><h3>Lớp làm quen</h3><span class="tag">Chặng Làm quen · 6 tháng · Everybody Up 1 + Phonics + Wordlist</span>
+      <ul><li>Làm quen âm và chữ cái, nghe chữ đọc ra âm</li><li>Từ vựng gần gũi: đồ dùng học tập, màu sắc, số đếm, gia đình, đồ ăn, con vật</li><li>Mẫu câu ngắn: What is it? · How old are you? · I like… · I can…</li><li>Học thuộc danh sách từ (wordlist) theo chủ đề qua bài hát, trò chơi, thẻ hình</li></ul></div>
+    <div class="cls b"><div class="age">7 – 9 tuổi</div><h3>Lớp phát triển</h3><span class="tag">Chặng Phát triển · 6 tháng · Everybody Up 2 + Get Ready for Starters</span>
+      <ul><li>Cảm xúc, nghề nghiệp, quần áo, thời gian biểu, môn học</li><li>Nói câu dài hơn, hỏi đáp hai chiều, kể việc đang làm và thói quen hằng ngày</li><li>Bắt đầu đọc đoạn ngắn và viết câu đơn</li><li>Làm quen dạng bài thi Cambridge Starters</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="lich-hoc"><div class="wrap">
+  <h2>Lịch học cuối tuần</h2>
+  <p class="lead">Học buổi sáng thứ Bảy và Chủ nhật, không trùng giờ học ở trường. Mỗi tuần 2 buổi, mỗi buổi 90 phút.</p>
+  <div class="sched">
+    <div class="day"><h3>Thứ Bảy</h3><div class="slot"><b>7h30 – 9h00</b><span>Suất 1</span></div><div class="slot"><b>9h00 – 10h30</b><span>Suất 2</span></div></div>
+    <div class="day"><h3>Chủ nhật</h3><div class="slot"><b>7h30 – 9h00</b><span>Suất 1</span></div><div class="slot"><b>9h00 – 10h30</b><span>Suất 2</span></div></div>
+  </div>
+  <p class="note">Đây là các suất đang mở; trung tâm sẽ mở thêm suất khi có thêm lớp. Mỗi suất tối đa 5 bạn. Trung tâm xếp lớp 5–7 tuổi và 7–9 tuổi vào từng suất sau khi có danh sách test; phụ huynh được báo suất của con trước ngày học đầu tiên.</p>
+</div></section>
+
+<section class="band soft" id="buoi-hoc"><div class="wrap split">
+  <div>
+    <h2>Một buổi học 90 phút</h2>
+    <p class="lead">Con nói nhiều nhất có thể. Giáo viên đi tới từng bạn để nghe và sửa ngay trong lớp.</p>
+    <div class="card" style="margin-top:26px">
+      <h3>Sau mỗi buổi, phụ huynh nhận</h3>
+      <p>Ảnh hoạt động của lớp, nội dung đã học, bài tập về nhà gửi vào nhóm Zalo. Bài về nhà gồm sách bài tập, bài luyện online, và một video ngắn con tự nói để giáo viên nghe chữa.</p>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="step"><span class="m">10 phút</span><h3>Khởi động</h3><p>Bài hát, trò chơi vận động, chào hỏi bằng tiếng Anh.</p></div>
+    <div class="step"><span class="m">15 phút</span><h3>Phát âm và phonics</h3><p>Âm mới của buổi, nghe và nói theo, giáo viên sửa từng bạn.</p></div>
+    <div class="step"><span class="m">25 phút</span><h3>Từ vựng và mẫu câu</h3><p>Học qua thẻ hình, đồ vật thật, câu chuyện trong sách.</p></div>
+    <div class="step"><span class="m">25 phút</span><h3>Nói theo cặp, theo nhóm</h3><p>Đóng vai, hỏi đáp, trò chơi giao tiếp với tình huống quen thuộc.</p></div>
+    <div class="step"><span class="m">15 phút</span><h3>Mỗi bạn tự nói và tổng kết</h3><p>Từng con nói trước lớp, nhận lời khen và một điều cần sửa, dặn bài về nhà.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="lo-trinh"><div class="wrap">
+  <h2>Lộ trình từ 5 tuổi đến IELTS</h2>
+  <p class="lead">Lộ trình chuẩn hoá 7 chặng theo các bậc thi Cambridge dành cho thiếu nhi (Starters → Movers → Flyers → KET/PET), rồi nối thẳng sang IELTS tại AZEnglish. Chọn tuổi của con để xem con bắt đầu từ đâu.</p>
+  <div class="agepick" id="ages"><span>Con mấy tuổi?</span></div>
+  <div class="road" id="road"></div>
+  <div class="verdict" id="verdict"></div>
+  <p class="note">Thời gian mỗi chặng là ước tính, tuỳ tốc độ của từng con và kết quả kiểm tra định kỳ.</p>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+  <h2>Phụ huynh luôn biết con đang ở đâu</h2>
+  <div class="grid g3">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>Kiểm tra thường xuyên</h3><p>Ôn tập và bài kiểm tra nhỏ sau mỗi 2 unit, kiểm tra giữa kỳ và cuối kỳ, cuối khoá làm đề thi thử Cambridge.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg></div><h3>Báo cáo 4 kỹ năng</h3><p>Giữa kỳ và cuối kỳ: điểm và nhận xét Nghe, Nói, Đọc, Viết, cùng tính cách học tập: tự tin, hợp tác, chủ động.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2M3 11h18"/></svg></div><h3>Đón trả an toàn</h3><p>Mỗi phụ huynh có thẻ đón riêng. Bé chỉ được trả khi có thẻ, nhờ người đón hộ phải báo trước. Bé không ra khỏi cửa khi phụ huynh chưa đến.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="hoc-phi"><div class="wrap">
+  <h2>Học phí</h2>
+  <p class="lead">Nhóm kèm 5 bạn, 90 phút mỗi buổi, 2 buổi mỗi tuần. Đóng theo khoá 3 tháng được giảm còn 200.000đ một buổi.</p>
+  <div class="fees">
+    <div class="fee"><h3>Đóng theo tháng</h3><div class="pr">225.000đ <small>/ buổi</small></div>
+      <table><tr><td>Một tháng (khoảng 8 buổi)</td><td>1.800.000đ</td></tr><tr><td>Ba tháng nếu đóng từng tháng (24 buổi)</td><td>5.400.000đ</td></tr></table></div>
+    <div class="fee best"><span class="rib">Tiết kiệm 600.000đ</span><h3>Đóng theo khoá 3 tháng</h3><div class="pr">200.000đ <small>/ buổi</small></div>
+      <table><tr><td>Một khoá 3 tháng (24 buổi)</td><td>4.800.000đ</td></tr><tr><td>Tính ra mỗi tháng</td><td>1.600.000đ</td></tr></table></div>
+  </div>
+  <p class="note" style="color:#aab3c4">Số buổi mỗi tháng tính theo lịch thực tế (2 buổi mỗi tuần), học phí tính theo số buổi học.</p>
+  <div class="inc">
+    <div><b>Kèm sát từng con</b>Tối đa 5 bạn, giáo viên sửa phát âm từng bạn mỗi buổi.</div>
+    <div><b>Test đầu vào miễn phí</b>Đánh giá trình độ trước khi xếp lớp, tư vấn lộ trình riêng.</div>
+    <div><b>Báo cáo định kỳ</b>Bài và ảnh sau mỗi buổi, báo cáo 4 kỹ năng giữa và cuối kỳ.</div>
+  </div>
+  <div class="cta"><a class="btn red" href="#dang-ky">Giữ chỗ cho con</a></div>
+</div></section>
+
+<section class="band" id="dang-ky"><div class="wrap">
+  <h2>Đăng ký trong 4 bước</h2>
+  <div class="steps4">
+    <div class="s4"><i>1</i><h3>Nhắn Zalo</h3><p>Gửi tên, tuổi của con và lịch phụ huynh tiện đưa con đi test.</p></div>
+    <div class="s4"><i>2</i><h3>Test đầu vào</h3><p>Con làm bài test ngắn với giáo viên tại trung tâm, phụ huynh ngồi chờ ở khu tiếp đón.</p></div>
+    <div class="s4"><i>3</i><h3>Nhận tư vấn</h3><p>Giải thích kết quả 4 kỹ năng, lộ trình, lớp và suất học phù hợp.</p></div>
+    <div class="s4"><i>4</i><h3>Vào lớp</h3><p>Nhận lịch học, thẻ đón và được thêm vào nhóm Zalo của lớp.</p></div>
+  </div>
+  <div class="contact" style="margin-top:34px">
+    <div>
+      <h3 style="font-size:26px;color:var(--navy)">Lớp chỉ có 5 chỗ mỗi suất</h3>
+      <p class="lead">Nhắn Zalo để đặt lịch test và giữ suất học cho con trước ngày khai giảng.</p>
+    </div>
+    <div class="cbox dark">
+      <p><b>Zalo AZEnglish:</b> 0971 882 096</p>
+      <p><b>Địa chỉ:</b> 100 Hà Thanh, Nha Trang</p>
+      <div class="cta" style="margin-top:16px"><a class="btn red" href="https://zalo.me/0971882096">Mở Zalo</a><button class="btn ghost" id="cp" type="button">Chép số điện thoại</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band soft" id="hoi-dap"><div class="wrap">
+  <h2>Phụ huynh hay hỏi</h2>
+  <div style="margin-top:20px">
+    <details><summary>Con chưa biết gì về tiếng Anh có học được không?</summary><p>Được. Lớp 5–7 tuổi bắt đầu từ âm và chữ cái. Bài test đầu vào giúp giáo viên biết con đang ở đâu để xếp đúng lớp.</p></details>
+    <details><summary>Con 7 tuổi thì vào lớp nào?</summary><p>Tuỳ kết quả test. Bé đã quen chữ cái và nói được câu ngắn sẽ vào lớp 7–9 tuổi; bé mới bắt đầu vào lớp 5–7 tuổi để chắc nền phát âm.</p></details>
+    <details><summary>Vì sao học nhóm 5 bạn mà không học 1 kèm 1?</summary><p>Trẻ học ngôn ngữ tốt nhất khi được nói với bạn bè. Nhóm 5 bạn vẫn đủ nhỏ để giáo viên sửa từng con, đồng thời có bạn để đóng vai, hỏi đáp và thi đua.</p></details>
+    <details><summary>Con nghỉ một buổi thì sao?</summary><p>Giáo viên gửi nội dung bài, video và bài tập của buổi đó vào nhóm lớp, trung tâm nhắn riêng phụ huynh và theo dõi để con bắt kịp ở buổi sau.</p></details>
+    <details><summary>Đóng khoá 3 tháng được lợi gì?</summary><p>Học phí còn 200.000đ một buổi thay vì 225.000đ. Với 24 buổi, phụ huynh tiết kiệm 600.000đ.</p></details>
+    <details><summary>Học xong các bậc Cambridge thì học tiếp gì?</summary><p>Sau KET và PET, con chuyển sang lộ trình IELTS tại AZEnglish với nền phát âm và giao tiếp đã vững từ nhỏ.</p></details>
+  </div>
+</div></section>
+
+<footer>AZKid · chương trình tiếng Anh thiếu nhi của AZEnglish · Nha Trang</footer>
+
+<script>
+{
+const ST=[
+ {lv:"Pre-A1",n:"Làm quen",a:[5,6],d:"Everybody Up 1 + Phonics + Wordlist",t:"6 tháng"},
+ {lv:"Pre-A1",n:"Phát triển",a:[7,8,9],d:"Everybody Up 2 + Get Ready for Starters",t:"6 tháng"},
+ {lv:"Pre-A1",n:"Starters & Đề",a:[],d:"Fun for Starters + luyện đề 1–3",t:"3 tháng"},
+ {lv:"A1",n:"Movers",a:[],d:"Everybody Up 3–4 + Fun for Movers + luyện đề",t:"12 tháng"},
+ {lv:"A2",n:"Flyers",a:[],d:"Everybody Up 5 + Fun for Flyers + luyện đề",t:"9 tháng"},
+ {lv:"A2 – B1",n:"KET / PET",a:[],d:"Complete KET – PET + luyện đề",t:"12 tháng"},
+ {lv:"B1+",n:"IELTS",a:[],d:"Lộ trình IELTS chuyên sâu tại AZEnglish",t:"từ khoảng 12 – 13 tuổi"}
+];
+const CLS={5:"lớp 5–7 tuổi",6:"lớp 5–7 tuổi",7:"lớp 7–9 tuổi (hoặc lớp 5–7 tuổi nếu con mới bắt đầu)",8:"lớp 7–9 tuổi",9:"lớp 7–9 tuổi"};
+const ages=document.getElementById('ages'),road=document.getElementById('road'),ver=document.getElementById('verdict');
+ages.insertAdjacentHTML('beforeend',[5,6,7,8,9].map(a=>`<button type="button" data-a="${a}" aria-pressed="false">${a}</button>`).join(''));
+function show(a){
+  const si=Math.max(0,ST.findIndex(s=>s.a.includes(a)));
+  road.innerHTML=ST.map((s,i)=>`<div class="stop${i===si?' start':''}${i<si?' past':''}"><span class="lv">${s.lv}</span><h3>${s.n}</h3><p>${s.d}</p><span class="t">${s.t}</span></div>`).join('');
+  ages.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.a===a)));
+  ver.innerHTML=`<b>Bé ${a} tuổi:</b> dự kiến vào ${CLS[a]}, bắt đầu từ chặng <b>${ST[si].n}</b>. Giáo viên chốt sau bài test đầu vào miễn phí.`;
+  try{localStorage.setItem('azkid-age',a)}catch(e){}
+}
+ages.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.a)});
+let a0=6;try{const v=+localStorage.getItem('azkid-age');if(v>=5&&v<=9)a0=v}catch(e){}
+show(a0);
+document.querySelectorAll('.word').forEach(b=>b.addEventListener('click',()=>{
+  b.classList.add('said');setTimeout(()=>b.classList.remove('said'),900);
+  try{const u=new SpeechSynthesisUtterance(b.dataset.w);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}));
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('0971882096');cp.textContent='Đã chép số'}catch(e){cp.textContent='0971 882 096'}setTimeout(()=>cp.textContent='Chép số điện thoại',2500)});
+}
+</script>
+</body>
+</html>
