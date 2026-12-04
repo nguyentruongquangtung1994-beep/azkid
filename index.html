@@ -121,6 +121,12 @@ a{color:inherit}
 .step h3{font-family:"Be Vietnam Pro",sans-serif;font-size:17px;font-weight:700;margin:2px 0 4px}
 .step p{color:var(--mut)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+/* thông báo lịch test (tự ẩn sau ngày test, xem data-het) */
+.notice{background:linear-gradient(90deg,#B8913A,#d4b06a);color:#0B1424}
+.notice .wrap{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none;text-align:center;font-size:15px;line-height:1.45}
+.notice b{font-weight:700}.notice .tg{background:#0B1424;color:#e7d3a3;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.notice a{color:#fff;background:#E02020;border-radius:10px;padding:6px 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.notice a:focus-visible{outline:3px solid #0B1424;outline-offset:2px}
 /* lộ trình */
 .agepick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
 .agepick span{font-weight:600;margin-right:6px}
@@ -179,6 +185,11 @@ footer{background:#070d18;color:#8c95a6;font-size:14px;padding:22px max(5vw,16px
   </nav>
   <a class="btn red" href="#dang-ky">Đăng ký test</a>
 </div></header>
+<div class="notice" id="thong-bao" data-het="2026-12-05T11:00:00+07:00" role="region" aria-label="Thông báo lịch test"><div class="wrap">
+  <span class="tg">Thông báo</span>
+  <span><b>Test đầu vào miễn phí</b> cho bé 5–9 tuổi · <b>8h00 sáng thứ Bảy 05/12/2026</b> · AZEnglish, <b>100 Hà Thanh</b>, Nha Trang</span>
+  <a href="https://zalo.me/0971882096">Giữ chỗ qua Zalo</a>
+</div></div>
 
 <section class="hero" id="top"><div class="wrap">
   <div>
@@ -327,6 +338,7 @@ footer{background:#070d18;color:#8c95a6;font-size:14px;padding:22px max(5vw,16px
 <footer>AZKid · chương trình tiếng Anh thiếu nhi của AZEnglish · Nha Trang</footer>
 
 <script>
+{const n=document.getElementById('thong-bao');if(n&&Date.now()>Date.parse(n.dataset.het))n.remove();}
 {
 const ST=[
  {lv:"Pre-A1",n:"Làm quen",a:[5,6],d:"Everybody Up 1 + Phonics + Wordlist",t:"6 tháng"},
