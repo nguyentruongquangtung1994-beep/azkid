@@ -126,6 +126,7 @@ a{color:inherit}
 .notice .wrap{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none;text-align:center;font-size:15px;line-height:1.45}
 .notice b{font-weight:700}.notice .tg{background:#0B1424;color:#e7d3a3;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .notice a{color:#fff;background:#E02020;border-radius:10px;padding:6px 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.notice .cd{font-variant-numeric:tabular-nums;font-weight:700;background:rgba(11,20,36,.12);border-radius:8px;padding:2px 10px;white-space:nowrap}
 .notice a:focus-visible{outline:3px solid #0B1424;outline-offset:2px}
 /* lộ trình */
 .agepick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
@@ -188,6 +189,7 @@ footer{background:#070d18;color:#8c95a6;font-size:14px;padding:22px max(5vw,16px
 <div class="notice" id="thong-bao" data-het="2026-12-05T11:00:00+07:00" role="region" aria-label="Thông báo lịch test"><div class="wrap">
   <span class="tg">Thông báo</span>
   <span><b>Test đầu vào miễn phí</b> cho bé 5–9 tuổi · <b>8h00 sáng thứ Bảy 05/12/2026</b> · AZEnglish, <b>100 Hà Thanh</b>, Nha Trang</span>
+  <span class="cd" id="cd" data-at="2026-12-05T08:00:00+07:00" aria-live="off"></span>
   <a href="https://zalo.me/0971882096">Giữ chỗ qua Zalo</a>
 </div></div>
 
@@ -338,7 +340,11 @@ footer{background:#070d18;color:#8c95a6;font-size:14px;padding:22px max(5vw,16px
 <footer>AZKid · chương trình tiếng Anh thiếu nhi của AZEnglish · Nha Trang</footer>
 
 <script>
-{const n=document.getElementById('thong-bao');if(n&&Date.now()>Date.parse(n.dataset.het))n.remove();}
+{const n=document.getElementById('thong-bao');if(n&&Date.now()>Date.parse(n.dataset.het))n.remove();
+ const c=document.getElementById('cd');if(c){const at=Date.parse(c.dataset.at),p=x=>String(x).padStart(2,'0');
+  const tick=()=>{let ms=at-Date.now();if(ms<=0){c.textContent='Đang diễn ra';return}
+   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+   c.textContent='Còn '+(d?d+' ngày ':'')+p(h)+':'+p(m)+':'+p(s);setTimeout(tick,1000-ms%1000)};tick();}}
 {
 const ST=[
  {lv:"Pre-A1",n:"Làm quen",a:[5,6],d:"Everybody Up 1 + Phonics + Wordlist",t:"6 tháng"},
