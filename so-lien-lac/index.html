@@ -7,7 +7,7 @@
 <meta name="description" content="AZKid – tiếng Anh thiếu nhi AZEnglish: game học, sổ liên lạc phụ huynh, điểm danh và nhận xét.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4f1;--card:#fff;--ink:#1d1a17;--soft:#6f6862;--mute:#9a928b;--line:#ebe6df;--line2:#ddd6cd;--tint:#faf8f5;
 --red:#d71a2e;--redd:#b31324;--red2:#fdecee;--green:#15803d;--green2:#e8f6ee;--blue:#1d64b0;--blue2:#e9f1fb;--amber:#b45309;--amber2:#fdf3e3;--violet:#6d3fc0;--violet2:#f1ebfc;
@@ -169,6 +169,48 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--tint);border:1px 
   .card{padding:16px}
   .login{margin:20px auto;padding:26px 20px}
 }
+
+/* ===== THEME AZKID (khớp web AZKid: xanh đêm #0B1424 · vàng #B8913A · đỏ AZ · Playfair + Be Vietnam Pro) ===== */
+:root{--navy:#0B1424;--navy2:#14213a;--gold:#B8913A;--gold2:#e7d3a3;--goldt:#fbf5e6;
+--bg:#f6f3ec;--ink:#1b2333;--soft:#5b6476;--mute:#8a909c;--line:#e6e0d2;--line2:#d9d1bf;--tint:#faf7f0;
+--red:#E02020;--redd:#c41818;--red2:#fdecec;--blue:#14213a;--blue2:#eef1f7;
+--sh:0 1px 2px rgba(11,20,36,.04),0 4px 16px rgba(11,20,36,.06);--sh2:0 2px 4px rgba(11,20,36,.06),0 14px 34px rgba(11,20,36,.12)}
+h1,h2,.sec,.door h2,.login h2,.kid h2,.card h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:0;color:var(--navy)}
+a{color:var(--navy)}
+.top{background:rgba(11,20,36,.96);border-bottom:0;color:#fff}
+.top .in{background:transparent;border:0;border-radius:0;transition:none;box-shadow:none}
+.logo{color:#fff}.logo b{font:700 15px "Be Vietnam Pro";padding-top:0}
+.logo span{font:700 20px "Playfair Display",serif}.logo span i{color:var(--gold)}
+.logo small{color:#aab3c3;font-size:11.5px;margin-top:0}
+.top .btn.ghost{color:#d5dbe6;border:1.5px solid rgba(255,255,255,.28)}.top .btn.ghost:hover{background:rgba(255,255,255,.08);color:#fff;border-color:var(--gold)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.pri{box-shadow:0 1px 2px rgba(224,32,32,.25)}
+.hero{background:radial-gradient(900px 400px at 85% 0%,#1d3157 0%,var(--navy) 62%);color:#fff;border-radius:22px;padding:34px 36px;grid-template-columns:minmax(0,1fr) 260px;margin-top:6px}
+.hero h1{font:700 44px/1.08 "Playfair Display",Georgia,serif;color:#fff}.hero h1 em{color:var(--gold)}
+.hero p{color:#d3d9e4}
+.eyebrow{color:var(--gold2);background:rgba(184,145,58,.14);border:1px solid rgba(184,145,58,.4);padding:5px 12px;border-radius:999px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.kids{display:flex;align-items:flex-end;justify-content:center;gap:0}
+.kids img{width:50%;max-width:130px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.kids img:last-child{margin-left:-10px}
+@media (prefers-reduced-motion:no-preference){.kids img{animation:bob 3.2s ease-in-out infinite}.kids img:last-child{animation-delay:-1.6s}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.door .ic,.login .ic{background:var(--goldt)!important;color:var(--gold)!important}
+.door.g .go,.door.p .go,.door.t .go{color:var(--red)}
+.door:hover{border-color:var(--gold)}
+.tabs button.on{background:var(--navy);color:#fff}
+.stat b{font-family:"Playfair Display",serif;color:var(--navy)}
+.kid .av{background:var(--navy);color:var(--gold);font:700 26px "Playfair Display",serif}
+.ct.now .n{background:var(--navy);border-color:var(--navy);color:var(--gold)}
+.login input:focus,.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,145,58,.18)}
+.chip.b{background:var(--blue2);border-color:#d6dcea;color:var(--navy)}
+.stars,.starpick button.on{color:var(--gold)}
+.seg button.on[data-v="Phép"],.seg button.on[data-v="Không giao"]{background:var(--navy)}
+table.t th{background:var(--tint)}
+.toast{background:var(--navy)}
+.foot{border-top-color:var(--line)}
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr) 104px;padding:20px 18px;border-radius:18px}.hero h1{font-size:30px}.kids img{max-width:62px}
+}
 @media print{.top,.tabs,.btn,.noprint{display:none!important}body{background:#fff}}
 </style>
 </head>
@@ -311,7 +353,7 @@ async function homePage() {
   app.innerHTML = `${demoNote()}
   <div class="hero"><div><span class="eyebrow">AZEnglish · Tiếng Anh thiếu nhi</span><h1>Học tiếng Anh<br><em>vui như chơi game</em></h1>
     <p>Bé ôn bài bằng game, ba mẹ theo dõi việc học của con sau mỗi buổi, giáo viên điểm danh và nhận xét ngay trên một trang.</p></div>
-    <img class="lion" src="lumina.webp" alt="Sư tử Lumina"></div>
+    <div class="kids"><img src="ban-nam.webp" alt="Bạn nam AZEnglish Kids vẫy tay"><img src="ban-nu.webp" alt="Bạn nữ AZEnglish Kids giơ ngón cái"></div></div>
   <div class="doors">
     <a class="door g" href="https://vocab.azenglish.vn/azkid/game/"><span class="ic">${I("game")}</span><div><h2>Chơi game</h2><p>Nghe, nói, đọc theo bài học Pippa &amp; Pop</p></div><span class="go">Vào chơi ${I("arrow")}</span></a>
     <a class="door p" href="#/phu-huynh"><span class="ic">${I("parent")}</span><div><h2>Phụ huynh</h2><p>Bài về nhà, nhận xét, điểm danh, kết quả, xin nghỉ</p></div><span class="go">Nhập mã của con ${I("arrow")}</span></a>
