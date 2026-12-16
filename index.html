@@ -90,6 +90,8 @@ a{color:inherit}
 @media(max-width:600px){.word{padding:4px 10px 4px 4px;gap:7px;border-radius:14px}.word .ic{width:38px;height:38px;border-radius:11px}.word .ic img{width:32px;height:32px}.word b{font-size:14px}.word i{font-size:11px}.word em{font-size:10.5px}.word.hm{display:none}.say{font-size:13px;padding:5px 10px}}
 /* lưới thẻ */
 .grid{display:grid;gap:16px;margin-top:30px}
+.top .sll{margin-left:auto}.top .sll+.btn{margin-left:8px}
+@media(max-width:600px){.top .btn{padding:0 11px;font-size:13px;min-height:36px}.top .sll+.btn{margin-left:6px}}
 .card.lk{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}.card.lk:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(11,20,36,.10);border-color:var(--gold)}.card.lk p{flex:1}.card.lk .go{margin-top:14px;font-weight:700;color:var(--red)}
 
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -206,8 +208,9 @@ footer{background:#070d18;color:#8c95a6;font-size:14px;padding:22px max(5vw,16px
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><b>AZ</b><span>AZ<i>Kid</i></span></a>
   <nav class="nav" aria-label="Mục">
-    <a href="#nhom-kem">Nhóm kèm 5 bạn</a><a href="#lop-hoc">Hai lớp</a><a href="#lich-hoc">Lịch học</a><a href="#buoi-hoc">Một buổi học</a><a href="#lo-trinh">Lộ trình</a><a href="#hoc-phi">Học phí</a><a href="#hoi-dap">Hỏi đáp</a><a href="#dang-hoc">Phụ huynh đang học</a>
+    <a href="#nhom-kem">Nhóm kèm 5 bạn</a><a href="#lop-hoc">Hai lớp</a><a href="#lich-hoc">Lịch học</a><a href="#buoi-hoc">Một buổi học</a><a href="#lo-trinh">Lộ trình</a><a href="#hoc-phi">Học phí</a><a href="#hoi-dap">Hỏi đáp</a>
   </nav>
+  <a class="btn ghost sll" href="so-lien-lac/#/phu-huynh">Sổ liên lạc</a>
   <a class="btn red" href="#dang-ky">Đăng ký test</a>
 </div></header>
 <section class="hero" id="top"><div class="wrap">
