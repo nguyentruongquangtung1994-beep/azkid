@@ -392,14 +392,21 @@ async function phPage() {
 function phLogin(err) {
   app.innerHTML = `${demoNote("ph")}<div class="login card"><div class="ic" style="background:var(--green2);color:var(--green)">${I("parent")}</div><h2>Sổ liên lạc AZKid</h2>
     <p class="muted">Ba mẹ nhập <b>mã phụ huynh</b> gồm 6 ký tự trung tâm đã gửi qua Zalo.</p>
-    <input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="••••••">
+    <input id="code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="••••••">
     <div class="err" id="err">${esc(err || "")}</div>
     <button class="btn pri lg" id="go">Xem việc học của con</button>
-    <p class="note">Chưa có mã? Ba mẹ nhắn giáo viên chủ nhiệm hoặc trung tâm để nhận mã.</p></div>`;
+    <p class="note">Chưa có mã? Ba mẹ nhắn giáo viên chủ nhiệm hoặc trung tâm để nhận mã.</p>
+    <p class="note"><a href="#/giao-vien">Giáo viên / quản lý đăng nhập ở đây ›</a></p></div>`;
   const go = async () => {
-    const c = $("#code").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const raw = $("#code").value.trim();
+    const c = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (c.length < 6) { $("#err").textContent = "Mã gồm 6 ký tự"; return; }
     $("#go").disabled = true; $("#go").innerHTML = `<span class="spin"></span>`;
+    if (c.length > 6) {
+      const g = await api({t: "gv_login", pass: raw});
+      if (g.ok) { LS.set("azk_gv", g.token); location.hash = "#/giao-vien"; return; }
+      $("#err").textContent = "Mã phụ huynh gồm 6 ký tự. Nếu là mật khẩu giáo viên/quản lý thì mật khẩu chưa đúng."; $("#go").disabled = false; $("#go").textContent = "Xem việc học của con"; return;
+    }
     const r = await api({t: "ph_data", code: c});
     if (!r.ok) { $("#err").textContent = r.err; $("#go").disabled = false; $("#go").textContent = "Xem việc học của con"; return; }
     LS.set("azk_ph", c); PH = r; PH.code = c; phRender();
