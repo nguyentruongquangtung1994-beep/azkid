@@ -264,12 +264,12 @@ const NX_CHIPS = ["Con mạnh dạn phát biểu", "Con nói đủ câu rất t�
 /* ---------- gọi máy chủ ---------- */
 let GAS = null;
 function demoInit() {
-  const KEY = "azk_demo_v1";
+  const KEY = "azk_demo_v2";
   GAS = AZGAS(window.__CODE__, {load: () => { try { return JSON.parse(LS.get(KEY)); } catch (e) { return null; } }, save: d => LS.set(KEY, JSON.stringify(d))});
   const m = GAS.mod;
   if (!m.rows_("Học viên").length) {
     m.caiDat();
-    const cd = m.rows_("Cài đặt"); m.writeRow_("Cài đặt", {"Giá trị": "demo"}, cd.find(x => x["Mục"] === "Mật khẩu giáo viên")._r);
+    const cd = m.rows_("Cài đặt"); m.writeRow_("Cài đặt", {"Giá trị": "demo"}, cd.find(x => x["Mục"] === "Mật khẩu giáo viên")._r); m.writeRow_("Cài đặt", {"Mục": "Mật khẩu quản lý", "Giá trị": "quanly"});
     m.writeRow_("Cài đặt", {"Giá trị": "Zalo 09xx xxx xxx"}, cd.find(x => x["Mục"] === "Hotline / Zalo")._r);
     [["sang", "Lớp sáng · Pre-Starters", "Pre-Starters → Starters", "Pippa & Pop 1", "T7 + CN · 8h00–9h30", "Cô Mai"], ["ket", "Lớp chiều · KET", "KET (A2 Key)", "Complete KET", "T7 + CN · 15h30–17h00", "Thầy Nam"]]
       .forEach(([id, ten, chang, gt, lich, gv]) => m.writeRow_("Lớp", {"Mã lớp": id, "Tên lớp": ten, "Chặng": chang, "Giáo trình": gt, "Lịch học": lich, "Phòng": "100 Hà Thanh", "Giáo viên": gv, "Khai giảng": "2026-12-05", "Sĩ số tối đa": 5, "Trạng thái": "Đang học"}));
@@ -293,7 +293,7 @@ async function api(body) {
     return await r.json();
   } catch (e) { return {ok: false, err: "Mất kết nối. Kiểm tra mạng rồi thử lại."}; }
 }
-const demoNote = who => DEMO ? `<div class="demo"><b>Bản xem thử</b> — dữ liệu mẫu, chỉ lưu trên máy này. ${who === "ph" ? "Mã thử: <b>DEMOAZ</b>" : who === "gv" ? "Mật khẩu thử: <b>demo</b>" : ""} <button class="btn sm" onclick="localStorage.removeItem('azk_demo_v1');location.reload()">Làm mới dữ liệu mẫu</button></div>` : "";
+const demoNote = who => DEMO ? `<div class="demo"><b>Bản xem thử</b> — dữ liệu mẫu, chỉ lưu trên máy này. ${who === "ph" ? "Mã thử: <b>DEMOAZ</b>" : who === "gv" ? "Mật khẩu thử: giáo viên <b>demo</b> · quản lý <b>quanly</b>" : ""} <button class="btn sm" onclick="localStorage.removeItem('azk_demo_v2');location.reload()">Làm mới dữ liệu mẫu</button></div>` : "";
 
 /* ---------- định tuyến ---------- */
 window.addEventListener("hashchange", route);
@@ -450,14 +450,17 @@ async function gvPage() {
   GV = r; GV.token = tok; gvLop = gvLop || (r.lop[0] || {}).id; gvDate = gvDate || r.today; gvRender();
 }
 function gvLogin(err) {
-  app.innerHTML = `${demoNote("gv")}<div class="login card"><div class="ic" style="background:var(--blue2);color:var(--blue)">${I("teacher")}</div><h2>Giáo viên AZKid</h2><p class="muted">Đăng nhập bằng mật khẩu giáo viên của trung tâm.</p>
-    <input id="pw" class="pw" type="password" placeholder="Mật khẩu giáo viên" autocomplete="current-password">
+  app.innerHTML = `${demoNote("gv")}<div class="login card"><div class="ic" style="background:var(--blue2);color:var(--blue)">${I("teacher")}</div><h2>Giáo viên AZKid</h2><p class="muted">Đăng nhập bằng mật khẩu giáo viên (hoặc mật khẩu quản lý) của trung tâm.</p>
+    <div style="position:relative"><input id="pw" class="pw" type="password" placeholder="Mật khẩu" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button type="button" class="btn sm ghost" id="eye" style="position:absolute;right:6px;top:50%;transform:translateY(-50%)">Hiện</button></div>
     <div class="err" id="err">${esc(err || "")}</div><button class="btn pri lg" id="go">Đăng nhập</button></div>`;
   const go = async () => {
-    $("#go").disabled = true; const r = await api({t: "gv_login", pass: $("#pw").value});
+    const pw = $("#pw").value.trim(); if (!pw) { $("#err").textContent = "Nhập mật khẩu"; return; }
+    $("#go").disabled = true; const r = await api({t: "gv_login", pass: pw});
     if (!r.ok) { $("#err").textContent = r.err; $("#go").disabled = false; return; }
     LS.set("azk_gv", r.token); gvPage();
   };
+  $("#eye").onclick = () => { const i = $("#pw"), h = i.type === "password"; i.type = h ? "text" : "password"; $("#eye").textContent = h ? "Ẩn" : "Hiện"; };
   $("#go").onclick = go; $("#pw").onkeydown = e => e.key === "Enter" && go(); $("#pw").focus();
 }
 async function gvReload() { const r = await api({t: "gv_all", token: GV.token}); if (r.ok) { r.token = GV.token; GV = r; } else if (r.relogin) { LS.set("azk_gv", null); gvLogin("Phiên đã hết, đăng nhập lại"); return false; } return true; }
@@ -476,12 +479,13 @@ function gvRender() {
   <div class="row between" style="margin:2px 0 4px"><div><div class="small muted">Giáo viên</div><h2 style="font-size:22px">${esc(lopOf(gvLop).ten || "AZKid")}</h2></div>
     <div class="row"><select class="in" id="lopSel" style="width:auto" aria-label="Chọn lớp">${GV.lop.map(l => `<option value="${esc(l.id)}" ${l.id === gvLop ? "selected" : ""}>${esc(l.ten)}</option>`).join("")}</select>
     <button class="btn ghost" id="out" title="Đăng xuất">${I("out")}</button></div></div>
-  <div class="tabs">${[["buoi", "Buổi học"], ["hv", "Học viên"], ["ct", "Chương trình"], ["kq", "Kết quả thi"], ["nghi", "Xin nghỉ" + (pend ? ` <span class="badge">${pend}</span>` : "")], ["bc", "Báo cáo"], ["lop", "Lớp"]]
+  <div class="tabs">${[["buoi", "Buổi học"], ["hv", "Học viên"], ["tv", "Tư vấn" + (tvDue() ? ` <span class="badge">${tvDue()}</span>` : "")], ["ct", "Chương trình"], ["kq", "Kết quả thi"], ["nghi", "Xin nghỉ" + (pend ? ` <span class="badge">${pend}</span>` : "")], ["bc", "Báo cáo"], ["lop", "Lớp"]].concat(GV.admin ? [["hp", "Học phí"]] : [])
     .map(([k, t]) => `<button data-k="${k}" class="${k === gvTab ? "on" : ""}">${t}</button>`).join("")}</div><div id="gvb"></div>`;
   $("#out").onclick = () => { LS.set("azk_gv", null); GV = null; gvLogin(); };
   $("#lopSel").onchange = e => { gvLop = e.target.value; gvRender(); };
   $$(".tabs button").forEach(b => b.onclick = () => { gvTab = b.dataset.k; gvRender(); });
-  ({buoi: gvBuoi, hv: gvHV, ct: gvCT, kq: gvKQ, nghi: gvNghi, bc: gvBC, lop: gvLopTab})[gvTab]($("#gvb"));
+  if (gvTab === "hp" && !GV.admin) gvTab = "buoi";
+  ({buoi: gvBuoi, hv: gvHV, tv: gvTV, ct: gvCT, kq: gvKQ, nghi: gvNghi, bc: gvBC, lop: gvLopTab, hp: gvHP})[gvTab]($("#gvb"));
 }
 function seg(vals, cur, attr) { return `<span class="seg" ${attr}>${vals.map(v => `<button type="button" data-v="${v}" class="${v === cur ? "on" : ""}">${v}</button>`).join("")}</span>`; }
 function gvBuoi(B) {
@@ -537,8 +541,8 @@ function gvHV(B) {
   $$("[data-inv]").forEach(b => b.onclick = () => { const h = GV.hv.find(k => k.id === b.dataset.inv); copy(`Dạ AZKid gửi ba mẹ bé ${h.goi || h.ten} sổ liên lạc online của con 📒\nBa mẹ xem bài về nhà, nhận xét sau mỗi buổi, điểm danh, kết quả thi và xin nghỉ học tại:\n${linkPH()}\nMã phụ huynh của con: ${h.code}\n(Ba mẹ giữ mã riêng, không chia sẻ nhóm chung giúp AZ ạ.)`); });
   $$("[data-ed]").forEach(b => b.onclick = () => hvForm(b.dataset.ed));
 }
-function hvForm(id) {
-  const h = GV.hv.find(k => k.id === id) || {lop: gvLop, trangthai: "Đang học", ngayvao: GV.today};
+function hvForm(id, pre, after) {
+  const h = GV.hv.find(k => k.id === id) || {lop: gvLop, trangthai: "Đang học", ngayvao: GV.today, ...(pre || {})};
   const F = $("#hvf");
   F.innerHTML = `<div class="card"><h3>${id ? "Sửa: " + esc(h.ten) : "Thêm học viên"}</h3>
     <div class="grid3"><div><label class="f">Họ tên *</label><input class="in" id="f_ten" value="${esc(h.ten || "")}"></div><div><label class="f">Tên gọi</label><input class="in" id="f_goi" value="${esc(h.goi || "")}"></div><div><label class="f">Năm sinh</label><input class="in" id="f_namsinh" value="${esc(h.namsinh || "")}"></div>
@@ -557,7 +561,7 @@ function hvForm(id) {
     if ($("#f_newcode") && $("#f_newcode").checked) v.newcode = true;
     if (!v.ten.trim()) return toast("Nhập họ tên");
     $("#f_save").disabled = true; const r = await gvSend({t: "gv_hv", hv: v}, "Đã lưu học viên ✓");
-    if (r) gvRender(); else $("#f_save").disabled = false;
+    if (r) { if (after) await after(r.id); gvRender(); } else $("#f_save").disabled = false;
   };
 }
 function gvCT(B) {
@@ -628,6 +632,101 @@ function gvLopTab(B) {
   B.innerHTML = GV.lop.map(f).join("") + f({});
   $$("[data-save]").forEach(b => b.onclick = async () => { const c = b.closest(".card"), v = Object.fromEntries($$("[data-k]", c).map(i => [i.dataset.k, i.value])); v.ghichu = $("[data-k2]", c).value;
     b.disabled = true; const r = await gvSend({t: "gv_lop", lop: v}, "Đã lưu lớp ✓"); if (r) { gvLop = gvLop || v.id; gvRender(); } else b.disabled = false; });
+}
+/* ---------------- Tư vấn tuyển sinh ---------------- */
+const LEAD_TT = ["Mới", "Đã liên hệ", "Hẹn gặp / kiểm tra", "Đã tư vấn", "Học thử", "Đã đăng ký", "Chưa theo"];
+const LEAD_CL = {"Mới": "r", "Đã liên hệ": "a", "Hẹn gặp / kiểm tra": "b", "Học thử": "b", "Đã đăng ký": "g"};
+const NGUON = ["Facebook", "Zalo", "Người quen giới thiệu", "Phụ huynh AZ giới thiệu", "Đi ngang / biển hiệu", "Học viên AZ cũ", "Khác"];
+const CHANG = ["Pre-Starters", "Starters", "Movers", "Flyers", "KET", "PET"];
+const GOI = [["Tháng (8 buổi × 225.000đ)", 1800000, 1], ["Khoá 3 tháng (24 buổi × 200.000đ)", 4800000, 3], ["Khác", 0, 0]];
+let tvF = "dang";
+const tvOpen = l => !["Đã đăng ký", "Chưa theo"].includes(l.tt);
+const tvDue = () => (GV.lead || []).filter(l => tvOpen(l) && (l.tt === "Mới" || (l.hen && l.hen <= GV.today))).length;
+const money = n => (+n || 0).toLocaleString("vi-VN") + "đ";
+const addMonth = (d, m) => { const x = new Date((d || GV.today) + "T12:00"); x.setMonth(x.getMonth() + m); return x.toISOString().slice(0, 10); };
+function tvText(l) {
+  const L = lopOf(l.lop);
+  return [`Dạ AZKid gửi ba mẹ ${l.goi || l.ten ? "bé " + (l.goi || l.ten) + " " : ""}lộ trình gợi ý ạ 🌟`,
+    `• Chặng bắt đầu: ${l.chang || "Pre-Starters"} (sau bài test đầu vào miễn phí)`,
+    `• Lộ trình Cambridge AZKid: Pre-Starters → Starters → Movers → Flyers → KET → PET → IELTS`,
+    `• Lớp nhóm 5 bạn · 90 phút/buổi · ${L.lich || "Thứ Bảy + Chủ Nhật buổi sáng"}`,
+    `• Học phí: 225.000đ/buổi khi đóng theo tháng (8 buổi = 1.800.000đ) · 200.000đ/buổi khi đóng khoá 3 tháng (24 buổi = 4.800.000đ)`,
+    `• Mỗi buổi con có nhận xét riêng trong sổ liên lạc online, cuối tháng có báo cáo; con luyện ở nhà bằng game lớp học: https://vocab.azenglish.vn/azkid/game/`,
+    `Ba mẹ muốn AZ giữ chỗ cho con thì nhắn lại giúp AZ ạ. Cảm ơn ba mẹ!`].join("\n");
+}
+function gvTV(B) {
+  const all = [...(GV.lead || [])].sort((a, b) => (a.hen || "9").localeCompare(b.hen || "9") || b.id.localeCompare(a.id));
+  const F = {dang: ["Đang chăm sóc", tvOpen], can: ["Cần làm hôm nay", l => tvOpen(l) && (l.tt === "Mới" || (l.hen && l.hen <= GV.today))], dk: ["Đã đăng ký", l => l.tt === "Đã đăng ký"], all: ["Tất cả", () => true]};
+  const L = all.filter(F[tvF][1]), thang = GV.today.slice(0, 7), moi = all.filter(l => (l.ngay || "").startsWith(thang)).length, dk = all.filter(l => l.tt === "Đã đăng ký" && (l.cn || "").startsWith(thang)).length;
+  B.innerHTML = `<div class="card"><div class="row between"><h3>Tư vấn tuyển sinh</h3><button class="btn pri sm" id="tvNew">${I("plus")} Khách mới</button></div>
+    <p class="small muted" style="margin:4px 0 10px">Tháng ${thang.slice(5)}: ${moi} khách mới · ${dk} đăng ký · ${tvDue()} việc cần làm hôm nay</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap">${Object.entries(F).map(([k, [t, f]]) => `<button class="btn sm ${k === tvF ? "pri" : ""}" data-f="${k}">${t} (${all.filter(f).length})</button>`).join("")}</div>
+    <div class="list" style="margin-top:12px">${L.map(l => `<div><div class="row"><b>${esc(l.goi || l.ten || "(chưa có tên bé)")}</b>${l.namsinh ? `<span class="small muted">${esc(l.namsinh)}</span>` : ""}<span class="chip ${LEAD_CL[l.tt] || ""}">${esc(l.tt)}</span>${l.chang ? `<span class="chip">${esc(l.chang)}</span>` : ""}${l.hen ? `<span class="chip ${l.hen <= GV.today ? "r" : "b"}">Hẹn ${vnDate(l.hen)}</span>` : ""}</div>
+      <div class="small">${esc(l.ph || "")} ${l.sdt ? `· <a href="tel:${esc(l.sdt)}">${esc(l.sdt)}</a> · <a href="https://zalo.me/${esc(String(l.sdt).replace(/\D/g, ""))}" target="_blank" rel="noopener">Zalo</a>` : ""} ${l.nguon ? "· " + esc(l.nguon) : ""}</div>
+      ${l.viec ? `<div class="small"><b>Việc tiếp theo:</b> ${esc(l.viec)}</div>` : ""}${l.nhucau ? `<div class="small muted">${esc(l.nhucau)}</div>` : ""}
+      <div class="row" style="margin-top:6px"><button class="btn sm" data-ed="${esc(l.id)}">Mở / ghi chăm sóc</button><button class="btn sm" data-msg="${esc(l.id)}">${I("copy")} Chép tin tư vấn</button>${l.hv ? `<span class="chip g">Đã là học viên ${esc(l.hv)}</span>` : `<button class="btn sm" data-cv="${esc(l.id)}">Chuyển thành học viên</button>`}</div></div>`).join("") || `<p class="muted">${all.length ? "Không có khách trong mục này." : "Chưa có khách. Bấm “Khách mới” khi có phụ huynh hỏi."}</p>`}</div></div><div id="tvf"></div>`;
+  $$("[data-f]").forEach(b => b.onclick = () => { tvF = b.dataset.f; gvRender(); });
+  $("#tvNew").onclick = () => tvForm("");
+  $$("[data-ed]").forEach(b => b.onclick = () => tvForm(b.dataset.ed));
+  $$("[data-msg]").forEach(b => b.onclick = () => copy(tvText(GV.lead.find(l => l.id === b.dataset.msg))));
+  $$("[data-cv]").forEach(b => b.onclick = () => { const l = GV.lead.find(x => x.id === b.dataset.cv);
+    gvTab = "hv"; if (l.lop) gvLop = l.lop; gvRender();
+    hvForm("", {ten: l.ten, goi: l.goi, namsinh: l.namsinh, ph: l.ph, sdt: l.sdt, lop: l.lop || gvLop, trangthai: l.tt === "Học thử" ? "Học thử" : "Đang học", noibo: l.nhucau ? "Nhu cầu khi tư vấn: " + l.nhucau : ""},
+      async id => { await api({t: "gv_lead", token: GV.token, lead: {id: l.id, tt: "Đã đăng ký", hv: id}}); await gvReload(); }); });
+}
+function tvForm(id) {
+  const l = (GV.lead || []).find(x => x.id === id) || {tt: "Mới"}, F = $("#tvf");
+  const inp = (k, t, extra) => `<div><label class="f">${t}</label><input class="in" id="t_${k}" value="${esc(l[k] || "")}" ${extra || ""}></div>`;
+  const sel = (k, t, list) => `<div><label class="f">${t}</label><select class="in" id="t_${k}"><option value="">—</option>${list.map(v => Array.isArray(v) ? v : [v, v]).map(([v, n]) => `<option value="${esc(v)}" ${v === l[k] ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>`;
+  F.innerHTML = `<div class="card"><h3>${id ? "Khách " + esc(l.goi || l.ten || id) : "Khách mới"}</h3>
+    <div class="grid3">${inp("ten", "Tên bé")}${inp("goi", "Tên gọi")}${inp("namsinh", "Năm sinh / tuổi")}${inp("ph", "Phụ huynh")}${inp("sdt", "SĐT / Zalo", 'inputmode="tel"')}${sel("nguon", "Nguồn", NGUON)}
+    ${sel("tt", "Trạng thái", LEAD_TT)}${sel("chang", "Chặng gợi ý", CHANG)}${sel("lop", "Lớp gợi ý", GV.lop.map(x => [x.id, x.ten]))}${inp("hen", "Hẹn liên hệ lại", 'type="date"')}<div style="grid-column:span 2">${inp("viec", "Việc tiếp theo")}</div></div>
+    <label class="f">Nhu cầu / ghi chú</label><textarea class="in" id="t_nhucau">${esc(l.nhucau || "")}</textarea>
+    <label class="f">Ghi chăm sóc mới (tự thêm ngày)</label><input class="in" id="t_moi" placeholder="VD: Gọi lần 2, mẹ hẹn cuối tuần đưa bé đi test">
+    ${l.lichsu ? `<div class="box small" style="margin-top:8px">${nl(l.lichsu)}</div>` : ""}
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="t_save">${I("save")} Lưu</button><button class="btn" id="t_x">Đóng</button>${id ? `<button class="btn sm ghost" id="t_del" style="margin-left:auto">Xoá khách</button>` : ""}</div></div>`;
+  F.scrollIntoView({behavior: "smooth"});
+  $("#t_x").onclick = () => F.innerHTML = "";
+  if ($("#t_del")) $("#t_del").onclick = async e => { if (e.target.dataset.sure !== "1") { e.target.dataset.sure = "1"; e.target.textContent = "Bấm lần nữa để xoá"; return; } if (await gvSend({t: "gv_lead", lead: {id, del: true}}, "Đã xoá khách")) gvRender(); };
+  $("#t_save").onclick = async () => {
+    const v = {id}; ["ten", "goi", "namsinh", "ph", "sdt", "nguon", "tt", "chang", "lop", "hen", "viec", "nhucau"].forEach(k => v[k] = $("#t_" + k).value);
+    const moi = $("#t_moi").value.trim(); v.lichsu = (moi ? vnDate(GV.today) + ": " + moi + (l.lichsu ? "\n" : "") : "") + (l.lichsu || "");
+    if (!v.ten.trim() && !v.ph.trim() && !v.sdt.trim()) return toast("Nhập tên bé, phụ huynh hoặc SĐT");
+    $("#t_save").disabled = true; if (await gvSend({t: "gv_lead", lead: v}, "Đã lưu khách ✓")) gvRender(); else $("#t_save").disabled = false;
+  };
+}
+/* ---------------- Học phí (chỉ quản lý) ---------------- */
+function gvHP(B) {
+  const m = GV.today.slice(0, 7), thu = GV.hp.filter(p => p.ngay.startsWith(m)).reduce((a, p) => a + p.tien, 0);
+  const kids = GV.hv.filter(h => h.trangthai !== "Nghỉ học"), last = id => GV.hp.filter(p => p.hv === id).sort((a, b) => (b.den || "").localeCompare(a.den || ""))[0];
+  const soon = (() => { const x = new Date(GV.today + "T12:00"); x.setDate(x.getDate() + 7); return x.toISOString().slice(0, 10); })();
+  B.innerHTML = `<div class="grid3"><div class="card"><div class="small muted">Thu tháng ${m.slice(5)}</div><div style="font-size:26px;font-weight:800">${money(thu)}</div><div class="small muted">${Math.round(thu / 500000)}% mục tiêu 50 triệu</div></div>
+    <div class="card"><div class="small muted">Chưa đóng / hết hạn</div><div style="font-size:26px;font-weight:800">${kids.filter(h => { const p = last(h.id); return !p || (p.den && p.den < GV.today); }).length}</div></div>
+    <div class="card"><div class="small muted">Sắp hết trong 7 ngày</div><div style="font-size:26px;font-weight:800">${kids.filter(h => { const p = last(h.id); return p && p.den >= GV.today && p.den <= soon; }).length}</div></div></div>
+    <div class="card"><h3>Tình trạng từng bé</h3><div class="scroll"><table class="t" style="margin-top:8px"><tr><th>Bé</th><th>Lớp</th><th>Gói gần nhất</th><th>Hiệu lực đến</th><th></th></tr>
+    ${kids.map(h => { const p = last(h.id), c = !p || (p.den && p.den < GV.today) ? "r" : p.den <= soon ? "a" : "g";
+      return `<tr><td><b>${esc(h.goi || h.ten)}</b></td><td>${esc(lopOf(h.lop).ten || h.lop)}</td><td>${p ? esc(p.goi) + " · " + money(p.tien) : "—"}</td><td><span class="chip ${c}">${p && p.den ? vnDate(p.den) : "Chưa đóng"}</span></td><td><button class="btn sm" data-thu="${esc(h.id)}">Ghi thu</button></td></tr>`; }).join("")}</table></div></div>
+    <div id="hpf"></div>
+    <div class="card"><h3>Lịch sử thu</h3><div class="scroll"><table class="t" style="margin-top:8px"><tr><th>Ngày</th><th>Bé</th><th>Gói</th><th>Số tiền</th><th>Đến</th><th>Người thu</th><th></th></tr>
+    ${[...GV.hp].sort((a, b) => b.ngay.localeCompare(a.ngay)).map(p => `<tr><td>${vnDate(p.ngay)}</td><td>${esc(p.ten)}</td><td>${esc(p.goi)}</td><td>${money(p.tien)}</td><td>${vnDate(p.den)}</td><td>${esc(p.nguoi || "")}</td><td><button class="btn sm ghost" data-xp="${p._r}">Xoá</button></td></tr>`).join("") || `<tr><td colspan="7" class="muted">Chưa có khoản thu.</td></tr>`}</table></div></div>`;
+  $$("[data-thu]").forEach(b => b.onclick = () => hpForm(b.dataset.thu, last(b.dataset.thu)));
+  $$("[data-xp]").forEach(b => b.onclick = async () => { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Chắc chắn?"; return; } if (await gvSend({t: "gv_hp", hp: {del: true, _r: +b.dataset.xp}}, "Đã xoá")) gvRender(); });
+}
+function hpForm(hv, prev) {
+  const h = GV.hv.find(k => k.id === hv), from = prev && prev.den && prev.den > GV.today ? prev.den : GV.today, F = $("#hpf");
+  F.innerHTML = `<div class="card"><h3>Ghi thu học phí · ${esc(h.goi || h.ten)}</h3><div class="grid3">
+    <div><label class="f">Gói</label><select class="in" id="p_goi">${GOI.map((g, i) => `<option value="${i}">${g[0]}</option>`).join("")}</select></div>
+    <div><label class="f">Số tiền</label><input class="in" id="p_tien" inputmode="numeric" value="${GOI[0][1]}"></div>
+    <div><label class="f">Ngày thu</label><input class="in" type="date" id="p_ngay" value="${GV.today}"></div>
+    <div><label class="f">Hiệu lực đến</label><input class="in" type="date" id="p_den" value="${addMonth(from, 1)}"></div>
+    <div><label class="f">Người thu</label><input class="in" id="p_nguoi"></div><div><label class="f">Ghi chú</label><input class="in" id="p_ghichu"></div></div>
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="p_save">${I("save")} Lưu</button><button class="btn" id="p_x">Đóng</button></div></div>`;
+  F.scrollIntoView({behavior: "smooth"});
+  $("#p_goi").onchange = e => { const g = GOI[+e.target.value]; if (g[1]) $("#p_tien").value = g[1]; if (g[2]) $("#p_den").value = addMonth(from, g[2]); };
+  $("#p_x").onclick = () => F.innerHTML = "";
+  $("#p_save").onclick = async () => { $("#p_save").disabled = true;
+    const r = await gvSend({t: "gv_hp", hp: {hv, goi: GOI[+$("#p_goi").value][0], tien: $("#p_tien").value, ngay: $("#p_ngay").value, den: $("#p_den").value, nguoi: $("#p_nguoi").value, ghichu: $("#p_ghichu").value}}, "Đã ghi học phí ✓");
+    if (r) gvRender(); else $("#p_save").disabled = false; };
 }
 route();
 </script>
