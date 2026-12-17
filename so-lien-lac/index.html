@@ -351,8 +351,11 @@ const demoNote = who => DEMO ? `<div class="demo"><b>Bản xem thử</b> — d�
 
 /* ---------- định tuyến ---------- */
 window.addEventListener("hashchange", route);
+let AUTOK = "";
 function route() {
-  const h = location.hash.replace(/^#\/?/, "");
+  let h = location.hash.replace(/^#\/?/, "");
+  const km = h.match(/[?&]k=([^&]+)/);
+  if (km) { AUTOK = decodeURIComponent(km[1]); h = h.replace(/[?&]k=[^&]+/, ""); history.replaceState(null, "", location.pathname + location.search + "#/" + h); LS.set("azk_gv", null); LS.set("azk_ph", null); }
   window.scrollTo(0, 0);
   const th = $("#tHome"); th.innerHTML = I("back") + " Web AZKid";
   if (h.startsWith("phu-huynh")) return phPage();
@@ -385,7 +388,7 @@ async function homePage() {
 let PH = null, phTab = "tong";
 async function phPage() {
   const code = LS.get("azk_ph");
-  if (!code) return phLogin();
+  if (!code || AUTOK) return phLogin();
   app.innerHTML = `${demoNote("ph")}<div class="card muted"><span class="spin"></span> Đang mở sổ liên lạc…</div>`;
   const r = await api({t: "ph_data", code});
   if (!r.ok) { LS.set("azk_ph", null); return phLogin(r.err); }
@@ -429,6 +432,7 @@ function phLogin(err) {
     LS.set("azk_ph", c); PH = r; PH.code = c; phRender();
   };
   $("#eye").remove();
+  if (AUTOK) { $("#code").value = AUTOK; AUTOK = ""; setTimeout(go, 50); }
   $("#go").onclick = go; $("#code").onkeydown = e => e.key === "Enter" && go(); $("#code").oninput = () => { $("#err").textContent = ""; }; $("#code").focus();
 }
 function phCalc(P) {
@@ -556,6 +560,7 @@ function gvLogin(err) {
     LS.set("azk_gv", r.token); gvPage();
   };
   $("#eye").onclick = () => { const i = $("#pw"), h = i.classList.toggle("mask"); $("#eye").textContent = h ? "Hiện" : "Ẩn"; };
+  if (AUTOK) { $("#pw").value = AUTOK; AUTOK = ""; setTimeout(go, 50); }
   $("#go").onclick = go; $("#pw").onkeydown = e => e.key === "Enter" && go(); $("#pw").oninput = () => { $("#err").textContent = ""; }; $("#pw").focus();
 }
 async function gvReload() { const r = await api({t: "gv_all", token: GV.token}); if (r.ok) { r.token = GV.token; GV = r; } else if (r.relogin) { LS.set("azk_gv", null); gvLogin("Phiên đã hết, đăng nhập lại"); return false; } return true; }
