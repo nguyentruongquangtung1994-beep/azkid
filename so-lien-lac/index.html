@@ -436,7 +436,7 @@ function phLogin(err) {
   };
   $("#eye").remove();
   if (AUTOK) { $("#code").value = AUTOK; AUTOK = ""; setTimeout(go, 50); }
-  $("#go").onclick = go; $("#code").onkeydown = e => e.key === "Enter" && go(); $("#code").oninput = () => { $("#err").textContent = ""; }; $("#code").focus();
+  $("#go").onclick = go; $("#code").onkeydown = e => { if (e.key === "Enter") go(); }; $("#code").oninput = () => { $("#err").textContent = ""; }; $("#code").focus();
 }
 function phCalc(P) {
   const dd = P.dd.filter(x => x.dd && x.ngay <= todayStr()), co = dd.filter(x => x.dd === "Có mặt" || x.dd === "Muộn").length;
@@ -564,7 +564,7 @@ function gvLogin(err) {
   };
   $("#eye").onclick = () => { const i = $("#pw"), h = i.classList.toggle("mask"); $("#eye").textContent = h ? "Hiện" : "Ẩn"; };
   if (AUTOK) { $("#pw").value = AUTOK; AUTOK = ""; setTimeout(go, 50); }
-  $("#go").onclick = go; $("#pw").onkeydown = e => e.key === "Enter" && go(); $("#pw").oninput = () => { $("#err").textContent = ""; }; $("#pw").focus();
+  $("#go").onclick = go; $("#pw").onkeydown = e => { if (e.key === "Enter") go(); }; $("#pw").oninput = () => { $("#err").textContent = ""; }; $("#pw").focus();
 }
 async function gvReload() { const r = await api({t: "gv_all", token: GV.token}); if (r.ok) { r.token = GV.token; GV = r; } else if (r.relogin) { LS.set("azk_gv", null); gvLogin("Phiên đã hết, đăng nhập lại"); return false; } return true; }
 async function gvSend(body, okMsg) {
