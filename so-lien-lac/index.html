@@ -654,7 +654,7 @@ function gvHV(B) {
     <div id="hvf"></div>`;
   $$("[data-inv]").forEach(b => b.onclick = () => { const h = GV.hv.find(k => k.id === b.dataset.inv); copy(`Dạ AZKid gửi ba mẹ bé ${h.goi || h.ten} sổ liên lạc online của con 📒\nBa mẹ xem bài về nhà, nhận xét sau mỗi buổi, điểm danh, kết quả thi và xin nghỉ học tại:\n${linkPH()}\nMã phụ huynh của con: ${h.code}\n(Ba mẹ giữ mã riêng, không chia sẻ nhóm chung giúp AZ ạ.)`); });
   $$("[data-ed]").forEach(b => b.onclick = () => hvForm(b.dataset.ed));
-  if ($("#phall")) $("#phall").onclick = () => copy(`Dạ AZKid gửi ba mẹ sổ liên lạc online của các con 📒\nBa mẹ xem nhận xét sau mỗi buổi, bài về nhà, điểm danh, kết quả và xin nghỉ học tại:\n${linkPH()}\nMật khẩu: ${GV.phpw}\nBa mẹ nhập mật khẩu rồi bấm chọn tên con là xem được ạ.`);
+  if ($("#phall")) $("#phall").onclick = () => copy(`Dạ AZKid gửi ba mẹ sổ liên lạc online của các con 📒\nBa mẹ xem nhận xét sau mỗi buổi, bài về nhà, điểm danh, kết quả và xin nghỉ học tại (bấm vào là vào, không cần gõ):\n${linkPH()}?k=${encodeURIComponent(GV.phpw)}\nBa mẹ bấm link rồi chọn tên con là xem được ạ. (Mật khẩu nếu cần gõ tay: ${GV.phpw})`);
 }
 function hvForm(id, pre, after) {
   const h = GV.hv.find(k => k.id === id) || {lop: gvLop, trangthai: "Đang học", ngayvao: GV.today, ...(pre || {})};
