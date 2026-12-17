@@ -357,6 +357,8 @@ function demoInit() {
   }
 }
 async function api(body) { const r = await api0(body); return body && /^ph_(anh|hw|nghi)/.test(body.t) ? PHOUT(r) : r; }
+let WARMED = 0;
+function warm() { if (DEMO || !API || Date.now() - WARMED < 120000) return; WARMED = Date.now(); try { fetch(API, {method: "GET", mode: "no-cors", cache: "no-store"}).catch(() => {}); } catch (e) {} }
 async function api0(body) {
   if (DEMO) { if (!GAS) demoInit(); await new Promise(r => setTimeout(r, 120)); return GAS.call(body); }
   try {
@@ -405,6 +407,7 @@ async function homePage() {
 let PH = null, phTab = "tong";
 function phA() { const v = LS.get("azk_ph") || ""; if (v[0] === "@") { try { const o = JSON.parse(v.slice(1)); return {pass: o.p, hv: o.h, ph: o.s}; } catch (e) { return {code: ""}; } } return {code: v}; }
 async function phPage() {
+  warm();
   const code = LS.get("azk_ph");
   if (!code || AUTOK) return phLogin();
   const c = loadC("ph"), t0 = Date.now();
@@ -415,6 +418,7 @@ async function phPage() {
   if (!c || TOUCHED < t0) rerender(phRender);
 }
 function phLogin(err) {
+  warm();
   app.innerHTML = `${demoNote("ph")}<div class="login card"><div class="ic" style="background:var(--green2);color:var(--green)">${I("parent")}</div><h2>Sổ liên lạc AZKid</h2>
     <p class="muted">Ba mẹ nhập <b>mật khẩu</b> trung tâm đã gửi qua Zalo, rồi chọn tên con.</p>
     <div style="position:relative"><input id="code" class="pw" type="text" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mật khẩu">
@@ -561,6 +565,7 @@ async function phRefresh() { const r = await api({t: "ph_data", ...phA()}); if (
 /* ---------- GIÁO VIÊN ---------- */
 let GV = null, gvTab = "buoi", gvLop = null, gvDate = null;
 async function gvPage() {
+  warm();
   const tok = LS.get("azk_gv");
   if (!tok) return gvLogin();
   const c = loadC("gv"), t0 = Date.now();
@@ -572,6 +577,7 @@ async function gvPage() {
   if (!c || TOUCHED < t0) rerender(gvRender); else toast("Đã cập nhật dữ liệu mới nhất");
 }
 function gvLogin(err) {
+  warm();
   app.innerHTML = `${demoNote("gv")}<div class="login card"><div class="ic" style="background:var(--blue2);color:var(--blue)">${I("teacher")}</div><h2>Giáo viên AZKid</h2><p class="muted">Nhập mật khẩu riêng của bạn (quản lý cấp ở thẻ “Giáo viên &amp; lương”).</p>
     <div style="position:relative"><input id="pw" class="pw mask" type="text" placeholder="Mật khẩu" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
     <button type="button" class="btn sm ghost" id="eye" style="position:absolute;right:6px;top:50%;transform:translateY(-50%)">Hiện</button></div>
