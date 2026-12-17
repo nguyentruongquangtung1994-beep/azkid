@@ -393,14 +393,15 @@ async function phPage() {
 function phLogin(err) {
   app.innerHTML = `${demoNote("ph")}<div class="login card"><div class="ic" style="background:var(--green2);color:var(--green)">${I("parent")}</div><h2>Sổ liên lạc AZKid</h2>
     <p class="muted">Ba mẹ nhập <b>mật khẩu</b> trung tâm đã gửi qua Zalo, rồi chọn tên con.</p>
-    <input id="code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mật khẩu">
+    <div style="position:relative"><input id="code" class="pw" type="password" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mật khẩu">
+    <button type="button" class="btn sm ghost" id="eye" style="position:absolute;right:6px;top:50%;transform:translateY(-50%)">Hiện</button></div>
     <div class="err" id="err">${esc(err || "")}</div>
     <button class="btn pri lg" id="go">Xem việc học của con</button>
     <div id="dsbe"></div>
     <p class="note">Chưa có mật khẩu? Ba mẹ nhắn giáo viên chủ nhiệm hoặc trung tâm.</p>
     <p class="note"><a href="#/giao-vien">Giáo viên / quản lý đăng nhập ở đây ›</a></p></div>`;
   const go = async () => {
-    const raw = $("#code").value.trim();
+    const raw = $("#code").value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").trim();
     const c = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (c.length < 6) { $("#err").textContent = "Mã gồm 6 ký tự"; return; }
     $("#go").disabled = true; $("#go").innerHTML = `<span class="spin"></span>`;
@@ -426,6 +427,7 @@ function phLogin(err) {
     if (!r.ok) { $("#err").textContent = r.err; $("#go").disabled = false; $("#go").textContent = "Xem việc học của con"; return; }
     LS.set("azk_ph", c); PH = r; PH.code = c; phRender();
   };
+  $("#eye").onclick = () => { const i = $("#code"), h = i.type === "password"; i.type = h ? "text" : "password"; $("#eye").textContent = h ? "Ẩn" : "Hiện"; };
   $("#go").onclick = go; $("#code").onkeydown = e => e.key === "Enter" && go(); $("#code").focus();
 }
 function phCalc(P) {
@@ -547,7 +549,7 @@ function gvLogin(err) {
     <button type="button" class="btn sm ghost" id="eye" style="position:absolute;right:6px;top:50%;transform:translateY(-50%)">Hiện</button></div>
     <div class="err" id="err">${esc(err || "")}</div><button class="btn pri lg" id="go">Đăng nhập</button></div>`;
   const go = async () => {
-    const pw = $("#pw").value.trim(); if (!pw) { $("#err").textContent = "Nhập mật khẩu"; return; }
+    const pw = $("#pw").value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").trim(); if (!pw) { $("#err").textContent = "Nhập mật khẩu"; return; }
     $("#go").disabled = true; const r = await api({t: "gv_login", pass: pw});
     if (!r.ok) { $("#err").textContent = r.err; $("#go").disabled = false; return; }
     LS.set("azk_gv", r.token); gvPage();
