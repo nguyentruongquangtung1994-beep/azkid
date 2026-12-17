@@ -299,6 +299,21 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&am
 const nl = s => esc(s).replace(/\n/g, "<br>");
 const app = $("#app");
 const PHOUT = r => { if (r && r.relogin && location.hash.includes("phu-huynh")) { LS.set("azk_ph", null); PH = null; phLogin(r.err); } return r; };
+let TOUCHED = 0;
+document.addEventListener("input", () => { TOUCHED = Date.now(); }, true);
+document.addEventListener("change", () => { TOUCHED = Date.now(); }, true);
+function saveC(kind, d) {
+  try {
+    const key = LS.get(kind === "gv" ? "azk_gv" : "azk_ph"); if (!key) return;
+    let x = d;
+    if (kind === "gv") { x = Object.assign({}, d, {token: "", qlpw: "", gvpw: "", phpw: "", tk: [], log: []}); }
+    LS.set("azk_" + kind + "_c", JSON.stringify({k: key, d: x}));
+  } catch (e) {}
+}
+function loadC(kind) {
+  try { const v = JSON.parse(LS.get("azk_" + kind + "_c") || "null"); return v && v.k === LS.get(kind === "gv" ? "azk_gv" : "azk_ph") ? v.d : null; } catch (e) { return null; }
+}
+function rerender(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
 const LS = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }};
 function toast(m, ms = 2200) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), ms); }
 const todayStr = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
@@ -392,10 +407,12 @@ function phA() { const v = LS.get("azk_ph") || ""; if (v[0] === "@") { try { con
 async function phPage() {
   const code = LS.get("azk_ph");
   if (!code || AUTOK) return phLogin();
-  app.innerHTML = `${demoNote("ph")}<div class="card muted"><span class="spin"></span> Đang mở sổ liên lạc…</div>`;
+  const c = loadC("ph"), t0 = Date.now();
+  if (c) { PH = c; phRender(); } else app.innerHTML = `${demoNote("ph")}<div class="card muted"><span class="spin"></span> Đang mở sổ liên lạc…</div>`;
   const r = await api({t: "ph_data", ...phA()});
-  if (!r.ok) { LS.set("azk_ph", null); return phLogin(r.err); }
-  PH = r; PH.code = r.code || code; phRender();
+  if (!r.ok) { if (c && !r.relogin && !/chưa đúng|không tìm/i.test(r.err || "")) return; LS.set("azk_ph", null); LS.set("azk_ph_c", null); return phLogin(r.err); }
+  r.code = r.code || code; PH = r; saveC("ph", r);
+  if (!c || TOUCHED < t0) rerender(phRender);
 }
 function phLogin(err) {
   app.innerHTML = `${demoNote("ph")}<div class="login card"><div class="ic" style="background:var(--green2);color:var(--green)">${I("parent")}</div><h2>Sổ liên lạc AZKid</h2>
@@ -422,7 +439,7 @@ function phLogin(err) {
           $$("[data-hv]").forEach(x => x.disabled = true); b.innerHTML = `<span class="spin"></span> Đang mở sổ của con…`;
           const r = await api({t: "ph_data", pass: raw, hv: b.dataset.hv});
           if (!r.ok) { $("#err").textContent = r.err; $$("[data-hv]").forEach(x => x.disabled = false); return; }
-          LS.set("azk_ph", "@" + JSON.stringify({p: raw, h: b.dataset.hv, s: r.phien})); PH = r; PH.code = r.code; phRender();
+          LS.set("azk_ph", "@" + JSON.stringify({p: raw, h: b.dataset.hv, s: r.phien})); PH = r; PH.code = r.code; saveC("ph", r); phRender();
         });
         return;
       }
@@ -432,7 +449,7 @@ function phLogin(err) {
     }
     const r = await api({t: "ph_data", code: c});
     if (!r.ok) { $("#err").textContent = r.err; $("#go").disabled = false; $("#go").textContent = "Xem việc học của con"; return; }
-    LS.set("azk_ph", c); PH = r; PH.code = c; phRender();
+    LS.set("azk_ph", c); PH = r; PH.code = c; saveC("ph", r); phRender();
   };
   $("#eye").remove();
   if (AUTOK) { $("#code").value = AUTOK; AUTOK = ""; setTimeout(go, 50); }
@@ -460,7 +477,7 @@ function phRender() {
   <div class="tabs">${[["tong", "Tổng quan"], ["btvn", "Bài về nhà"], ["nx", "Nhận xét"], ["ct", "Chương trình"], ["kq", "Kết quả"], ["nghi", "Xin nghỉ" + (nghiCho ? ` <span class="badge">${nghiCho}</span>` : "")]]
     .map(([k, t]) => `<button data-k="${k}" class="${k === phTab ? "on" : ""}">${t}</button>`).join("")}</div>
   <div id="phb"></div>`;
-  $("#out").onclick = () => { LS.set("azk_ph", null); PH = null; phLogin(); };
+  $("#out").onclick = () => { LS.set("azk_ph", null); LS.set("azk_ph_c", null); PH = null; phLogin(); };
   $$(".tabs button").forEach(b => b.onclick = () => { phTab = b.dataset.k; phRender(); });
   const B = $("#phb"), ddOf = d => P.dd.find(x => x.ngay === d) || {};
   const nk = [...P.nk].sort((a, b) => b.ngay.localeCompare(a.ngay));
@@ -539,17 +556,20 @@ function phRender() {
     };
   }
 }
-async function phRefresh() { const r = await api({t: "ph_data", ...phA()}); if (r.ok) { r.code = r.code || PH.code; PH = r; phRender(); } else if (r.relogin) { LS.set("azk_ph", null); PH = null; phLogin(r.err); } }
+async function phRefresh() { const r = await api({t: "ph_data", ...phA()}); if (r.ok) { r.code = r.code || PH.code; PH = r; saveC("ph", r); phRender(); } else if (r.relogin) { LS.set("azk_ph", null); PH = null; phLogin(r.err); } }
 
 /* ---------- GIÁO VIÊN ---------- */
 let GV = null, gvTab = "buoi", gvLop = null, gvDate = null;
 async function gvPage() {
   const tok = LS.get("azk_gv");
   if (!tok) return gvLogin();
-  app.innerHTML = `${demoNote("gv")}<div class="card muted"><span class="spin"></span> Đang tải dữ liệu lớp…</div>`;
+  const c = loadC("gv"), t0 = Date.now();
+  if (c) { GV = c; GV.token = tok; gvLop = gvLop || (c.lop[0] || {}).id; gvDate = gvDate || c.today; gvRender(); }
+  else app.innerHTML = `${demoNote("gv")}<div class="card muted"><span class="spin"></span> Đang tải dữ liệu lớp…</div>`;
   const r = await api({t: "gv_all", token: tok});
-  if (!r.ok) { LS.set("azk_gv", null); return gvLogin(r.relogin ? "" : r.err); }
-  GV = r; GV.token = tok; gvLop = gvLop || (r.lop[0] || {}).id; gvDate = gvDate || r.today; gvRender();
+  if (!r.ok) { if (c && !r.relogin) return; LS.set("azk_gv", null); LS.set("azk_gv_c", null); return gvLogin(r.relogin ? "" : r.err); }
+  GV = r; GV.token = tok; gvLop = gvLop || (r.lop[0] || {}).id; gvDate = gvDate || r.today; saveC("gv", r);
+  if (!c || TOUCHED < t0) rerender(gvRender); else toast("Đã cập nhật dữ liệu mới nhất");
 }
 function gvLogin(err) {
   app.innerHTML = `${demoNote("gv")}<div class="login card"><div class="ic" style="background:var(--blue2);color:var(--blue)">${I("teacher")}</div><h2>Giáo viên AZKid</h2><p class="muted">Nhập mật khẩu riêng của bạn (quản lý cấp ở thẻ “Giáo viên &amp; lương”).</p>
@@ -566,7 +586,7 @@ function gvLogin(err) {
   if (AUTOK) { $("#pw").value = AUTOK; AUTOK = ""; setTimeout(go, 50); }
   $("#go").onclick = go; $("#pw").onkeydown = e => { if (e.key === "Enter") go(); }; $("#pw").oninput = () => { $("#err").textContent = ""; }; $("#pw").focus();
 }
-async function gvReload() { const r = await api({t: "gv_all", token: GV.token}); if (r.ok) { r.token = GV.token; GV = r; } else if (r.relogin) { LS.set("azk_gv", null); gvLogin("Phiên đã hết, đăng nhập lại"); return false; } return true; }
+async function gvReload() { const r = await api({t: "gv_all", token: GV.token}); if (r.ok) { r.token = GV.token; GV = r; saveC("gv", r); } else if (r.relogin) { LS.set("azk_gv", null); gvLogin("Phiên đã hết, đăng nhập lại"); return false; } return true; }
 async function gvSend(body, okMsg) {
   const r = await api({...body, token: GV.token});
   if (!r.ok) { if (r.relogin) { LS.set("azk_gv", null); gvLogin(r.err); } else toast("⚠️ " + r.err, 3500); return null; }
@@ -595,7 +615,7 @@ function gvRender() {
   ${todoBar()}
   <div class="tabs">${[["buoi", "Buổi học"], ["hv", "Học viên"], ["anh", "Ảnh BTVN" + (anhCho() ? ` <span class="badge">${anhCho()}</span>` : "")], ["tv", "Tư vấn" + (tvDue() ? ` <span class="badge">${tvDue()}</span>` : "")], ["ct", "Chương trình"], ["kq", "Kết quả thi"], ["nghi", "Xin nghỉ" + (pend ? ` <span class="badge">${pend}</span>` : "")], ["bc", "Báo cáo"], ["lop", "Lớp"]].concat(GV.admin ? [["hp", "Học phí"], ["tk", "Giáo viên & lương"]] : [])
     .map(([k, t]) => `<button data-k="${k}" class="${k === gvTab ? "on" : ""}">${t}</button>`).join("")}</div><div id="gvb"></div>`;
-  $("#out").onclick = () => { LS.set("azk_gv", null); GV = null; gvLogin(); };
+  $("#out").onclick = () => { LS.set("azk_gv", null); LS.set("azk_gv_c", null); GV = null; gvLogin(); };
   $("#lopSel").onchange = e => { gvLop = e.target.value; gvRender(); };
   $$(".tabs button").forEach(b => b.onclick = () => { gvTab = b.dataset.k; gvRender(); });
   if ((gvTab === "hp" || gvTab === "tk") && !GV.admin) gvTab = "buoi";
