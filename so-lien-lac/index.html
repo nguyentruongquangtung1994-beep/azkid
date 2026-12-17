@@ -298,6 +298,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const nl = s => esc(s).replace(/\n/g, "<br>");
 const app = $("#app");
+const PHOUT = r => { if (r && r.relogin && location.hash.includes("phu-huynh")) { LS.set("azk_ph", null); PH = null; phLogin(r.err); } return r; };
 const LS = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }};
 function toast(m, ms = 2200) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), ms); }
 const todayStr = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
@@ -340,7 +341,8 @@ function demoInit() {
     m.writeRow_("Kết quả thi", {"Mã HV": "HV001", "Họ tên": "Bé Mẫu An", "Kỳ thi": "Kiểm tra đầu vào · Starters", "Ngày": "2026-12-05", "Tổng": "14", "Thang": "20", "Xếp loại": "Pre-Starters", "Nhận xét": "Nền tốt, cần luyện nói đủ câu."});
   }
 }
-async function api(body) {
+async function api(body) { const r = await api0(body); return body && /^ph_(anh|hw|nghi)/.test(body.t) ? PHOUT(r) : r; }
+async function api0(body) {
   if (DEMO) { if (!GAS) demoInit(); await new Promise(r => setTimeout(r, 120)); return GAS.call(body); }
   try {
     const r = await fetch(API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)});
@@ -386,13 +388,14 @@ async function homePage() {
 
 /* ---------- PHỤ HUYNH ---------- */
 let PH = null, phTab = "tong";
+function phA() { const v = LS.get("azk_ph") || ""; if (v[0] === "@") { try { const o = JSON.parse(v.slice(1)); return {pass: o.p, hv: o.h, ph: o.s}; } catch (e) { return {code: ""}; } } return {code: v}; }
 async function phPage() {
   const code = LS.get("azk_ph");
   if (!code || AUTOK) return phLogin();
   app.innerHTML = `${demoNote("ph")}<div class="card muted"><span class="spin"></span> Đang mở sổ liên lạc…</div>`;
-  const r = await api({t: "ph_data", code});
+  const r = await api({t: "ph_data", ...phA()});
   if (!r.ok) { LS.set("azk_ph", null); return phLogin(r.err); }
-  PH = r; PH.code = code; phRender();
+  PH = r; PH.code = r.code || code; phRender();
 }
 function phLogin(err) {
   app.innerHTML = `${demoNote("ph")}<div class="login card"><div class="ic" style="background:var(--green2);color:var(--green)">${I("parent")}</div><h2>Sổ liên lạc AZKid</h2>
@@ -419,7 +422,7 @@ function phLogin(err) {
           $$("[data-hv]").forEach(x => x.disabled = true); b.innerHTML = `<span class="spin"></span> Đang mở sổ của con…`;
           const r = await api({t: "ph_data", pass: raw, hv: b.dataset.hv});
           if (!r.ok) { $("#err").textContent = r.err; $$("[data-hv]").forEach(x => x.disabled = false); return; }
-          LS.set("azk_ph", r.code); PH = r; PH.code = r.code; phRender();
+          LS.set("azk_ph", "@" + JSON.stringify({p: raw, h: b.dataset.hv, s: r.phien})); PH = r; PH.code = r.code; phRender();
         });
         return;
       }
@@ -448,7 +451,7 @@ function phRender() {
   app.innerHTML = `${demoNote("ph")}
   <div class="card"><div class="kid"><div class="av">${esc((ten || "?")[0])}</div><div style="flex:1;min-width:180px"><h2>${esc(h.ten)}${h.goi && h.goi !== h.ten && !h.ten.includes("(" + h.goi + ")") ? ` <span class="muted" style="font-weight:500;font-size:.8em">(${esc(h.goi)})</span>` : ""}</h2>
     <div class="muted small">${esc(l.ten || h.lop)}${l.lich ? " · " + esc(l.lich) : ""}</div></div>
-    <div class="act"><a class="btn pri" href="https://vocab.azenglish.vn/azkid/game/?ma=${encodeURIComponent(P.code)}">${I("game")} Con chơi game</a><button class="btn ghost" id="out" title="Đăng xuất">${I("out")}</button></div></div></div>
+    <div class="act"><a class="btn pri" href="https://vocab.azenglish.vn/azkid/game/?ma=${encodeURIComponent(P.code)}">${I("game")} Con chơi game</a><button class="btn ghost" id="out">${I("out")} Đăng xuất</button></div></div></div>
   <div class="stats">
     <div class="stat"><small>Chuyên cần</small><b>${c.co}<span> / ${c.buoi} buổi</span></b></div>
     <div class="stat"><small>Bài về nhà</small><b>${c.hwOk}<span> / ${c.hw} bài</span></b></div>
@@ -493,13 +496,13 @@ function phRender() {
     $("#af").onchange = async e => {
       const fs = [...e.target.files].slice(0, 6); if (!fs.length) return;
       toast("Đang gửi " + fs.length + " ảnh…", 6000); let ok = 0;
-      for (const f of fs) { try { const data = await shrink(f); const r = await api({t: "ph_anh", code: P.code, ngay: $("#ab").value, note: $("#an").value, data}); if (r.ok) ok++; else toast(r.err, 3500); } catch (er) { toast("Không đọc được ảnh", 3000); } }
+      for (const f of fs) { try { const data = await shrink(f); const r = await api({t: "ph_anh", ...phA(), ngay: $("#ab").value, note: $("#an").value, data}); if (r.ok) ok++; else toast(r.err, 3500); } catch (er) { toast("Không đọc được ảnh", 3000); } }
       if (ok) { toast("Đã gửi " + ok + " ảnh cho cô ✓"); phRefresh(); }
     };
-    $$("[data-xa]").forEach(b => b.onclick = async () => { b.disabled = true; const r = await api({t: "ph_anh_xem", code: P.code, r: +b.dataset.xa}); b.disabled = false;
+    $$("[data-xa]").forEach(b => b.onclick = async () => { b.disabled = true; const r = await api({t: "ph_anh_xem", ...phA(), r: +b.dataset.xa}); b.disabled = false;
       if (r.ok) $(`[data-img="${b.dataset.xa}"]`).innerHTML = `<img src="${r.src}" alt="Ảnh bài làm" style="max-width:100%;border-radius:12px;margin-top:8px">`; else toast(r.err); });
     $$("[data-hw]").forEach(b => b.onclick = async () => {
-      b.disabled = true; const r = await api({t: "ph_hw", code: P.code, ngay: b.dataset.hw, done: b.dataset.done === "1"});
+      b.disabled = true; const r = await api({t: "ph_hw", ...phA(), ngay: b.dataset.hw, done: b.dataset.done === "1"});
       if (!r.ok) { toast(r.err); b.disabled = false; return; }
       toast(b.dataset.done === "1" ? "Đã báo cô: con làm xong 🎉" : "Đã bỏ đánh dấu"); phRefresh();
     });
@@ -530,13 +533,13 @@ function phRender() {
       <div class="card"><h3>Đơn đã gửi</h3><div class="list" style="margin-top:8px">${P.nghi.length ? [...P.nghi].reverse().map(x => `<div><div class="row"><b>${vnDate(x.ngay)}</b><span class="chip ${x.tt === "Chờ xác nhận" ? "a" : "g"}">${esc(x.tt)}</span></div><div class="small">${esc(x.lydo)}</div>${x.gvnote ? `<div class="box">Cô: ${nl(x.gvnote)}</div>` : ""}</div>`).join("") : `<p class="empty">Chưa có đơn.</p>`}</div></div>`;
     $("#ngo").onclick = async () => {
       const b = $("#ngo"); b.disabled = true;
-      const r = await api({t: "ph_nghi", code: P.code, ngay: $("#nd").value, lydo: $("#nl").value, nguoi: $("#nn").value});
+      const r = await api({t: "ph_nghi", ...phA(), ngay: $("#nd").value, lydo: $("#nl").value, nguoi: $("#nn").value});
       b.disabled = false; if (!r.ok) { $("#nerr").textContent = r.err; return; }
       toast("Đã gửi xin nghỉ. Cô sẽ xác nhận sớm ạ."); phRefresh();
     };
   }
 }
-async function phRefresh() { const r = await api({t: "ph_data", code: PH.code}); if (r.ok) { r.code = PH.code; PH = r; phRender(); } }
+async function phRefresh() { const r = await api({t: "ph_data", ...phA()}); if (r.ok) { r.code = r.code || PH.code; PH = r; phRender(); } else if (r.relogin) { LS.set("azk_ph", null); PH = null; phLogin(r.err); } }
 
 /* ---------- GIÁO VIÊN ---------- */
 let GV = null, gvTab = "buoi", gvLop = null, gvDate = null;
@@ -588,7 +591,7 @@ function gvRender() {
   app.innerHTML = `${demoNote("gv")}
   <div class="row between" style="margin:2px 0 4px"><div><div class="small muted">Giáo viên</div><h2 style="font-size:22px">${esc(lopOf(gvLop).ten || "AZKid")}</h2></div>
     <div class="row"><select class="in" id="lopSel" style="width:auto" aria-label="Chọn lớp">${GV.lop.map(l => `<option value="${esc(l.id)}" ${l.id === gvLop ? "selected" : ""}>${esc(l.ten)}</option>`).join("")}</select>
-    <button class="btn ghost" id="out" title="Đăng xuất">${I("out")}</button></div></div>
+    <button class="btn ghost" id="out">${I("out")} Đăng xuất</button></div></div>
   ${todoBar()}
   <div class="tabs">${[["buoi", "Buổi học"], ["hv", "Học viên"], ["anh", "Ảnh BTVN" + (anhCho() ? ` <span class="badge">${anhCho()}</span>` : "")], ["tv", "Tư vấn" + (tvDue() ? ` <span class="badge">${tvDue()}</span>` : "")], ["ct", "Chương trình"], ["kq", "Kết quả thi"], ["nghi", "Xin nghỉ" + (pend ? ` <span class="badge">${pend}</span>` : "")], ["bc", "Báo cáo"], ["lop", "Lớp"]].concat(GV.admin ? [["hp", "Học phí"], ["tk", "Giáo viên & lương"]] : [])
     .map(([k, t]) => `<button data-k="${k}" class="${k === gvTab ? "on" : ""}">${t}</button>`).join("")}</div><div id="gvb"></div>`;
@@ -864,10 +867,23 @@ function reportHTML(h, month, a, z) {
     ${h.manh ? `<h3 style="color:#0B1424">Con làm tốt</h3><p style="white-space:pre-wrap;margin:4px 0">${esc(h.manh)}</p>` : ""}${h.can ? `<h3 style="color:#0B1424">Tháng sau tập trung</h3><p style="white-space:pre-wrap;margin:4px 0">${esc(h.can)}</p>` : ""}
     <p style="color:#5b6476;font-size:13px;margin-top:18px">Cả khoá: ${z.co}/${z.di} buổi · ${z.ok}/${z.hw} bài về nhà. Xem chi tiết từng buổi ở sổ liên lạc: ${esc(linkPH())}</p></div>`;
 }
+async function bmDo(body, msg) {
+  const r = await api({t: "gv_bm", token: GV.token, ...body});
+  if (!r.ok) { toast("⚠️ " + r.err, 3500); return; }
+  LS.set("azk_gv", r.token); GV.token = r.token; await gvReload(); gvRender(); toast(msg(r), 5000);
+}
 function gvTK(B) {
   const m = (gvDate || GV.today).slice(0, 7), names = [...new Set(GV.tk.map(a => a.ten).concat(GV.nk.filter(x => x.ngay.startsWith(m) && x.gv).map(x => x.gv)))];
   const cong = n => GV.nk.filter(x => x.ngay.startsWith(m) && x.gv === n), luong = n => (GV.tk.find(a => a.ten === n) || {}).luong || 0;
-  B.innerHTML = `<div class="card"><div class="row between"><h3>Tài khoản giáo viên</h3><button class="btn pri sm" id="tkNew">${I("plus")} Thêm giáo viên</button></div>
+  const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const bmRow = (loai, ten, pw, path, note) => `<tr><td><b>${ten}</b><div class="small muted">${note}</div></td><td><code>${esc(pw || "")}</code></td>
+    <td><button class="btn sm" data-bmlink="${esc(base + "?v=" + Date.now().toString(36) + "#/" + path + "?k=" + encodeURIComponent(pw || ""))}">${I("copy")} Chép link vào thẳng</button>
+    <button class="btn sm" data-bm="${loai}">Đổi mật khẩu</button></td></tr>`;
+  B.innerHTML = `<div class="card" style="border:1.5px solid #B8913A"><h3>Bảo mật</h3>
+    <p class="small muted">Đổi mật khẩu nào thì mọi máy đang đăng nhập bằng mật khẩu chung và mọi giáo viên đều bị thoát ra, link cũ hết dùng được. Máy này vẫn giữ đăng nhập.</p>
+    <div class="scroll"><table class="t">${bmRow("ql", "Quản lý (chỉ anh)", GV.qlpw, "giao-vien", "Thấy học phí, lương, bảo mật")}${bmRow("gv", "Giáo viên (chung)", GV.gvpw, "giao-vien", "Nên dùng tài khoản riêng bên dưới")}${bmRow("ph", "Phụ huynh (chung)", GV.phpw, "phu-huynh", "Gửi nhóm Zalo phụ huynh")}</table></div>
+    <div class="row" style="margin-top:10px"><button class="btn pri sm" id="bmOut">${I("out")} Đăng xuất tất cả máy</button><span class="small muted">Dùng khi lộ link hoặc mất điện thoại. Mật khẩu giữ nguyên, ai cũng phải đăng nhập lại.</span></div></div>
+    <div class="card"><div class="row between"><h3>Tài khoản giáo viên</h3><button class="btn pri sm" id="tkNew">${I("plus")} Thêm giáo viên</button></div>
     <p class="small muted">Mỗi giáo viên một mật khẩu riêng: biết ai điểm danh, nhận xét, sửa gì. Giáo viên nghỉ việc → đổi trạng thái “Nghỉ” là khoá ngay. Mật khẩu chung cũ ở tab Cài đặt của Sheet vẫn dùng được.</p>
     <div class="scroll"><table class="t" style="margin-top:8px"><tr><th>Tên</th><th>Mật khẩu</th><th>Vai trò</th><th>Trạng thái</th><th>Lương/buổi</th><th></th></tr>
     ${GV.tk.map(a => `<tr><td><b>${esc(a.ten)}</b><div class="small muted">${esc(a.sdt || "")}</div></td><td><code>${esc(a.mk)}</code></td><td>${esc(a.vaitro)}</td><td><span class="chip ${a.tt === "Nghỉ" ? "r" : "g"}">${esc(a.tt)}</span></td><td>${money(a.luong)}</td><td><button class="btn sm" data-tk="${a._r}">Sửa</button> <button class="btn sm" data-tkc="${a._r}">${I("copy")} Gửi mật khẩu</button></td></tr>`).join("") || `<tr><td colspan="6" class="muted">Chưa có tài khoản riêng.</td></tr>`}</table></div></div>
@@ -879,6 +895,15 @@ function gvTK(B) {
     <div class="card"><h3>Nhật ký thao tác <span class="muted" style="font-weight:500">· 100 dòng gần nhất</span></h3><div class="scroll"><table class="t" style="margin-top:8px"><tr><th>Lúc</th><th>Người</th><th>Việc</th><th>Chi tiết</th></tr>
     ${GV.log.slice(-100).reverse().map(l => `<tr><td class="small">${esc(l.luc)}</td><td>${esc(l.ai)}</td><td>${esc(LOGN[l.lenh] || l.lenh)}</td><td class="small">${esc(l.ct || "")}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">Chưa có.</td></tr>`}</table></div></div>`;
   $("#tkm").onchange = e => { gvDate = e.target.value + "-01"; gvRender(); };
+  $$("[data-bmlink]").forEach(b => b.onclick = () => copy(b.dataset.bmlink));
+  $$("[data-bm]").forEach(b => b.onclick = () => {
+    const ten = {ql: "quản lý", gv: "giáo viên (chung)", ph: "phụ huynh (chung)"}[b.dataset.bm];
+    const moi = prompt("Mật khẩu " + ten + " mới (ít nhất 6 ký tự).\nĐể trống rồi bấm OK = máy tự tạo mật khẩu mới.", "");
+    if (moi === null) return;
+    if (!confirm("Đổi mật khẩu " + ten + "? Mọi máy khác sẽ bị thoát ra, anh cần gửi mật khẩu/link mới cho người dùng.")) return;
+    bmDo({act: "doi", loai: b.dataset.bm, moi: moi.trim()}, r => "Đã đổi. Mật khẩu " + ten + " mới: " + r.moi);
+  });
+  if ($("#bmOut")) $("#bmOut").onclick = () => { if (confirm("Đăng xuất tất cả máy? Giáo viên và phụ huynh dùng mật khẩu chung sẽ phải đăng nhập lại.")) bmDo({act: "out"}, () => "Đã đăng xuất tất cả máy khác"); };
   $("#tkNew").onclick = () => tkForm({});
   $$("[data-tk]").forEach(b => b.onclick = () => tkForm(GV.tk.find(a => a._r === +b.dataset.tk)));
   $$("[data-tkc]").forEach(b => b.onclick = () => { const a = GV.tk.find(x => x._r === +b.dataset.tkc); copy(`Chào ${a.ten}, đây là tài khoản trang Giáo viên AZKid:\n${linkPH().replace("phu-huynh", "giao-vien")}\nMật khẩu: ${a.mk}\n(Giữ riêng, không chia sẻ.)`); });
