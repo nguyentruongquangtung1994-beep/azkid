@@ -170,6 +170,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--tint);border:1px 
   .login{margin:20px auto;padding:26px 20px}
 }
 
+.bes{display:grid;gap:8px}.bes .be{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:#fff;border:1.5px solid #e5dccb}.bes .be:hover{border-color:#B8913A}
 .todo{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}.todo button{background:var(--goldt,#fbf5e6);border:1px solid #ecdcb4;color:#6b4f12;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13.5px}.todo button:hover{border-color:var(--gold,#B8913A)}
 .stat.warn{border-color:#f4c7c7;background:#fff6f6}
 /* ===== THEME AZKID (khớp web AZKid: xanh đêm #0B1424 · vàng #B8913A · đỏ AZ · Playfair + Be Vietnam Pro) ===== */
@@ -366,7 +367,7 @@ async function homePage() {
     <div class="kids"><img src="ban-nam.webp" alt="Bạn nam AZEnglish Kids vẫy tay"><img src="ban-nu.webp" alt="Bạn nữ AZEnglish Kids giơ ngón cái"></div></div>
   <div class="doors">
     <a class="door g" href="https://vocab.azenglish.vn/azkid/game/"><span class="ic">${I("game")}</span><div><h2>Chơi game</h2><p>Nghe, nói, đọc theo bài học Pippa &amp; Pop</p></div><span class="go">Vào chơi ${I("arrow")}</span></a>
-    <a class="door p" href="#/phu-huynh"><span class="ic">${I("parent")}</span><div><h2>Phụ huynh</h2><p>Bài về nhà, nhận xét, điểm danh, kết quả, xin nghỉ</p></div><span class="go">Nhập mã của con ${I("arrow")}</span></a>
+    <a class="door p" href="#/phu-huynh"><span class="ic">${I("parent")}</span><div><h2>Phụ huynh</h2><p>Bài về nhà, nhận xét, điểm danh, kết quả, xin nghỉ</p></div><span class="go">Đăng nhập ${I("arrow")}</span></a>
     <a class="door t" href="#/giao-vien"><span class="ic">${I("teacher")}</span><div><h2>Giáo viên</h2><p>Điểm danh, nhận xét, chương trình, báo cáo</p></div><span class="go">Đăng nhập ${I("arrow")}</span></a>
   </div>
   <h2 class="sec">Các lớp đang học</h2><div class="classes" id="pubcls"><div class="card muted"><span class="spin"></span> Đang tải…</div></div>
@@ -391,21 +392,35 @@ async function phPage() {
 }
 function phLogin(err) {
   app.innerHTML = `${demoNote("ph")}<div class="login card"><div class="ic" style="background:var(--green2);color:var(--green)">${I("parent")}</div><h2>Sổ liên lạc AZKid</h2>
-    <p class="muted">Ba mẹ nhập <b>mã phụ huynh</b> gồm 6 ký tự trung tâm đã gửi qua Zalo.</p>
-    <input id="code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="••••••">
+    <p class="muted">Ba mẹ nhập <b>mật khẩu</b> trung tâm đã gửi qua Zalo, rồi chọn tên con.</p>
+    <input id="code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mật khẩu">
     <div class="err" id="err">${esc(err || "")}</div>
     <button class="btn pri lg" id="go">Xem việc học của con</button>
-    <p class="note">Chưa có mã? Ba mẹ nhắn giáo viên chủ nhiệm hoặc trung tâm để nhận mã.</p>
+    <div id="dsbe"></div>
+    <p class="note">Chưa có mật khẩu? Ba mẹ nhắn giáo viên chủ nhiệm hoặc trung tâm.</p>
     <p class="note"><a href="#/giao-vien">Giáo viên / quản lý đăng nhập ở đây ›</a></p></div>`;
   const go = async () => {
     const raw = $("#code").value.trim();
     const c = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (c.length < 6) { $("#err").textContent = "Mã gồm 6 ký tự"; return; }
     $("#go").disabled = true; $("#go").innerHTML = `<span class="spin"></span>`;
+    const reset = () => { $("#go").disabled = false; $("#go").textContent = "Xem việc học của con"; };
     if (c.length > 6) {
+      const pc = await api({t: "ph_chung", pass: raw});
+      if (pc.ok) {
+        reset(); $("#go").style.display = "none"; $("#code").disabled = true; $("#err").textContent = "";
+        $("#dsbe").innerHTML = `<p class="muted" style="margin:14px 0 8px"><b>Ba mẹ chọn tên con:</b></p><div class="bes">${pc.ds.map(k => `<button class="btn lg be" data-hv="${esc(k.id)}"><b>${esc(k.goi)}</b><span class="small muted">${esc(k.ten === k.goi ? k.lop : k.ten + " · " + k.lop)}</span></button>`).join("")}</div>`;
+        $$("[data-hv]").forEach(b => b.onclick = async () => {
+          $$("[data-hv]").forEach(x => x.disabled = true); b.innerHTML = `<span class="spin"></span> Đang mở sổ của con…`;
+          const r = await api({t: "ph_data", pass: raw, hv: b.dataset.hv});
+          if (!r.ok) { $("#err").textContent = r.err; $$("[data-hv]").forEach(x => x.disabled = false); return; }
+          LS.set("azk_ph", r.code); PH = r; PH.code = r.code; phRender();
+        });
+        return;
+      }
       const g = await api({t: "gv_login", pass: raw});
       if (g.ok) { LS.set("azk_gv", g.token); location.hash = "#/giao-vien"; return; }
-      $("#err").textContent = "Mã phụ huynh gồm 6 ký tự. Nếu là mật khẩu giáo viên/quản lý thì mật khẩu chưa đúng."; $("#go").disabled = false; $("#go").textContent = "Xem việc học của con"; return;
+      $("#err").textContent = "Mật khẩu chưa đúng. Ba mẹ kiểm tra lại tin trung tâm đã gửi nhé."; reset(); return;
     }
     const r = await api({t: "ph_data", code: c});
     if (!r.ok) { $("#err").textContent = r.err; $("#go").disabled = false; $("#go").textContent = "Xem việc học của con"; return; }
@@ -424,7 +439,7 @@ function phRender() {
   const ten = h.goi || h.ten;
   const nghiCho = P.nghi.filter(x => x.tt === "Chờ xác nhận").length;
   app.innerHTML = `${demoNote("ph")}
-  <div class="card"><div class="kid"><div class="av">${esc((ten || "?")[0])}</div><div style="flex:1;min-width:180px"><h2>${esc(h.ten)}${h.goi && h.goi !== h.ten ? ` <span class="muted" style="font-weight:500;font-size:.8em">(${esc(h.goi)})</span>` : ""}</h2>
+  <div class="card"><div class="kid"><div class="av">${esc((ten || "?")[0])}</div><div style="flex:1;min-width:180px"><h2>${esc(h.ten)}${h.goi && h.goi !== h.ten && !h.ten.includes("(" + h.goi + ")") ? ` <span class="muted" style="font-weight:500;font-size:.8em">(${esc(h.goi)})</span>` : ""}</h2>
     <div class="muted small">${esc(l.ten || h.lop)}${l.lich ? " · " + esc(l.lich) : ""}</div></div>
     <div class="act"><a class="btn pri" href="https://vocab.azenglish.vn/azkid/game/?ma=${encodeURIComponent(P.code)}">${I("game")} Con chơi game</a><button class="btn ghost" id="out" title="Đăng xuất">${I("out")}</button></div></div></div>
   <div class="stats">
@@ -624,12 +639,14 @@ function gvHV(B) {
   const row = h => `<tr><td><b>${esc(h.goi || h.ten)}</b><div class="small muted">${esc(h.ten)} · ${esc(h.id)}</div></td><td>${esc(h.ph || "")}<div class="small">${esc(h.sdt || "")}</div>${h.email ? `<div class="small muted">${esc(h.email)}</div>` : ""}</td>
     <td><code>${esc(h.code)}</code>${(() => { const g = (GV.game || []).find(x => x.hv === h.id); return g ? `<div class="small muted">Game: ${g.choi} · ★${g.sao}</div>` : ""; })()}</td><td><span class="chip ${h.trangthai === "Đang học" ? "g" : "a"}">${esc(h.trangthai || "")}</span></td>
     <td><button class="btn sm" data-ed="${esc(h.id)}">Sửa</button> <button class="btn sm" data-inv="${esc(h.id)}">${I("copy")} Lời mời PH</button></td></tr>`;
-  B.innerHTML = `<div class="card"><div class="row between"><h3>Học viên lớp ${esc(lopOf(gvLop).ten || "")}</h3><button class="btn pri sm" data-ed="">${I("plus")} Thêm học viên</button></div>
+  B.innerHTML = `${GV.phpw ? `<div class="card" style="border:1.5px solid #B8913A"><div class="row between"><div><h3>Mật khẩu chung cho phụ huynh: <code style="font-size:1.1em">${esc(GV.phpw)}</code></h3><div class="small muted">Phụ huynh vào Sổ liên lạc, nhập mật khẩu này rồi chọn tên con. Đổi ở dòng “Mật khẩu phụ huynh chung” trong tab Cài đặt của Sheet.</div></div><button class="btn pri sm" id="phall">${I("copy")} Chép tin gửi nhóm phụ huynh</button></div></div>` : ""}
+    <div class="card"><div class="row between"><h3>Học viên lớp ${esc(lopOf(gvLop).ten || "")}</h3><button class="btn pri sm" data-ed="">${I("plus")} Thêm học viên</button></div>
     <div class="scroll"><table class="t" style="margin-top:10px"><tr><th>Bé</th><th>Phụ huynh</th><th>Mã PH</th><th>Trạng thái</th><th></th></tr>${kids.map(row).join("") || `<tr><td colspan="5" class="muted">Chưa có học viên.</td></tr>`}</table></div></div>
     ${other.length ? `<details class="card"><summary><b>Học viên lớp khác (${other.length})</b></summary><div class="scroll"><table class="t">${other.map(row).join("")}</table></div></details>` : ""}
     <div id="hvf"></div>`;
   $$("[data-inv]").forEach(b => b.onclick = () => { const h = GV.hv.find(k => k.id === b.dataset.inv); copy(`Dạ AZKid gửi ba mẹ bé ${h.goi || h.ten} sổ liên lạc online của con 📒\nBa mẹ xem bài về nhà, nhận xét sau mỗi buổi, điểm danh, kết quả thi và xin nghỉ học tại:\n${linkPH()}\nMã phụ huynh của con: ${h.code}\n(Ba mẹ giữ mã riêng, không chia sẻ nhóm chung giúp AZ ạ.)`); });
   $$("[data-ed]").forEach(b => b.onclick = () => hvForm(b.dataset.ed));
+  if ($("#phall")) $("#phall").onclick = () => copy(`Dạ AZKid gửi ba mẹ sổ liên lạc online của các con 📒\nBa mẹ xem nhận xét sau mỗi buổi, bài về nhà, điểm danh, kết quả và xin nghỉ học tại:\n${linkPH()}\nMật khẩu: ${GV.phpw}\nBa mẹ nhập mật khẩu rồi bấm chọn tên con là xem được ạ.`);
 }
 function hvForm(id, pre, after) {
   const h = GV.hv.find(k => k.id === id) || {lop: gvLop, trangthai: "Đang học", ngayvao: GV.today, ...(pre || {})};
