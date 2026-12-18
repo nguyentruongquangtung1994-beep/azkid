@@ -383,6 +383,60 @@ b,strong,table.t th{font-weight:600}
 .qk.r{background:#fde8e8;border-color:#f2a7a7}.qk.r .qav{background:#c21b1b;color:#fff}.qk.r small{color:#c21b1b}
 .qk.b{background:#e6f1fd;border-color:#9cc3ee}.qk.b .qav{background:#2f6fb8;color:#fff}.qk.b small{color:#2f6fb8}
 @media (max-width:600px){.ltime{font-size:17px;min-width:64px}.lcard .lhead .btn{width:100%}.lsteps{grid-template-columns:1fr 1fr}}
+
+/* ===== GIÁO VIÊN · CÙNG PHONG CÁCH PHỤ HUYNH (18/12/2026) ===== */
+.gvshell{gap:20px}
+.gvhero{position:relative;background:radial-gradient(120% 100% at 100% 0%,#22396a 0%,#0B1424 62%);color:#fff;border-radius:24px;padding:16px 20px 18px;overflow:hidden;margin-bottom:14px;box-shadow:0 10px 30px rgba(11,20,36,.15)}
+.gvhero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,rgba(184,145,58,.25) 0 3px,transparent 4px),radial-gradient(circle at 70% 70%,rgba(255,255,255,.12) 0 2px,transparent 3px),radial-gradient(circle at 40% 88%,rgba(255,255,255,.1) 0 2px,transparent 3px),radial-gradient(circle at 92% 18%,rgba(184,145,58,.25) 0 2px,transparent 3px);pointer-events:none}
+.gvhero>*{position:relative}
+.ghtop{display:flex;align-items:center;gap:10px}.ghtop .hello{flex:1;color:#b9c3d6;font-size:13px;font-weight:500}
+.gvhero .hbtn{width:34px;height:34px}.gvhero .hbtn svg{width:17px;height:17px}
+.gvhero .gvtitle{margin-top:8px}.gvhero .gvtitle h2{color:#fff;font-size:24px;margin:0}.gvhero .gvtitle .sub{color:#b9c3d6;font-size:13px}
+.gvhero .gvtitle .ic{background:rgba(184,145,58,.2);color:#f3e2b5;border:1px solid rgba(184,145,58,.45)}
+.gvhero .gvlopm{margin-top:12px}
+.gvhero .lopchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0}
+.gvhero .lopchips button{flex:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+.gvhero .lopchips button b{color:#fff}.gvhero .lopchips button small{color:#b9c3d6}
+.gvhero .lopchips button.on{background:#fff;border-color:#fff;box-shadow:none}.gvhero .lopchips button.on b{color:#0B1424}.gvhero .lopchips button.on small{color:#8a909c}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.hs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;text-align:left;color:#fff;font-family:inherit;cursor:pointer}
+.hs b{display:block;font-size:24px;font-weight:700;line-height:1.1}.hs small{font-size:11.5px;color:#cfd6e4;font-weight:600}
+.hs.r b{color:#ff8a8a}.hs.a b{color:#ffd76a}.hs.g b{color:#7fd3a1}.hs.b b{color:#9cc3ee}
+.gvhead{margin-bottom:6px}.gvhead:empty{display:none}
+/* thẻ mềm */
+.gvmain .card{border:0;border-radius:22px;box-shadow:0 2px 12px rgba(11,20,36,.06)}
+.gvmain .card h3{font-weight:700}
+.gvmain .box{border-radius:14px}
+.gvmain table.t{border-radius:14px;overflow:hidden}.gvmain table.t th{background:#f6f3ec;border-color:#efe9dd}
+.gvmain .btn{border-radius:12px}
+.gvmain .kidrow{border-radius:18px;background:#fbfaf7;border:1px solid #efe9dd;padding:14px;margin-top:10px}
+/* thanh bên tối */
+.gvside{background:#0B1424;border:0;border-radius:24px;padding:14px;box-shadow:0 10px 30px rgba(11,20,36,.18)}
+.gvside .navt{color:#7f8aa3}
+.gvside [data-nav],.gvside .navout{color:#c9d1e0}
+.gvside [data-nav]:hover,.gvside .navout:hover{background:rgba(255,255,255,.07);color:#fff}
+.gvside [data-nav].on{background:rgba(184,145,58,.18);color:#fff;box-shadow:inset 3px 0 0 #B8913A}
+.gvside .lopchips button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.gvside .lopchips button b{color:#fff}.gvside .lopchips button small{color:#9aa6bd}
+.gvside .lopchips button.on{background:#fff;border-color:#fff;box-shadow:none}.gvside .lopchips button.on b{color:#0B1424}.gvside .lopchips button.on small{color:#8a909c}
+.gvside .navg+.navg{border-top:1px solid rgba(255,255,255,.08)}
+@media (min-width:901px){.gvhero .gvlopm{display:none}}
+@media (max-width:900px){
+  .gvhero{margin:-20px -18px 14px;border-radius:0 0 26px 26px;padding:14px 18px 18px}
+  .gvhero .gvtitle h2{font-size:21px}
+  .hstats{grid-template-columns:repeat(2,1fr)}
+  .gvshell{padding-bottom:96px}
+  .gvbot{left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:calc(100% - 24px);max-width:520px;background:rgba(11,20,36,.96);backdrop-filter:blur(10px);border:0;border-radius:22px;box-shadow:0 10px 30px rgba(11,20,36,.35);padding:8px 6px;align-items:center}
+  .gvbot button{color:#8f9bb3;font-size:10.5px}
+  .gvbot button.on{color:#fff}.gvbot button.on svg{color:#B8913A}
+  .gvbot button.mid{flex:none;width:58px;height:58px;margin:-26px 4px 0;border-radius:20px;background:#E02020;color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(224,32,32,.45);padding:0}
+  .gvbot button.mid svg{width:26px;height:26px;color:#fff}
+  .gvbot button.mid.on{background:#c21b1b}
+  .gvsheet .sh-in{border-radius:24px 24px 0 0}
+  .savebar{bottom:90px!important}
+}
+@media (max-width:420px){.gvhero{margin:-20px -12px 14px}}
+.gvhead .todo{margin:0 0 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}.gvhead .todo button{flex:none;white-space:nowrap;background:#fff;border:0;box-shadow:0 2px 8px rgba(11,20,36,.07)}
 </style>
 </head>
 <body>
@@ -869,14 +923,19 @@ function gvRender() {
   const navBtn = ([k, t, ic]) => `<button type="button" data-nav="${k}" class="${k === gvTab ? "on" : ""}">${I(ic)}<span>${t}</span>${bd(k)}</button>`;
   const lopChips = GV.lop.length > 1 || !gvLop ? `<div class="lopchips" role="tablist" aria-label="Chọn lớp">${GV.lop.map(l => `<button type="button" data-lop="${esc(l.id)}" class="${l.id === gvLop ? "on" : ""}"><b>${esc(String(l.ten).split(" · ")[0])}</b><small>${esc(String(l.ten).split(" · ").slice(1).join(" · ") || l.chang || "")}</small></button>`).join("")}</div>` : "";
   const moreN = all.filter(x => !GV_BOT.includes(x[0])).reduce((n, x) => n + (badge[x[0]] || 0), 0);
+  const me = realMe(), chao = me ? (/^(cô|thầy|ms|mr)\b/i.test(me) ? me : "cô " + me) : GV.admin ? "Quản lý" : "thầy cô";
+  const todayN = GV.lop.filter(l => mineLop(l) && isSession(l, GV.today)).length;
+  const hst = [["", todayN, "Lớp hôm nay", "b"], ["homnay", quenN, "Buổi còn thiếu", quenN ? "r" : "g"], ["anh", anhCho(), "Ảnh bài chờ chấm", anhCho() ? "a" : "g"], ["nghi", pend, "Đơn xin nghỉ", pend ? "a" : "g"]];
   app.innerHTML = `${demoNote("gv")}
   <div class="gvshell"><aside class="gvside">${lopChips}
       ${groups.map(([g, it]) => `<div class="navg"><div class="navt">${g}</div>${it.map(navBtn).join("")}</div>`).join("")}
       <button type="button" class="navout js-out">${I("out")}<span>Đăng xuất</span></button></aside>
-    <main class="gvmain"><div class="gvhead"><div class="gvlopm">${lopChips}</div>
-      <div class="gvtitle"><span class="ic">${I(cur[2])}</span><div><h2>${cur[1]}</h2><div class="small muted">${esc(lopOf(gvLop).ten || "")}</div></div></div>
-      ${todoBar()}</div><div id="gvb"></div></main></div>
-  <nav class="gvbot">${GV_BOT.map(k => all.find(x => x[0] === k)).filter(Boolean).map(([k, t, ic]) => `<button type="button" data-nav="${k}" class="${k === gvTab ? "on" : ""}">${I(ic)}<span>${{buoi: "Điểm danh", bt: "Bài tập"}[k] || t}</span>${bd(k)}</button>`).join("")}
+    <main class="gvmain"><header class="gvhero"><div class="ghtop"><span class="hello">Chào ${esc(chao)} 👋 · ${vnDate(GV.today)}</span><button type="button" class="hbtn js-out" aria-label="Đăng xuất" title="Đăng xuất">${I("out")}</button></div>
+      <div class="gvtitle"><span class="ic">${I(cur[2])}</span><div><h2>${cur[1]}</h2><div class="sub">${esc(lopOf(gvLop).ten || "")}</div></div></div>
+      <div class="gvlopm">${lopChips}</div>
+      ${gvTab === "homnay" ? `<div class="hstats">${hst.map(([k, v, t, c]) => `<button type="button" class="hs ${c}" ${k ? `data-nav="${k}"` : ""}><b>${v}</b><small>${t}</small></button>`).join("")}</div>` : ""}</header>
+      <div class="gvhead">${todoBar()}</div><div id="gvb"></div></main></div>
+  <nav class="gvbot">${["homnay", "bt", "buoi", "hv"].map(k => all.find(x => x[0] === k)).filter(Boolean).map(([k, t, ic]) => k === "buoi" ? `<button type="button" data-nav="buoi" class="mid ${gvTab === "buoi" ? "on" : ""}" aria-label="Điểm danh & nhận xét">${I("check")}</button>` : `<button type="button" data-nav="${k}" class="${k === gvTab ? "on" : ""}">${I(ic)}<span>${{bt: "Bài tập"}[k] || t}</span>${bd(k)}</button>`).join("")}
     <button type="button" id="more" class="${GV_BOT.includes(gvTab) ? "" : "on"}">${I("grid")}<span>Thêm</span>${moreN ? `<span class="badge">${moreN}</span>` : ""}</button></nav>
   <div class="gvsheet" id="sheet" hidden><div class="sh-in"><div class="row between"><h3>Tất cả mục</h3><button type="button" class="btn ghost sm" id="shx" aria-label="Đóng">${I("x")}</button></div>
     ${groups.map(([g, it]) => `<div class="navt">${g}</div><div class="shgrid">${it.map(navBtn).join("")}</div>`).join("")}
