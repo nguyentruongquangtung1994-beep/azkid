@@ -215,7 +215,57 @@ table.t th{background:var(--tint)}
 @media (max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr) 104px;padding:20px 18px;border-radius:18px}.hero h1{font-size:30px}.kids img{max-width:62px}
 }
-@media print{.top,.tabs,.btn,.noprint{display:none!important}body{background:#fff}}
+@media print{.top,.tabs,.btn,.noprint,.gvside,.gvbot,.gvsheet{display:none!important}body{background:#fff}}
+/* ===== KHUNG GIÁO VIÊN (18/12/2026): menu trái theo nhóm · thanh đáy trên điện thoại ===== */
+.wrap:has(.gvshell){max-width:1240px}
+.gvshell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start}
+.gvside{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh);max-height:calc(100vh - 92px);overflow:auto}
+.navg+.navg{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.navt{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:4px 10px 6px}
+.gvside [data-nav],.navout{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--soft);text-align:left}
+.gvside [data-nav]:hover,.navout:hover{background:var(--tint);color:var(--ink)}
+.gvside [data-nav].on{background:var(--navy);color:#fff}.gvside [data-nav].on svg{color:var(--gold)}
+.gvside [data-nav] span:first-of-type{flex:1}
+.navout{margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;padding-top:12px}
+.lopchips{display:grid;gap:6px;margin-bottom:12px}
+.lopchips button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1.5px solid var(--line2);border-radius:12px;padding:8px 12px;background:#fff;line-height:1.3}
+.lopchips button b{font-size:14.5px;color:var(--navy)}.lopchips button small{font-size:12px;color:var(--mute)}
+.lopchips button.on{border-color:var(--gold);background:var(--goldt);box-shadow:0 0 0 2px rgba(184,145,58,.18)}
+.gvlopm{display:none}
+.gvhead{margin-bottom:14px}
+.gvtitle{display:flex;align-items:center;gap:12px}.gvtitle .ic{width:44px;height:44px;border-radius:12px;background:var(--goldt);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+.gvtitle .ic svg{width:22px;height:22px}.gvtitle h2{font-size:24px}
+.gvhead .todo{margin-top:12px}
+.gvbot,.gvsheet{display:none}
+.datenav{display:flex;align-items:center;gap:6px}.datenav .in{width:auto;min-width:0}.datenav .btn{padding:9px 13px;font-size:16px}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--red);color:#fff;font:700 12px "Be Vietnam Pro";vertical-align:2px}
+.seg{flex-wrap:wrap}.seg button{padding:8px 13px;font-size:14px}
+.starpick button{font-size:22px;padding:2px 3px}
+@media (max-width:900px){
+  .gvshell{grid-template-columns:1fr;padding-bottom:78px}
+  .gvside{display:none}
+  .gvlopm{display:block}.gvlopm .lopchips{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -2px 12px;padding:2px}
+  .gvlopm .lopchips button{flex:none;max-width:72vw}
+  .gvtitle h2{font-size:21px}.gvtitle .ic{width:40px;height:40px}
+  .gvbot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(11,20,36,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .gvbot button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:11.5px;font-weight:600;color:var(--mute);position:relative}
+  .gvbot button svg{width:22px;height:22px}
+  .gvbot button.on{color:var(--navy)}.gvbot button.on svg{color:var(--red)}
+  .gvbot .badge{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;font-size:10.5px;padding:0 4px}
+  .gvsheet:not([hidden]){display:flex;position:fixed;inset:0;z-index:40;background:rgba(11,20,36,.45);align-items:flex-end}
+  .sh-in{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+  .sh-in .navt{padding:14px 2px 8px}
+  .shgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .shgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 6px;border:1px solid var(--line);border-radius:14px;font-size:12.5px;font-weight:600;color:var(--ink);text-align:center;position:relative;min-height:78px}
+  .shgrid button svg{width:24px;height:24px;color:var(--gold)}
+  .shgrid button.on{border-color:var(--gold);background:var(--goldt)}
+  .shgrid .badge{position:absolute;top:6px;right:6px}
+  .datenav{width:100%;margin-top:8px}.datenav .in{flex:1}
+  .seg button{padding:9px 11px;font-size:14px}
+  .tabs{top:64px}
+  .savebar{position:sticky;bottom:72px;z-index:5;background:rgba(255,255,255,.96);margin:10px -16px -16px!important;padding:10px 16px;border-top:1px solid var(--line);border-radius:0 0 16px 16px}
+  .savebar #save{flex:1}
+}
 .bar{height:8px;background:var(--tint,#f1ede4);border-radius:99px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--green);border-radius:99px}.bar.r i{background:var(--red)}
 .cskh{margin-top:12px;background:#fff6f6;border:1px solid #f4c7c7;border-radius:12px;padding:10px 12px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:8px}.gal img{width:100%;border-radius:10px;display:block}.gal:empty{display:none}
@@ -331,6 +381,14 @@ const IC = {game: '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 18l-6-6 6-6"/>', out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', save: '<path d="M20 6 9 17l-5-5"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>', check: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>',
+  news: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14a5.5 5.5 0 0 1 3 6"/>',
+  img: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-2.5 5 2.5-1.5-7"/>', calx: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M16 3v3M8 3v3M3 10h18M10 13.5l4 4M14 13.5l-4 4"/>',
+  chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>', school: '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/>',
+  money: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>', idc: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16a3.4 3.4 0 0 1 6.4 0M14 10h4M14 13h3"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
   book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M8 7h8"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const I = (n, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ""}</svg>`;
 const STAGES = [["Pre-Starters", "Pre-A1 · ~12 tháng", "Pippa & Pop 1–2"], ["Starters", "Pre-A1 · 12–18 tháng", "Academy Stars 1–2 + đề"], ["Movers", "A1 · 12–18 tháng", "Academy Stars 3–4 + đề"], ["Flyers", "A2 · ~9 tháng", "Academy Stars 5–6 + đề"], ["KET", "A2 · 12 tháng", "Complete KET + giải đề"], ["PET", "B1 · 12 tháng", "Complete PET + giải đề"], ["IELTS", "B1+", "Lộ trình IELTS AZ"]];
@@ -628,20 +686,37 @@ function printDoc(title, body) {
 }
 const docHead = sub => `<div style="background:#0B1424;color:#fff;padding:16px 20px;border-radius:12px;display:flex;align-items:center;gap:12px"><b style="background:#E02020;border-radius:8px;padding:6px 9px;font-family:Arial">AZ</b><div><div style="font:700 20px 'Playfair Display',Georgia,serif">AZ<span style="color:#B8913A">Kid</span> · AZEnglish</div><div style="color:#c9cfdb;font-size:12px">100 Hà Thanh, Nha Trang · ${esc(sub)}</div></div></div>`;
 function linkPH() { return location.origin + location.pathname.replace(/[^/]*$/, "") + "#/phu-huynh"; }
+const GV_NAV = [["Lớp học hôm nay", [["homnay", "Hôm nay", "home"], ["buoi", "Điểm danh & nhận xét", "check"], ["bt", "Bài tập về nhà", "list"], ["pd", "Phụ đạo", "help"], ["nghi", "Xin nghỉ", "calx"]]],
+  ["Học viên & phụ huynh", [["hv", "Học viên", "users"], ["anh", "Ảnh bài về nhà", "img"], ["tin", "Bảng tin", "news"], ["kq", "Kết quả thi", "award"], ["bc", "Báo cáo tháng", "chart"]]],
+  ["Quản lý", [["lop", "Lớp", "school"], ["ct", "Chương trình", "book"], ["tv", "Tư vấn tuyển sinh", "chat"], ["hp", "Học phí", "money", 1], ["tk", "Giáo viên & lương", "idc", 1]]]];
+const GV_BOT = ["homnay", "buoi", "bt", "hv"];
 function gvRender() {
   const pend = GV.nghi.filter(x => x.tt === "Chờ xác nhận").length, quenN = quenList().length, pdN = GV.dd.filter(x => x.pd && !x.pdx).length;
-  app.innerHTML = `${demoNote("gv")}
-  <div class="row between" style="margin:2px 0 4px"><div><div class="small muted">Giáo viên</div><h2 style="font-size:22px">${esc(lopOf(gvLop).ten || "AZKid")}</h2></div>
-    <div class="row"><select class="in" id="lopSel" style="width:auto" aria-label="Chọn lớp">${GV.lop.map(l => `<option value="${esc(l.id)}" ${l.id === gvLop ? "selected" : ""}>${esc(l.ten)}</option>`).join("")}</select>
-    <button class="btn ghost" id="out">${I("out")} Đăng xuất</button></div></div>
-  ${todoBar()}
-  <div class="tabs">${[["homnay", "Hôm nay" + (quenN ? ` <span class="badge">${quenN}</span>` : "")], ["buoi", "Buổi học"], ["bt", "Bài tập"], ["pd", "Phụ đạo" + (pdN ? ` <span class="badge">${pdN}</span>` : "")], ["tin", "Bảng tin"], ["hv", "Học viên"], ["anh", "Ảnh BTVN" + (anhCho() ? ` <span class="badge">${anhCho()}</span>` : "")], ["tv", "Tư vấn" + (tvDue() ? ` <span class="badge">${tvDue()}</span>` : "")], ["ct", "Chương trình"], ["kq", "Kết quả thi"], ["nghi", "Xin nghỉ" + (pend ? ` <span class="badge">${pend}</span>` : "")], ["bc", "Báo cáo"], ["lop", "Lớp"]].concat(GV.admin ? [["hp", "Học phí"], ["tk", "Giáo viên & lương"]] : [])
-    .map(([k, t]) => `<button data-k="${k}" class="${k === gvTab ? "on" : ""}">${t}</button>`).join("")}</div><div id="gvb"></div>`;
-  $("#out").onclick = () => { LS.set("azk_gv", null); LS.set("azk_gv_c", null); GV = null; gvLogin(); };
-  $("#lopSel").onchange = e => { gvLop = e.target.value; gvRender(); };
-  $$(".tabs button").forEach(b => b.onclick = () => { gvTab = b.dataset.k; gvRender(); });
   if ((gvTab === "hp" || gvTab === "tk") && !GV.admin) gvTab = "buoi";
-  $$("[data-go]").forEach(b => b.onclick = () => { gvTab = b.dataset.go; gvRender(); });
+  const badge = {homnay: quenN, pd: pdN, anh: anhCho(), tv: tvDue(), nghi: pend};
+  const groups = GV_NAV.map(([g, it]) => [g, it.filter(x => !x[3] || GV.admin)]);
+  const all = groups.flatMap(g => g[1]), cur = all.find(x => x[0] === gvTab) || all[0];
+  const bd = k => badge[k] ? `<span class="badge">${badge[k]}</span>` : "";
+  const navBtn = ([k, t, ic]) => `<button type="button" data-nav="${k}" class="${k === gvTab ? "on" : ""}">${I(ic)}<span>${t}</span>${bd(k)}</button>`;
+  const lopChips = GV.lop.length > 1 || !gvLop ? `<div class="lopchips" role="tablist" aria-label="Chọn lớp">${GV.lop.map(l => `<button type="button" data-lop="${esc(l.id)}" class="${l.id === gvLop ? "on" : ""}"><b>${esc(String(l.ten).split(" · ")[0])}</b><small>${esc(String(l.ten).split(" · ").slice(1).join(" · ") || l.chang || "")}</small></button>`).join("")}</div>` : "";
+  const moreN = all.filter(x => !GV_BOT.includes(x[0])).reduce((n, x) => n + (badge[x[0]] || 0), 0);
+  app.innerHTML = `${demoNote("gv")}
+  <div class="gvshell"><aside class="gvside">${lopChips}
+      ${groups.map(([g, it]) => `<div class="navg"><div class="navt">${g}</div>${it.map(navBtn).join("")}</div>`).join("")}
+      <button type="button" class="navout js-out">${I("out")}<span>Đăng xuất</span></button></aside>
+    <main class="gvmain"><div class="gvhead"><div class="gvlopm">${lopChips}</div>
+      <div class="gvtitle"><span class="ic">${I(cur[2])}</span><div><h2>${cur[1]}</h2><div class="small muted">${esc(lopOf(gvLop).ten || "")}</div></div></div>
+      ${todoBar()}</div><div id="gvb"></div></main></div>
+  <nav class="gvbot">${GV_BOT.map(k => all.find(x => x[0] === k)).filter(Boolean).map(([k, t, ic]) => `<button type="button" data-nav="${k}" class="${k === gvTab ? "on" : ""}">${I(ic)}<span>${{buoi: "Điểm danh", bt: "Bài tập"}[k] || t}</span>${bd(k)}</button>`).join("")}
+    <button type="button" id="more" class="${GV_BOT.includes(gvTab) ? "" : "on"}">${I("grid")}<span>Thêm</span>${moreN ? `<span class="badge">${moreN}</span>` : ""}</button></nav>
+  <div class="gvsheet" id="sheet" hidden><div class="sh-in"><div class="row between"><h3>Tất cả mục</h3><button type="button" class="btn ghost sm" id="shx" aria-label="Đóng">${I("x")}</button></div>
+    ${groups.map(([g, it]) => `<div class="navt">${g}</div><div class="shgrid">${it.map(navBtn).join("")}</div>`).join("")}
+    <button type="button" class="btn js-out" style="width:100%;margin-top:14px">${I("out")} Đăng xuất</button></div></div>`;
+  $$(".js-out").forEach(b => b.onclick = () => { LS.set("azk_gv", null); LS.set("azk_gv_c", null); GV = null; gvLogin(); });
+  $$("[data-lop]").forEach(b => b.onclick = () => { gvLop = b.dataset.lop; gvRender(); });
+  $$("[data-nav]").forEach(b => b.onclick = () => { gvTab = b.dataset.nav; gvRender(); window.scrollTo(0, 0); });
+  const sh = $("#sheet"); $("#more").onclick = () => { sh.hidden = false; }; $("#shx").onclick = () => { sh.hidden = true; }; sh.onclick = e => { if (e.target === sh) sh.hidden = true; };
+  $$("[data-go]").forEach(b => b.onclick = () => { gvTab = b.dataset.go; gvRender(); window.scrollTo(0, 0); });
   ({homnay: gvHome, bt: gvBT, pd: gvPD, tin: gvTin, buoi: gvBuoi, hv: gvHV, anh: gvAnh, tv: gvTV, ct: gvCT, kq: gvKQ, nghi: gvNghi, bc: gvBC, lop: gvLopTab, hp: gvHP, tk: gvTK})[gvTab]($("#gvb"));
 }
 function seg(vals, cur, attr) { return `<span class="seg" ${attr}>${vals.map(v => `<button type="button" data-v="${v}" class="${v === cur ? "on" : ""}">${v}</button>`).join("")}</span>`; }
@@ -673,7 +748,7 @@ function gvBuoi(B) {
           <textarea class="in" data-f="nx" style="margin-top:6px;min-height:54px" placeholder="Nhận xét cho ba mẹ (cụ thể, khen trước, 1 điểm cần luyện)">${esc(d.nx || "")}</textarea>
           <div class="chips">${NX_CHIPS.map(c => `<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div></div></div>`; }).join("") || `<p class="muted">Lớp chưa có học viên. Thêm ở tab Học viên.</p>`}</div>
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="bmail" ${kids.some(h => h.email) ? "checked" : "disabled"}> Gửi email nhận xét cho phụ huynh (${kids.filter(h => h.email).length}/${kids.length} bé có email)</label>
-    <div class="row" style="margin-top:10px"><button class="btn pri" id="save">${I("save")} Lưu buổi học</button><button class="btn" id="zl">${I("copy")} Tin nhóm Zalo</button><button class="btn" id="zr">${I("copy")} Tin riêng từng bé</button></div></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn" id="zl">${I("copy")} Tin nhóm Zalo</button><button class="btn" id="zr">${I("copy")} Tin riêng từng bé</button></div><div class="row savebar" style="margin-top:10px"><button class="btn pri" id="save">${I("save")} Lưu buổi học</button></div></div>`;
   $("#bd").onchange = e => { gvDate = e.target.value; gvRender(); };
   $("#bb").onchange = e => { const x = ct.find(c => String(c.buoi) === e.target.value); if (x) { $("#bn").value = x.chude + ": " + x.noidung + (x.tuvung ? "\n" + x.tuvung : ""); $("#bh").value = x.btvn || ""; } };
   $$(".seg").forEach(s => s.onclick = e => { const b = e.target.closest("button"); if (!b) return; const on = b.classList.contains("on"); $$("button", s).forEach(x => x.classList.remove("on")); if (!on) b.classList.add("on");
@@ -896,7 +971,7 @@ function gvHome(B) {
   gvWho = gvWho || realMe() || names[0] || "";
   const m = d.slice(0, 7), S = gvWho ? gvStatMonth(gvWho, m) : null, Q = quenList();
   B.innerHTML = `<div class="card"><div class="row between"><div><div class="small muted">${isToday ? "Hôm nay" : "Ngày đang xem"}</div><h3 style="font-size:20px">${vnDate(d)}</h3></div>
-      <div class="row"><button class="btn sm ghost" data-dd="-1">‹ Hôm trước</button><input class="in" type="date" id="hd" value="${d}" style="width:auto"><button class="btn sm ghost" data-dd="1">Hôm sau ›</button>${isToday ? "" : `<button class="btn sm" data-dd="0">Hôm nay</button>`}</div></div>
+      <div class="datenav"><button class="btn" data-dd="-1" aria-label="Ngày trước">‹</button><input class="in" type="date" id="hd" value="${d}"><button class="btn" data-dd="1" aria-label="Ngày sau">›</button>${isToday ? "" : `<button class="btn" data-dd="0">Hôm nay</button>`}</div></div>
     ${realMe() ? `<label class="small" style="display:inline-flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="mine" ${gvMine ? "checked" : ""}> Chỉ lớp của tôi (${esc(realMe())})</label>` : ""}</div>
   ${lops.length ? lops.map(l => { const X = buoiInfo(l, d), L = lichOf(l), past = d < GV.today || (isToday && L.start != null && mins >= L.start + 5);
     const vang = X.kids.filter((h, i) => !["Có mặt", "Muộn", "Phép"].includes(X.dds[i].dd));
@@ -911,7 +986,7 @@ function gvHome(B) {
       ${don.length ? `<div style="margin-top:10px"><b class="small">Đơn xin nghỉ hôm nay</b>${don.map(x => `<div class="row" style="margin-top:4px"><span>${esc(x.ten)}</span><span class="small muted">${esc(x.lydo || "")}</span>${x.tt === "Chờ xác nhận" ? `<button class="btn sm ok" data-duyet="${x._r}">Duyệt đơn</button>` : `<span class="chip g">${esc(x.tt)}</span>`}</div>`).join("")}</div>` : ""}
       ${past && vang.length && d >= addDay(GV.today, -1) ? `<div class="cskh"><b>${isToday ? "Chưa có mặt sau 5 phút — CSKH gọi phụ huynh" : "Bé vắng"}</b>${vang.map(h => `<div class="row" style="margin-top:4px"><b>${esc(h.goi || h.ten)}</b><span class="small">${esc(h.ph || "")}</span>${h.sdt ? `<a class="btn sm" href="tel:${telOf(h.sdt)}">${I("phone")} ${esc(h.sdt)}</a>` : `<span class="small muted">chưa có SĐT</span>`}</div>`).join("")}</div>` : ""}
     </div>`; }).join("") : `<div class="card empty">Không có lớp nào${gvMine && realMe() ? " của bạn" : ""} vào ${vnDate(d)}.</div>`}
-  <div class="card"><div class="row between"><h3>Phần còn quên cập nhật <span class="muted" style="font-weight:500">· 3 tuần gần nhất</span></h3>${Q.length ? `<span class="badge">${Q.length}</span>` : ""}</div>
+  <div class="card"><h3>Buổi còn quên cập nhật ${Q.length ? `<span class="badge">${Q.length}</span>` : ""}</h3><div class="small muted">3 tuần gần nhất · bấm Cập nhật để điền bù</div>
     <div class="list" style="margin-top:8px">${Q.length ? Q.map(q => `<div class="row"><b>${vnDate(q.d)}</b><span class="chip">${esc(q.l.ten)}</span><span class="small" style="color:var(--red)">Thiếu: ${esc(q.miss.join(", "))}</span><button class="btn sm" data-fix="${esc(q.l.id)}|${q.d}">Cập nhật ›</button></div>`).join("") : `<p class="muted small">Không còn buổi nào thiếu. Tốt lắm! 🎉</p>`}</div></div>
   <div class="card"><div class="row between"><h3>Thống kê tháng ${m.slice(5)}/${m.slice(0, 4)}</h3>${names.length > 1 || GV.admin ? `<select class="in" id="who" style="width:auto">${names.map(n => `<option ${n === gvWho ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>` : `<span class="small muted">${esc(gvWho)}</span>`}</div>
     ${S ? `<div class="stats" style="margin-top:10px"><div class="stat"><small>Số buổi</small><b>${S.so}</b></div><div class="stat"><small>Buổi chưa dạy</small><b>${S.chua}</b></div><div class="stat"><small>Buổi đã dạy</small><b>${S.daday}</b></div><div class="stat"><small>Buổi dạy thay</small><b>${S.thay}</b></div><div class="stat ${S.nghi ? "warn" : ""}"><small>Nghỉ dạy</small><b>${S.nghi}</b></div>${S.quen > 0 ? `<div class="stat warn"><small>Chưa ghi nhật ký</small><b>${S.quen}</b></div>` : ""}</div>
