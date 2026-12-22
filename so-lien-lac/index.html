@@ -535,6 +535,24 @@ body{overflow-wrap:break-word}.box,.pcard,.phw,.tnote p,.praise{overflow-wrap:an
   .phsheet:not([hidden]){align-items:center}.phsheet .sh-in{border-radius:26px}
 }
 @media (min-width:1650px){#rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.gvmain #rows .kidrow{margin-top:0;grid-template-columns:130px 1fr}}
+/* ===== CHỮ TO, DỄ ĐỌC CHO PHỤ HUYNH (22/12/2026): nội dung từ 15px, nhãn phụ từ 13px ===== */
+.outb{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;height:40px!important;padding:0 14px;border-radius:99px;font:800 14px Nunito,sans-serif;white-space:nowrap;flex:none}.outb svg{width:17px;height:17px}
+.phbar .outb{background:#fff;color:var(--navy)}.nb,.badge{font-size:11.5px!important}
+.phero .phtop{margin-bottom:10px;z-index:2}.phero .phtop small{font-size:15.5px;font-weight:700}.phero .hi{padding-right:0}
+.phx{font-size:16.5px;line-height:1.55}
+.phx .card,.phx .box,.phx .tnote p,.phx .pnext p,.phx .ppost p,.phx .pover p,.phx .ov3 .o,.phx .ptoday .sub{font-size:16px}
+.phx .small,.phx .hint2,.phx .ppost .meta,.phx .pjour .hint,.phx .phqua small{font-size:14.5px}
+.phx .hint2,.phx .ppost .meta,.phx .pjour .src{color:#5b6476}
+.phx .tg,.phx .okc,.phx .chip,.phx .pjour .src,.phx .bd small,.phx .ppost .lbl,.phx .ppost .cnt,.phx .ring small,.phx .kv div small,.phx .phw .steps span,.phx table.t th{font-size:13.5px}
+.phx .phw small{font-size:14px;text-transform:none;letter-spacing:0;opacity:1}.phx .phw .steps span{opacity:1}
+.phx .kv div small{text-transform:none;letter-spacing:0;color:#5b6476}
+.phx .psec .lk{font-size:15px;font-weight:800;padding:6px 0}.phx .psec h2{font-size:20px}
+.phero .cls{font-size:13.5px!important}.praise{font-size:15.5px}.phbar small{font-size:14px}.phbar h2{font-size:20px}
+.phx .pquick>*{font-size:14px;font-weight:700;padding:14px 4px 12px}
+.phnav>button{font-size:13px!important}.phsheet .shgrid button{font-size:14.5px}
+.phx .btn,.phx .phw .b1,.phx .phw .b2,.phx .phw .b3{font-size:16px;min-height:46px}
+@media (max-width:420px){.phx .pquick>*{font-size:13px}.phnav>button{font-size:12.5px!important}.phero h1{font-size:25px}}
+@media (min-width:1000px){.phnav>button{font-size:16px!important}.phbar h2{font-size:25px}.phero h1{font-size:33px}}
 </style>
 </head>
 <body>
@@ -784,7 +802,8 @@ function phLogin(err) {
       const pc = await api({t: "ph_chung", pass: raw});
       if (pc.ok) {
         reset(); $("#go").style.display = "none"; $("#code").disabled = true; $("#err").textContent = "";
-        $("#dsbe").innerHTML = `<p class="muted" style="margin:14px 0 8px"><b>${pc.lop ? esc(pc.lop) + " · ba" : "Ba"} mẹ chọn tên con:</b></p><div class="bes">${pc.ds.map(k => `<button class="btn lg be" data-hv="${esc(k.id)}"><b>${esc(k.goi)}</b><span class="small muted">${esc(k.ten === k.goi ? k.lop : k.ten + " · " + k.lop)}</span></button>`).join("")}</div>`;
+        $("#dsbe").innerHTML = `<p class="muted" style="margin:14px 0 8px"><b>${pc.lop ? esc(pc.lop) + " · ba" : "Ba"} mẹ chọn tên con:</b></p><div class="bes">${pc.ds.map(k => `<button class="btn lg be" data-hv="${esc(k.id)}"><b>${esc(k.goi)}</b><span class="small muted">${esc(k.ten === k.goi ? k.lop : k.ten + " · " + k.lop)}</span></button>`).join("")}</div><button type="button" class="btn" id="lai" style="width:100%;margin-top:12px">${I("back")} Nhập mật khẩu khác</button>`;
+        $("#lai").onclick = () => phLogin();
         $$("[data-hv]").forEach(b => b.onclick = async () => {
           $$("[data-hv]").forEach(x => x.disabled = true); b.innerHTML = `<span class="spin"></span> Đang mở sổ của con…`;
           const r = await api({t: "ph_data", pass: raw, hv: b.dataset.hv});
@@ -845,12 +864,12 @@ function phRender() {
   const isHome = phTab === "tong", cur = PH_MORE.find(x => x[0] === phTab) || {btvn: ["btvn", "Bài về nhà", "list"], tin: ["tin", "Bảng tin lớp", "news"]}[phTab] || ["", "", "home"];
   const next = BADGES.find(b => b[0] > c.diem.tong) || BADGES[BADGES.length - 1];
   app.innerHTML = `${demoNote("ph")}<div class="phx">
-  ${isHome ? `<header class="phero"><button class="hbtn hout" id="out" aria-label="Đăng xuất" title="Đăng xuất">${I("out")}</button>
-    <div class="hi"><div class="av2">${esc((ten || "?").trim()[0] || "?")}</div><div><small>Chào ba mẹ 👋</small><h1>${esc(h.goi ? "Bé " + h.goi : h.ten)}</h1><span class="cls">${esc(l.ten || h.lop)}${l.lich ? " · " + esc(String(l.lich).split("·")[0].trim()) : ""}</span></div>
+  ${isHome ? `<header class="phero"><div class="phtop"><small>Chào ba mẹ 👋</small><span class="sp"></span><button class="hbtn outb" id="out">${I("out")}<span>Đăng xuất</span></button></div>
+    <div class="hi"><div class="av2">${esc((ten || "?").trim()[0] || "?")}</div><div><h1>${esc(h.goi ? "Bé " + h.goi : h.ten)}</h1><span class="cls">${esc(l.ten || h.lop)}${l.lich ? " · " + esc(String(l.lich).split("·")[0].trim()) : ""}</span></div>
       <div class="kidsart" aria-hidden="true"><img src="ban-nam.webp" alt=""><img src="ban-nu.webp" alt=""></div></div>
     ${praise ? `<div class="praise"><b>${esc(praiseSrc ? coTen : "Cô nhận xét")}:</b> ${esc(praise)}</div>` : ""}</header>
   <section class="rings" aria-label="Tiến độ của con">${ring(c.co, c.buoi, "#1f8a52", "#e3f6ec", "Buổi đi học", `${c.co}/${c.buoi}`)}${ring(c.hwOk, c.hw, "#d9682a", "#fff0e4", "Bài về nhà đã làm", `${c.hwOk}/${c.hw}`)}${ring(c.diem.tong, next[0], "#f2b51c", "#fff6d6", "Sao của con", `${c.diem.tong}⭐`)}</section>`
-  : `<header class="phbar"><button class="hbtn" data-nav="tong" aria-label="Về trang chủ">${I("back")}</button><div><small>${esc(h.goi || h.ten)}</small><h2>${cur[1]}</h2></div><span class="sp"></span><button class="hbtn" id="out" aria-label="Đăng xuất">${I("out")}</button></header>`}
+  : `<header class="phbar"><button class="hbtn" data-nav="tong" aria-label="Về trang chủ">${I("back")}</button><div><small>${esc(h.goi || h.ten)}</small><h2>${cur[1]}</h2></div><span class="sp"></span><button class="hbtn outb" id="out">${I("out")}<span>Đăng xuất</span></button></header>`}
   <div id="phb"></div></div>
   <nav class="phnav"><button data-nav="tong" class="${isHome ? "on" : ""}">${I("home")}<span>Trang chủ</span></button><button data-nav="btvn" class="${phTab === "btvn" ? "on" : ""}">${I("list")}<span>Bài về nhà</span>${c.chua.length ? `<i class="nb">${c.chua.length}</i>` : ""}</button>
     <a class="mid" href="${gameUrl}" aria-label="Con chơi game">${I("game")}</a>
@@ -874,14 +893,19 @@ function phRender() {
     const hwLast = nk.find(x => x.btvn), hwD = hwLast ? ddOf(hwLast.ngay) : {}, anhOk = hwLast && (P.anh || []).some(a => a.ngay === hwLast.ngay);
     const steps = hwLast ? [["Con chơi game", hwD.gsao > 0], ["Ba mẹ báo / gửi ảnh", !!(hwD.phbao || anhOk)], ["Cô chấm bài", hwD.btvn === "Đã làm"]] : [];
     const doneN = steps.filter(x => x[1]).length;
-    const tong = c.diem.tong, nb = BADGES.find(b => b[0] > tong), prevM = [...BADGES].reverse().find(b => b[0] <= tong);
-    const tins = (P.tin || []).slice().sort((a, b) => b.ngay.localeCompare(a.ngay)).slice(0, 2);
+    const tins = (P.tin || []).slice().sort((a, b) => b.ngay.localeCompare(a.ngay)).slice(0, 1);
     const hot = P.hotline ? telOf(P.hotline) : "";
     B.innerHTML = `
+    <div class="psec"><h2>Ba mẹ cần gì?</h2></div>
+    <nav class="pquick"><button data-nav="nghi"><span class="qc" style="background:var(--k-sky);color:var(--k-skyd)">${I("calx")}</span>Xin nghỉ${nghiCho ? `<i class="nb">${nghiCho}</i>` : ""}</button>
+      <button data-q="hp"><span class="qc" style="background:var(--k-mint);color:var(--k-mintd)">${I("money")}</span>Học phí${P.goi && P.goi.con <= 2 ? `<i class="nb">!</i>` : ""}</button>
+      <button data-nav="kq"><span class="qc" style="background:var(--k-sun);color:var(--k-sund)">${I("award")}</span>Kết quả thi</button>
+      ${hot ? `<a href="https://zalo.me/${hot.replace(/^\+?84/, "0")}" target="_blank" rel="noopener"><span class="qc" style="background:var(--k-lilac);color:var(--k-lilacd)">${I("chat")}</span>Nhắn cô</a>` : `<button data-nav="nx"><span class="qc" style="background:var(--k-lilac);color:var(--k-lilacd)">${I("chat")}</span>Nhận xét</button>`}</nav>
+    <div id="hpbox"></div>
     <div class="psec"><h2>${last && last.ngay === todayStr() ? "Hôm nay con học" : "Buổi học gần nhất"}</h2><button class="lk" data-nav="nx">Các buổi ›</button></div>
     ${last ? `<article class="pcard ptoday"><div class="hd"><span class="tg">${last.buoi ? esc(buoiTen(plan || last, l)) + " · " : ""}${vnDate(last.ngay)}</span><span class="sp"></span>${lastDD.dd ? `<span class="okc ${lastDD.dd === "Vắng" ? "r" : lastDD.dd === "Phép" ? "b" : ""}">${lastDD.dd === "Có mặt" || lastDD.dd === "Muộn" ? "✓ " : ""}${esc(lastDD.dd)}</span>` : ""}</div>
       <h3>${esc(title || "Buổi học")}</h3><div class="sub">${esc(plan ? plan.noidung : String(last.noidung || "").split("\n")[0].split(":").slice(1).join(":").trim() || "")}</div>
-      ${words.length ? `<div class="words">${words.slice(0, 6).map((w, i) => `<button class="word w${i % 3}" data-say="${esc(w)}"><span class="spk">${I("vol")}</span><span class="we">${emo(w) || `<b class="wl">${esc(w[0].toUpperCase())}</b>`}</span><b>${esc(w)}</b></button>`).join("")}</div><div class="hint2">Bấm vào thẻ để nghe con đọc theo nhé</div>` : ""}
+      ${words.length ? `<div class="words">${words.slice(0, 6).map((w, i) => `<button class="word w${i % 3}" data-say="${esc(w)}"><span class="spk">${I("vol")}</span><span class="we">${emo(w) || `<b class="wl">${esc(w[0].toUpperCase())}</b>`}</span><b>${esc(w)}</b></button>`).join("")}</div><div class="hint2">Bấm vào thẻ để nghe, con đọc theo nhé</div>` : ""}
       ${lastDD.nx || lastDD.sao ? `<div class="tnote"><div class="tav">${esc((l.gv || "C").replace(/^(cô|thầy)\s*/i, "")[0] || "C")}</div><p><b>${esc(coTen)} nhận xét</b> <span class="stars">${stars(lastDD.sao)}</span>${lastDD.nx ? `<br>${nl(lastDD.nx)}` : ""}</p></div>` : ""}</article>`
       : `<div class="pcard pempty">Chưa có buổi học nào được ghi. Sau buổi đầu tiên, cô sẽ cập nhật bài học ở đây.</div>`}
     ${hwLast ? `<div class="psec"><h2>${hwD.btvn === "Đã làm" ? "Bài về nhà gần nhất" : "Bài về nhà của con"}</h2><button class="lk" data-nav="btvn">Tất cả ›</button></div>
@@ -892,23 +916,11 @@ function phRender() {
       ${hwD.phbao ? "" : `<button class="b3" data-hwq="${esc(hwLast.ngay)}">Con đã làm xong ✓</button>`}</section>` : ""}
     <div class="psec"><h2>Điểm đổi quà</h2><button class="lk" data-nav="qua">Chi tiết ›</button></div>
     ${phQuaCard(P, ten)}
-    <div class="psec"><h2>Hành trình sao</h2></div>
-    <section class="pcard pjour"><div class="row1"><div class="big">⭐</div><div style="flex:1"><b>${tong}${nb ? ` / ${nb[0]} sao` : " sao"}</b>${bar(nb ? Math.round((tong - (prevM ? prevM[0] : 0)) * 100 / (nb[0] - (prevM ? prevM[0] : 0))) : 100)}
-      <div class="hint"><span class="src">${c.diem.sao} sao trên lớp · +${c.diem.cong} điểm cộng · ${c.diem.game} sao game</span>${nb ? `Còn <b>${nb[0] - tong} sao</b> nữa ${esc(ten)} nhận huy hiệu <b>${nb[2]}</b> ${nb[1]}` : `${esc(ten)} đã nhận đủ huy hiệu. Tuyệt vời!`}</div></div></div>
-      <div class="badges">${BADGES.map((b, i) => `<div class="bd ${tong >= b[0] ? "" : "lock"}"><div class="c" style="background:${BADGE_BG[i]}">${b[1]}</div><small>${b[2]}<br><em>${b[0]} sao</em></small></div>`).join("")}</div></section>
-    <div class="psec"><h2>Ba mẹ cần gì?</h2></div>
-    <nav class="pquick"><button data-nav="nghi"><span class="qc" style="background:var(--k-sky);color:var(--k-skyd)">${I("calx")}</span>Xin nghỉ${nghiCho ? `<i class="nb">${nghiCho}</i>` : ""}</button>
-      <button data-q="hp"><span class="qc" style="background:var(--k-mint);color:var(--k-mintd)">${I("money")}</span>Học phí${P.goi && P.goi.con <= 2 ? `<i class="nb">!</i>` : ""}</button>
-      <button data-nav="kq"><span class="qc" style="background:var(--k-sun);color:var(--k-sund)">${I("award")}</span>Kết quả thi</button>
-      ${hot ? `<a href="https://zalo.me/${hot.replace(/^\+?84/, "0")}" target="_blank" rel="noopener"><span class="qc" style="background:var(--k-lilac);color:var(--k-lilacd)">${I("chat")}</span>Nhắn cô</a>` : `<button data-nav="nx"><span class="qc" style="background:var(--k-lilac);color:var(--k-lilacd)">${I("chat")}</span>Nhận xét</button>`}</nav>
-    <div id="hpbox"></div>
     <div class="psec"><h2>Bảng tin lớp</h2><button class="lk" data-nav="tin">Xem tất cả ›</button></div>
     ${tins.length ? tins.map(x => `<article class="pcard ppost"><div class="ph t-${x.loai === "Ngoại khoá" ? "a" : x.loai === "Hình ảnh lớp" ? "g" : x.loai === "Thông báo" ? "r" : "b"}" data-tg="${x._r}"><span class="lbl">${x.loai === "Hình ảnh lớp" ? "📸" : x.loai === "Ngoại khoá" ? "🎈" : x.loai === "Thông báo" ? "📣" : "📚"} ${esc(x.loai)}</span>${x.nanh ? `<span class="cnt">${x.nanh} ảnh</span>` : `<div class="kidsart" aria-hidden="true"><img src="ban-nam.webp" alt=""><img src="ban-nu.webp" alt=""></div>`}</div>
       <div class="bd2"><h4>${esc(x.tieude || "")}</h4>${x.noidung ? `<p>${nl(String(x.noidung).slice(0, 220))}${String(x.noidung).length > 220 ? "…" : ""}</p>` : ""}<div class="meta">${esc(x.nguoi || "AZKid")} · ${vnDate(x.ngay)}</div></div></article>`).join("")
       : `<div class="pcard pempty">Cô sẽ đăng hình ảnh lớp, ngoại khoá và thông báo ở đây.</div>`}
     ${next ? `<div class="psec"><h2>Buổi tới</h2></div><div class="pcard pnext"><span class="tg">${esc(buoiTen(next, l))}</span><b>${esc(next.chude)}</b><p>${esc(next.noidung)}</p>${next.tuvung ? `<div class="small muted">Từ vựng · mẫu câu: ${esc(next.tuvung)}</div>` : ""}</div>` : ""}
-    ${h.tongquan || h.manh || h.can || h.muctieu ? `<div class="psec"><h2>Cô đánh giá chung</h2></div><div class="pcard pover">${h.tongquan ? `<p>${nl(h.tongquan)}</p>` : ""}
-      <div class="ov3">${h.manh ? `<div class="o g"><b>💪 Con làm tốt</b>${nl(h.manh)}</div>` : ""}${h.can ? `<div class="o a"><b>🎯 Cần luyện</b>${nl(h.can)}</div>` : ""}${h.muctieu ? `<div class="o b"><b>🚩 Mục tiêu</b>${nl(h.muctieu)}</div>` : ""}</div></div>` : ""}
     <div class="pcard pinfo"><b>Thông tin lớp</b><div class="kv">${l.lich ? `<div><small>Lịch học</small>${esc(l.lich)}</div>` : ""}${l.phong ? `<div><small>Địa điểm</small>${esc(l.phong)}</div>` : ""}${l.gv ? `<div><small>Giáo viên</small>${esc(l.gv)}</div>` : ""}${l.giaotrinh ? `<div><small>Giáo trình</small>${esc(l.giaotrinh)}</div>` : ""}${P.hotline ? `<div><small>Liên hệ</small><a href="tel:${telOf(P.hotline)}">${esc(P.hotline)}</a></div>` : ""}</div></div>`;
     phGom(B);
     $$("#phb [data-nav]").forEach(b => b.onclick = () => { phTab = b.dataset.nav; phRender(); window.scrollTo(0, 0); });
@@ -947,7 +959,8 @@ function phRender() {
   }
   if (phTab === "nx") {
     const days = [...new Set([...P.dd.map(x => x.ngay), ...nk.map(x => x.ngay)])].filter(Boolean).sort().reverse();
-    B.innerHTML = `<div class="card"><h3>Nhận xét từng buổi</h3><div class="tl">${days.length ? days.map(d => { const x = ddOf(d), k = nk.find(n => n.ngay === d);
+    B.innerHTML = `${h.tongquan || h.manh || h.can || h.muctieu ? `<div class="card pover"><h3 style="margin-bottom:8px">Cô đánh giá chung</h3>${h.tongquan ? `<p>${nl(h.tongquan)}</p>` : ""}
+      <div class="ov3">${h.manh ? `<div class="o g"><b>💪 Con làm tốt</b>${nl(h.manh)}</div>` : ""}${h.can ? `<div class="o a"><b>🎯 Cần luyện</b>${nl(h.can)}</div>` : ""}${h.muctieu ? `<div class="o b"><b>🚩 Mục tiêu</b>${nl(h.muctieu)}</div>` : ""}</div></div>` : ""}<div class="card"><h3>Nhận xét từng buổi</h3><div class="tl">${days.length ? days.map(d => { const x = ddOf(d), k = nk.find(n => n.ngay === d);
       return `<div class="it ${x.dd === "Có mặt" || x.dd === "Muộn" ? "on" : ""}"><div class="d">${vnDate(d)} ${x.dd ? `<span class="chip ${x.dd === "Vắng" ? "r" : x.dd === "Phép" ? "b" : x.dd === "Muộn" ? "a" : "g"}">${esc(x.dd)}</span>` : ""} <span class="stars">${stars(x.sao)}</span></div>
         ${k && k.noidung ? `<div class="small muted">Học: ${esc(k.noidung)}</div>` : ""}${x.nx ? `<div class="box">${nl(x.nx)}</div>` : ""}${x.pd ? `<div class="small">${x.pdx ? `✅ Cô đã phụ đạo bù (${esc(x.pdx)})` : "📌 Cô sẽ xếp buổi phụ đạo bù cho con"}</div>` : ""}${x.btvn ? `<div class="small">Bài về nhà: <b>${nl(x.btvn)}</b></div>` : ""}</div>`; }).join("") : `<p class="empty">Chưa có buổi học nào.</p>`}</div></div>`;
   }
@@ -987,11 +1000,17 @@ function phQuaCard(P, ten, full) {
     ${du.length ? `<div style="margin-top:8px;font-size:13.5px">🎁 Con đã đủ điểm đổi ${du.length} loại quà</div>` : ""}
     ${full ? "" : `<button class="lkq" data-nav="qua">Xem điểm từng mục và quà ›</button>`}</section>`;
 }
+function phSao(c, ten) {
+  const tong = c.diem.tong, nb = BADGES.find(b => b[0] > tong), prevM = [...BADGES].reverse().find(b => b[0] <= tong);
+  return `<section class="card pjour"><h3 style="margin-bottom:10px">Huy hiệu sao của con</h3><div class="row1"><div class="big">⭐</div><div style="flex:1"><b>${tong}${nb ? ` / ${nb[0]} sao` : " sao"}</b>${bar(nb ? Math.round((tong - (prevM ? prevM[0] : 0)) * 100 / (nb[0] - (prevM ? prevM[0] : 0))) : 100)}
+      <div class="hint"><span class="src">${c.diem.sao} sao trên lớp · +${c.diem.cong} điểm cộng · ${c.diem.game} sao game</span>${nb ? `Còn <b>${nb[0] - tong} sao</b> nữa ${esc(ten)} nhận huy hiệu <b>${nb[2]}</b> ${nb[1]}` : `${esc(ten)} đã nhận đủ huy hiệu. Tuyệt vời!`}</div></div></div>
+      <div class="badges">${BADGES.map((b, i) => `<div class="bd ${tong >= b[0] ? "" : "lock"}"><div class="c" style="background:${BADGE_BG[i]}">${b[1]}</div><small>${b[2]}<br><em>${b[0]} sao</em></small></div>`).join("")}</div></section>`;
+}
 function phQua(B, P, ten) {
   const Q = P.quyche || QC0, d = P.diem || DM0, con = d.con;
   const L = P.dd.filter(x => x.dd || x.cong || x.gl || x.vd).sort((a, b) => b.ngay.localeCompare(a.ngay));
   const S = [...(P.qua || [])].sort((a, b) => a.diem - b.diem), D = [...(P.doi || [])].sort((a, b) => b.ngay.localeCompare(a.ngay));
-  B.innerHTML = `${phQuaCard(P, ten, true)}
+  B.innerHTML = `${phQuaCard(P, ten, true)}${phSao(phCalc(P), ten)}
   <div class="card"><h3>Điểm con đã tích</h3><div class="mucs">${MUC.map(([k, t, e]) => `<div><span>${e}</span><span>${t}</span><b>${sg(d[k])}</b></div>`).join("")}
     ${d.thi ? `<div><span>🏅</span><span>Thưởng thi cuối khoá</span><b>${sg(d.thi)}</b></div>` : ""}${d.dc ? `<div><span>📌</span><span>Điểm tồn / điều chỉnh</span><b>${sg(d.dc)}</b></div>` : ""}${d.doi ? `<div><span>🎁</span><span>Đã đổi quà</span><b>${sg(-d.doi)}</b></div>` : ""}</div></div>
   <div class="card"><h3>Quà con có thể đổi</h3><p class="small muted">Con đủ điểm thì nói với cô ở lớp để đổi quà. Đổi xong, số điểm của món quà được trừ đi.</p>
@@ -1104,7 +1123,7 @@ function gvRender() {
   <div class="gvshell"><aside class="gvside">${lopChips}
       ${groups.map(([g, it]) => `<div class="navg"><div class="navt">${g}</div>${it.map(navBtn).join("")}</div>`).join("")}
       <button type="button" class="navout js-out">${I("out")}<span>Đăng xuất</span></button></aside>
-    <main class="gvmain"><header class="gvhero"><div class="ghtop"><span class="hello">Chào ${esc(chao)} 👋 · ${vnDate(GV.today)}</span><button type="button" class="hbtn js-out" aria-label="Đăng xuất" title="Đăng xuất">${I("out")}</button></div>
+    <main class="gvmain"><header class="gvhero"><div class="ghtop"><span class="hello">Chào ${esc(chao)} 👋 · ${vnDate(GV.today)}</span><button type="button" class="hbtn outb js-out">${I("out")}<span>Đăng xuất</span></button></div>
       <div class="gvtitle"><span class="ic">${I(cur[2])}</span><div><h2>${cur[1]}</h2><div class="sub">${LOP_TRUOC.includes(gvTab) && !lopOpen ? "Chọn lớp để bắt đầu" : esc(lopOf(gvLop).ten || "")}</div></div></div>
       <div class="gvlopm">${lopChips}</div>
       ${gvTab === "homnay" ? `<div class="hstats">${hst.map(([k, v, t, c]) => `<button type="button" class="hs ${c}" ${k ? `data-nav="${k}"` : ""}><b>${v}</b><small>${t}</small></button>`).join("")}</div>` : ""}</header>
