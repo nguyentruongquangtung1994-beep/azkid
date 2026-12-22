@@ -860,7 +860,7 @@ function phRender() {
   const nkS = [...P.nk].sort((a, b) => b.ngay.localeCompare(a.ngay)), lastN = nkS[0], lastD = lastN ? (P.dd.find(x => x.ngay === lastN.ngay) || {}) : {};
   const praiseSrc = [...P.dd].filter(x => x.nx).sort((a, b) => b.ngay.localeCompare(a.ngay))[0];
   const coTen = l.gv ? (/^(cô|thầy|ms|mr)/i.test(l.gv) ? l.gv : "Cô " + l.gv) : "Cô";
-  const praise = praiseSrc ? praiseSrc.nx : (h.tongquan ? String(h.tongquan).split(/(?<=\.)\s/)[0] : "");
+  const praise = praiseSrc ? praiseSrc.nx : (h.tongquan ? (String(h.tongquan).match(/^[\s\S]*?\.(?=\s)/) || [String(h.tongquan)])[0] : "");
   const isHome = phTab === "tong", cur = PH_MORE.find(x => x[0] === phTab) || {btvn: ["btvn", "Bài về nhà", "list"], tin: ["tin", "Bảng tin lớp", "news"]}[phTab] || ["", "", "home"];
   const next = BADGES.find(b => b[0] > c.diem.tong) || BADGES[BADGES.length - 1];
   app.innerHTML = `${demoNote("ph")}<div class="phx">
@@ -1839,6 +1839,10 @@ function hpForm(hv, prev) {
     if (r) gvRender(); else $("#p_save").disabled = false; };
 }
 route();
+window.__chay = 1;
+</script>
+<script>/* máy quá cũ không chạy được phần trên → báo rõ thay vì trang trắng (chỉ dùng cú pháp cũ) */
+if (!window.__chay) { var _d = document.createElement("div"); _d.style.cssText = "position:fixed;left:16px;right:16px;top:90px;z-index:99999;background:#fff;color:#1b2333;border-radius:18px;padding:22px;font:600 18px/1.5 sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25)"; _d.innerHTML = "Trang chưa mở được trên trình duyệt này.<br><br>Ba mẹ thử mở link bằng Safari hoặc Chrome, hoặc cập nhật phần mềm điện thoại rồi mở lại giúp trung tâm nhé."; document.body.appendChild(_d); }
 </script>
 </body>
 </html>
