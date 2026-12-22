@@ -1,0 +1,13 @@
+{
+  "headers": [
+    {
+      "source": "/(game/audio|game/img|game/sfx|game/music|game/fonts|vosk|so-lien-lac/tu)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    }
+  ]
+}
