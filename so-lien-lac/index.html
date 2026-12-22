@@ -346,6 +346,7 @@ b,strong,table.t th{font-weight:600}
 .bd .c{width:52px;height:52px;margin:0 auto 5px;border-radius:50%;display:grid;place-items:center;font-size:23px}.bd small{font-size:10.5px;font-weight:600;color:#5b6476;line-height:1.25;display:block}.bd em{font-style:normal;color:#8a909c;font-weight:500}
 .bd.lock .c{filter:grayscale(1);opacity:.45}
 .pquick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 2px}
+.nsc{margin-top:10px}.nsr{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;margin:10px 0}.nsc .btn{width:100%}
 .pquick>*{position:relative;background:#fff;border:0;border-radius:18px;padding:12px 4px 10px;text-align:center;box-shadow:0 2px 10px rgba(11,20,36,.05);font:600 11.5px/1.25 Nunito,sans-serif;color:#1b2333;text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
 .qc{width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
 .nb{position:absolute;top:5px;right:8px;background:#E02020;color:#fff;font:700 10px/17px Nunito,sans-serif;font-style:normal;border-radius:99px;min-width:17px;height:17px;padding:0 4px;text-align:center}
@@ -913,6 +914,7 @@ function phRender() {
       <button data-nav="kq"><span class="qc" style="background:var(--k-sun);color:var(--k-sund)">${I("award")}</span>Kết quả thi</button>
       ${hot ? `<a href="https://zalo.me/${hot.replace(/^\+?84/, "0")}" target="_blank" rel="noopener"><span class="qc" style="background:var(--k-lilac);color:var(--k-lilacd)">${I("chat")}</span>Nhắn cô</a>` : `<button data-nav="nx"><span class="qc" style="background:var(--k-lilac);color:var(--k-lilacd)">${I("chat")}</span>Nhận xét</button>`}</nav>
     <div id="hpbox">${P.goi ? `<div class="pcard" style="margin-top:10px"><b>Số buổi của con:</b> đã học ${P.goi.hoc} / ${P.goi.mua} buổi · còn <b>${Math.max(0, P.goi.con)}</b> buổi${bar(Math.min(100, Math.round(P.goi.hoc * 100 / (P.goi.mua || 1))))}${P.goi.con <= 2 ? `<p class="small" style="margin-top:6px">Con sắp hết buổi, ba mẹ liên hệ trung tâm để đăng ký tiếp nhé.</p>` : ""}</div>` : ""}</div>
+    <div id="nsbox">${h.sn ? "" : phSinhForm()}</div>
     <div class="psec"><h2>${last && last.ngay === todayStr() ? "Hôm nay con học" : "Buổi học gần nhất"}</h2><button class="lk" data-nav="nx">Các buổi ›</button></div>
     ${last ? `<article class="pcard ptoday"><div class="hd"><span class="tg">${last.buoi ? esc(buoiTen(plan || last, l)) + " · " : ""}${vnDate(last.ngay)}</span><span class="sp"></span>${lastDD.dd ? `<span class="okc ${lastDD.dd === "Vắng" ? "r" : lastDD.dd === "Phép" ? "b" : ""}">${lastDD.dd === "Có mặt" || lastDD.dd === "Muộn" ? "✓ " : ""}${esc(lastDD.dd)}</span>` : ""}</div>
       <h3>${esc(title || "Buổi học")}</h3><div class="sub">${esc(plan ? plan.noidung : String(last.noidung || "").split("\n")[0].split(":").slice(1).join(":").trim() || "")}</div>
@@ -932,8 +934,9 @@ function phRender() {
       <div class="bd2"><h4>${esc(x.tieude || "")}</h4>${x.noidung ? `<p>${nl(String(x.noidung).slice(0, 220))}${String(x.noidung).length > 220 ? "…" : ""}</p>` : ""}<div class="meta">${esc(x.nguoi || "AZKid")} · ${vnDate(x.ngay)}</div></div></article>`).join("")
       : `<div class="pcard pempty">Cô sẽ đăng hình ảnh lớp, ngoại khoá và thông báo ở đây.</div>`}
     ${next ? `<div class="psec"><h2>Buổi tới</h2></div><div class="pcard pnext"><span class="tg">${esc(buoiTen(next, l))}</span><b>${esc(next.chude)}</b><p>${esc(next.noidung)}</p>${next.tuvung ? `<div class="small muted">Từ vựng · mẫu câu: ${esc(next.tuvung)}</div>` : ""}</div>` : ""}
-    <div class="pcard pinfo"><b>Thông tin lớp</b><div class="kv">${l.lich ? `<div><small>Lịch học</small>${esc(l.lich)}</div>` : ""}${l.phong ? `<div><small>Địa điểm</small>${esc(l.phong)}</div>` : ""}${l.gv ? `<div><small>Giáo viên</small>${esc(l.gv)}</div>` : ""}${l.giaotrinh ? `<div><small>Giáo trình</small>${esc(l.giaotrinh)}</div>` : ""}${P.hotline ? `<div><small>Liên hệ</small><a href="tel:${telOf(P.hotline)}">${esc(P.hotline)}</a></div>` : ""}</div></div>`;
+    <div class="pcard pinfo"><b>Thông tin lớp</b><div class="kv">${h.sn ? `<div><small>Sinh nhật con</small>${esc(h.sn)} <button type="button" class="lk" id="nssua">Sửa</button></div>` : ""}${l.lich ? `<div><small>Lịch học</small>${esc(l.lich)}</div>` : ""}${l.phong ? `<div><small>Địa điểm</small>${esc(l.phong)}</div>` : ""}${l.gv ? `<div><small>Giáo viên</small>${esc(l.gv)}</div>` : ""}${l.giaotrinh ? `<div><small>Giáo trình</small>${esc(l.giaotrinh)}</div>` : ""}${P.hotline ? `<div><small>Liên hệ</small><a href="tel:${telOf(P.hotline)}">${esc(P.hotline)}</a></div>` : ""}</div></div>`;
     phGom(B);
+    phSinhBind(); if ($("#nssua")) $("#nssua").onclick = () => { $("#nsbox").innerHTML = phSinhForm(); phSinhBind(); $("#nsbox").scrollIntoView({behavior: "smooth", block: "center"}); };
     $$("#phb [data-nav]").forEach(b => b.onclick = () => { phTab = b.dataset.nav; phRender(); window.scrollTo(0, 0); });
     $$("[data-say]").forEach(b => b.onclick = () => { phSay(b.dataset.say); b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 300); });
     $$("[data-hwq]").forEach(b => b.onclick = async () => { b.disabled = true; const r = await api({t: "ph_hw", ...phA(), ngay: b.dataset.hwq, done: true}); if (!r.ok) { toast(r.err); b.disabled = false; return; } burst(b); toast("Đã báo cô: con làm xong 🎉"); phRefresh(); });
@@ -1003,6 +1006,23 @@ function phRender() {
   }
 }
 /* thẻ điểm đổi quà ở trang chủ phụ huynh */
+/* Ngày sinh: 3 ô chọn thay lịch, vì lịch trên điện thoại phải lùi nhiều năm mới tới */
+function phSinhForm() {
+  const y = +todayStr().slice(0, 4), so = (a, n) => Array.from({length: n}, (_, i) => a + i);
+  const o = (id, ten, ds) => `<select class="in" id="${id}" aria-label="${ten} sinh"><option value="">${ten}</option>${ds.map(v => `<option value="${v < 10 ? "0" + v : v}">${v}</option>`).join("")}</select>`;
+  return `<div class="pcard nsc"><b>🎂 Ngày sinh của con</b><p class="small muted">Ba mẹ điền giúp cô để hồ sơ của con đầy đủ nhé.</p><div class="nsr">${o("nsd", "Ngày", so(1, 31))}${o("nsm", "Tháng", so(1, 12))}${o("nsy", "Năm", so(y - 18, 17).reverse())}</div><button type="button" class="btn pri" id="nsok">Lưu ngày sinh</button></div>`;
+}
+function phSinhBind() {
+  const b = $("#nsok"); if (!b) return;
+  b.onclick = async () => {
+    const [d, m, y] = ["#nsd", "#nsm", "#nsy"].map(k => $(k).value);
+    if (!d || !m || !y) return toast("Ba mẹ chọn đủ ngày, tháng, năm nhé");
+    if (new Date(+y, +m - 1, +d).getDate() !== +d) return toast(`Tháng ${+m}/${y} không có ngày ${+d}, ba mẹ xem lại nhé`, 3500);
+    b.disabled = true; const r = await api({t: "ph_sinh", ...phA(), ngay: `${y}-${m}-${d}`});
+    if (!r.ok) { toast(r.err, 3500); b.disabled = false; return; }
+    toast(`Đã lưu ngày sinh ${d}/${m}/${y} 🎂`, 3500); phRefresh();
+  };
+}
 function phNext(P) { const con = (P.diem || DM0).con, Q = [...(P.qua || [])].sort((a, b) => a.diem - b.diem); return {con, du: Q.filter(x => x.diem <= con), next: Q.find(x => x.diem > con)}; }
 function phQuaCard(P, ten, full) {
   const {con, du, next} = phNext(P), n = Math.max(0, con);
@@ -1232,8 +1252,8 @@ function gvBuoi(B) {
 }
 function gvHV(B) {
   const kids = GV.hv.filter(h => h.lop === gvLop), other = GV.hv.filter(h => !GV.lop.some(l => l.id === h.lop));
-  const row = (h, i) => { const c = LOPC[i % LOPC.length], g = (GV.game || []).find(x => x.hv === h.id); return `<div class="hvc" style="--lc:${c[0]};--lc2:${c[1]}"><div class="hvt"><span class="hva">${esc((h.goi || h.ten).trim().split(" ").pop()[0] || "?")}</span><div><b>${esc(h.goi || h.ten)}</b><small>${esc(h.ten)}${h.namsinh ? " · " + esc(h.namsinh) : ""}</small></div><span class="chip ${h.trangthai === "Đang học" ? "g" : "a"}">${esc(h.trangthai || "")}</span></div>
-      <div class="hvi">${h.ph || h.sdt ? `<span>👪 ${esc([h.ph, h.sdt].filter(Boolean).join(" · "))}</span>` : `<span class="muted">Chưa có thông tin phụ huynh</span>`}<span>🔑 Mã phụ huynh <code>${esc(h.code)}</code></span><span>🎁 ${(h.diem || DM0).con} điểm${g ? ` · 🎮 ${g.choi} lượt game` : ""}</span></div>
+  const row = (h, i) => { const c = LOPC[i % LOPC.length], g = (GV.game || []).find(x => x.hv === h.id); return `<div class="hvc" style="--lc:${c[0]};--lc2:${c[1]}"><div class="hvt"><span class="hva">${esc((h.goi || h.ten).trim().split(" ").pop()[0] || "?")}</span><div><b>${esc(h.goi || h.ten)}</b><small>${esc(h.ten)}${h.namsinh && !h.ngaysinh ? " · " + esc(h.namsinh) : ""}</small></div><span class="chip ${h.trangthai === "Đang học" ? "g" : "a"}">${esc(h.trangthai || "")}</span></div>
+      <div class="hvi">${h.ph || h.sdt ? `<span>👪 ${esc([h.ph, h.sdt].filter(Boolean).join(" · "))}</span>` : `<span class="muted">Chưa có thông tin phụ huynh</span>`}<span>🎂 ${h.ngaysinh ? "Sinh ngày " + esc(h.ngaysinh.split("-").reverse().join("/")) : `<span class="muted">Chưa có ngày sinh</span>`}</span><span>🔑 Mã phụ huynh <code>${esc(h.code)}</code></span><span>🎁 ${(h.diem || DM0).con} điểm${g ? ` · 🎮 ${g.choi} lượt game` : ""}</span></div>
       <div class="hvb"><button class="btn sm" data-ed="${esc(h.id)}">${I("edit")} Sửa</button><button class="btn sm" data-inv="${esc(h.id)}">${I("copy")} Lời mời</button><button class="btn sm del" data-delhv="${esc(h.id)}">${I("trash")} Xoá</button></div></div>`; };
   B.innerHTML = `${GV.phpw ? `<div class="card" style="border:1.5px solid #B8913A"><div class="row between"><div><h3>Mật khẩu chung cho phụ huynh: <code style="font-size:1.1em">${esc(GV.phpw)}</code></h3><div class="small muted">Phụ huynh nhập mật khẩu này rồi chọn tên con, danh sách hiện tên bé của <b>mọi lớp</b>. Muốn tách lớp, dùng link riêng của từng lớp bên dưới. Đổi ở dòng “Mật khẩu phụ huynh chung” trong tab Cài đặt của Sheet.</div></div><button class="btn pri sm" id="phall">${I("copy")} Chép tin gửi nhóm phụ huynh</button></div></div>` : ""}
     <div class="card"><div class="row between"><h3>${esc(lopOf(gvLop).ten || "")} · ${kids.length} bé</h3><button class="btn pri" data-ed="">${I("plus")} Thêm học viên</button></div>
@@ -1254,7 +1274,7 @@ function hvForm(id, pre, after, back) {
   const h = GV.hv.find(k => k.id === id) || {lop: gvLop, trangthai: "Đang học", ngayvao: GV.today, ...(pre || {})};
   const F = $("#hvf");
   F.innerHTML = `<div class="card hvform"><h3>${id ? "Sửa: " + esc(h.ten) : "Thêm học viên"}</h3>
-    <div class="grid3"><div><label class="f">Họ tên *</label><input class="in" id="f_ten" value="${esc(h.ten || "")}"></div><div><label class="f">Tên gọi</label><input class="in" id="f_goi" value="${esc(h.goi || "")}"></div><div><label class="f">Năm sinh</label><input class="in" id="f_namsinh" value="${esc(h.namsinh || "")}"></div>
+    <div class="grid3"><div><label class="f">Họ tên *</label><input class="in" id="f_ten" value="${esc(h.ten || "")}"></div><div><label class="f">Tên gọi</label><input class="in" id="f_goi" value="${esc(h.goi || "")}"></div><div><label class="f">Ngày sinh</label><input class="in" type="date" id="f_ngaysinh" value="${esc(h.ngaysinh || "")}"></div><div><label class="f">Năm sinh (nếu chưa biết ngày)</label><input class="in" id="f_namsinh" value="${esc(h.namsinh || "")}"></div>
     <div><label class="f">Lớp</label><select class="in" id="f_lop">${GV.lop.map(l => `<option value="${esc(l.id)}" ${l.id === h.lop ? "selected" : ""}>${esc(l.ten)}</option>`).join("")}</select></div>
     <div><label class="f">Trạng thái</label><select class="in" id="f_trangthai">${["Đang học", "Học thử", "Bảo lưu", "Nghỉ học"].map(v => `<option ${v === h.trangthai ? "selected" : ""}>${v}</option>`).join("")}</select></div>
     <div><label class="f">Ngày vào học</label><input class="in" type="date" id="f_ngayvao" value="${esc(h.ngayvao || "")}"></div>
@@ -1268,6 +1288,7 @@ function hvForm(id, pre, after, back) {
   $("#f_x").onclick = () => F.innerHTML = "";
   $("#f_save").onclick = async () => {
     const v = {id}; ["ten", "goi", "namsinh", "lop", "trangthai", "ngayvao", "ph", "sdt", "email", "tongquan", "manh", "can", "muctieu", "noibo"].forEach(k => v[k] = $("#f_" + k).value);
+    if ($("#f_ngaysinh").value !== (h.ngaysinh || "")) v.ngaysinh = $("#f_ngaysinh").value;
     if ($("#f_newcode") && $("#f_newcode").checked) v.newcode = true;
     if (!v.ten.trim()) return toast("Nhập họ tên");
     $("#f_save").disabled = true; const r = await gvSend({t: "gv_hv", hv: v}, "Đã lưu học viên ✓");
