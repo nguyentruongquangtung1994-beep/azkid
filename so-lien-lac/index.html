@@ -875,11 +875,12 @@ function phRender() {
     <a class="mid" href="${gameUrl}" aria-label="Con chơi game">${I("game")}</a>
     <button data-nav="tin" class="${phTab === "tin" ? "on" : ""}">${I("news")}<span>Bảng tin</span></button><button id="phmore" class="${PH_MORE.some(x => x[0] === phTab) ? "on" : ""}">${I("grid")}<span>Thêm</span>${nghiCho ? `<i class="nb">${nghiCho}</i>` : ""}</button></nav>
   <div class="gvsheet phsheet" id="phsh" hidden><div class="sh-in"><div class="row between"><h3>Sổ liên lạc của ${esc(ten)}</h3><button type="button" class="btn ghost sm" id="phshx" aria-label="Đóng">${I("x")}</button></div>
-    <div class="shgrid">${PH_MORE.map(([k, t, ic, col]) => `<button data-nav="${k}" class="${k === phTab ? "on" : ""}"><span class="qc" style="background:var(--k-${col});color:var(--k-${col}d)">${I(ic)}</span>${t}${k === "nghi" && nghiCho ? `<span class="badge">${nghiCho}</span>` : ""}</button>`).join("")}</div>
+    <div class="shgrid">${PH_MORE.map(([k, t, ic, col]) => `<button data-nav="${k}" class="${k === phTab ? "on" : ""}"><span class="qc" style="background:var(--k-${col});color:var(--k-${col}d)">${I(ic)}</span>${t}${k === "nghi" && nghiCho ? `<span class="badge">${nghiCho}</span>` : ""}</button>`).join("")}<button type="button" id="phtm"><span class="qc" style="background:var(--k-mint);color:var(--k-mintd);font-size:24px">🎨</span>Tô màu</button></div>
     <button type="button" class="btn" id="out2" style="width:100%;margin-top:14px">${I("out")} Đăng xuất</button></div></div>`;
   const logout = () => { LS.set("azk_ph", null); LS.set("azk_ph_c", null); PH = null; phLogin(); };
   $("#out").onclick = logout; $("#out2").onclick = logout;
   $$("[data-nav]").forEach(b => b.onclick = () => { phTab = b.dataset.nav; phRender(); window.scrollTo(0, 0); });
+  $("#phtm").onclick = () => { location.href = "https://vocab.azenglish.vn/azkid/game/to-mau.html"; };
   const sh = $("#phsh"); $("#phmore").onclick = () => { sh.hidden = false; }; $("#phshx").onclick = () => { sh.hidden = true; }; sh.onclick = e => { if (e.target === sh) sh.hidden = true; };
   $(".phnav .mid").addEventListener("click", e => burst(e.currentTarget));
   const B = $("#phb"), ddOf = d => P.dd.find(x => x.ngay === d) || {};
