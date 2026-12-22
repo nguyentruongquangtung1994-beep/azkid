@@ -1,6 +1,7 @@
 /* 22/12/2026: game chuyển từ vocab.azenglish.vn/azkid/game/ về kid.azenglish.vn/game/. Lần mở đầu tiên trên mỗi máy: lấy sao, mã sổ liên lạc và tranh tô đã lưu ở tên miền cũ. */
 (function () {
   var CO = "azkid-chuyen-xong", CU = "https://vocab.azenglish.vn";
+  if (/\/game$/.test(location.pathname)) { location.replace(location.pathname + "/" + location.search + location.hash); return; }   // gõ thiếu dấu / cuối
   if (location.hostname !== "kid.azenglish.vn") return;
   try { if (localStorage.getItem(CO)) return; } catch (e) { return; }
   function sao(s) { try { return (JSON.parse(s) || {}).stars || 0; } catch (e) { return 0; } }
