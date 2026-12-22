@@ -636,7 +636,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&am
 /* link trong bài về nhà → nút gọn, bấm được, không tràn khung */
 const lkTen = u => { const h = (u.match(/^https?:\/\/([^\/?#]+)/i) || ["", ""])[1].replace(/^www\./, ""); return /kid\.azenglish\.vn\/game/.test(u) ? "🎮 Mở game AZKid" : /cambridge/.test(h) ? "🎧 Mở bài Cambridge" : /youtu/.test(h) ? "▶️ Xem video" : /drive\.google|docs\.google/.test(h) ? "📄 Mở tài liệu" : "🔗 Mở bài · " + h; };
 /* link game cũ cô đã ghi trong Sheet → nhà mới */
-const nhaMoi = s => String(s == null ? "" : s).replace(/(?:https?:\/\/)?vocab\.azenglish\.vn\/azkid(?:\/game)?\/?(?![\w-]*\/)/gi, "https://kid.azenglish.vn/game/");
+const nhaMoi = s => String(s == null ? "" : s).replace(/(?:https?:\/\/)?(?:vocab|kid)\.azenglish\.vn\/(?:azkid(?:\/game)?|game)(?![\w-])\/?(to-mau\.html|index\.html)?([?#][\w=&%+-]*)?/gi, (m, f, q, o, all) => { const sau = all.charAt(o + m.length); return "https://kid.azenglish.vn/game/" + (/^to-mau/i.test(f || "") ? "to-mau.html" : "") + (q && q.length > 1 ? q : "") + (sau && !/[\s).,;:!<"']/.test(sau) ? " " : ""); });   // chữ ghi dính sau link thì tách ra, không để thành địa chỉ sai
 const nl = s => esc(nhaMoi(s)).replace(/https?:\/\/(?:(?!&quot;|&#39;|&lt;|&gt;)[^\s<])+/gi, m => { const u = m.replace(/[).,;:!]+$/, ""); return `<a class="lkb" href="${u}" target="_blank" rel="noopener">${lkTen(u)}</a>${m.slice(u.length)}`; }).replace(/\n/g, "<br>");
 const app = $("#app");
 const PHOUT = r => { if (r && r.relogin && location.hash.includes("phu-huynh")) { LS.set("azk_ph", null); PH = null; phLogin(r.err); } return r; };
