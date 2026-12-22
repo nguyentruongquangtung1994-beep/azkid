@@ -634,8 +634,10 @@ const DEMO = !API;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 /* link trong bài về nhà → nút gọn, bấm được, không tràn khung */
-const lkTen = u => { const h = (u.match(/^https?:\/\/([^\/?#]+)/i) || ["", ""])[1].replace(/^www\./, ""); return /azkid\/game/.test(u) ? "🎮 Mở game AZKid" : /cambridge/.test(h) ? "🎧 Mở bài Cambridge" : /youtu/.test(h) ? "▶️ Xem video" : /drive\.google|docs\.google/.test(h) ? "📄 Mở tài liệu" : "🔗 Mở bài · " + h; };
-const nl = s => esc(s).replace(/https?:\/\/(?:(?!&quot;|&#39;|&lt;|&gt;)[^\s<])+/gi, m => { const u = m.replace(/[).,;:!]+$/, ""); return `<a class="lkb" href="${u}" target="_blank" rel="noopener">${lkTen(u)}</a>${m.slice(u.length)}`; }).replace(/\n/g, "<br>");
+const lkTen = u => { const h = (u.match(/^https?:\/\/([^\/?#]+)/i) || ["", ""])[1].replace(/^www\./, ""); return /kid\.azenglish\.vn\/game/.test(u) ? "🎮 Mở game AZKid" : /cambridge/.test(h) ? "🎧 Mở bài Cambridge" : /youtu/.test(h) ? "▶️ Xem video" : /drive\.google|docs\.google/.test(h) ? "📄 Mở tài liệu" : "🔗 Mở bài · " + h; };
+/* link game cũ cô đã ghi trong Sheet → nhà mới */
+const nhaMoi = s => String(s == null ? "" : s).replace(/(?:https?:\/\/)?vocab\.azenglish\.vn\/azkid(?:\/game)?\/?(?![\w-]*\/)/gi, "https://kid.azenglish.vn/game/");
+const nl = s => esc(nhaMoi(s)).replace(/https?:\/\/(?:(?!&quot;|&#39;|&lt;|&gt;)[^\s<])+/gi, m => { const u = m.replace(/[).,;:!]+$/, ""); return `<a class="lkb" href="${u}" target="_blank" rel="noopener">${lkTen(u)}</a>${m.slice(u.length)}`; }).replace(/\n/g, "<br>");
 const app = $("#app");
 const PHOUT = r => { if (r && r.relogin && location.hash.includes("phu-huynh")) { LS.set("azk_ph", null); PH = null; phLogin(r.err); } return r; };
 let TOUCHED = 0;
@@ -753,7 +755,7 @@ async function homePage() {
     <p>Bé ôn bài bằng game, ba mẹ theo dõi việc học của con sau mỗi buổi, giáo viên điểm danh và nhận xét ngay trên một trang.</p></div>
     <div class="kids"><img src="ban-nam.webp" alt="Bạn nam AZEnglish Kids vẫy tay"><img src="ban-nu.webp" alt="Bạn nữ AZEnglish Kids giơ ngón cái"></div></div>
   <div class="doors">
-    <a class="door g" href="https://vocab.azenglish.vn/azkid/game/"><span class="ic">${I("game")}</span><div><h2>Chơi game</h2><p>Nghe, nói, đọc theo bài học Pippa &amp; Pop</p></div><span class="go">Vào chơi ${I("arrow")}</span></a>
+    <a class="door g" href="https://kid.azenglish.vn/game/"><span class="ic">${I("game")}</span><div><h2>Chơi game</h2><p>Nghe, nói, đọc theo bài học Pippa &amp; Pop</p></div><span class="go">Vào chơi ${I("arrow")}</span></a>
     <a class="door p" href="#/phu-huynh"><span class="ic">${I("parent")}</span><div><h2>Phụ huynh</h2><p>Bài về nhà, nhận xét, điểm danh, kết quả, xin nghỉ</p></div><span class="go">Đăng nhập ${I("arrow")}</span></a>
     <a class="door t" href="#/giao-vien"><span class="ic">${I("teacher")}</span><div><h2>Giáo viên</h2><p>Điểm danh, nhận xét, chương trình, báo cáo</p></div><span class="go">Đăng nhập ${I("arrow")}</span></a>
   </div>
@@ -849,14 +851,22 @@ function ring(v, max, col, bg, label, txt) {
   const C = 163.4, p = max ? Math.max(0, Math.min(1, v / max)) : 0;
   return `<div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="${bg}" stroke-width="7"/><circle class="p" cx="32" cy="32" r="26" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}" transform="rotate(-90 32 32)"/></svg><span class="v">${txt}</span><small>${label}</small></div>`;
 }
-function phSay(w) { try { const u = new SpeechSynthesisUtterance(w); u.lang = "en-US"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+/* thẻ từ đọc bằng giọng của game (tools/giong_tu.py → tu/<từ>.mp3); từ chưa có file mới dùng giọng máy của điện thoại */
+const TU = "afternoon again age an and angry animal animals ant apple apples are arm arms aunt away baby bad bag bags ball balloon balls banana bananas bat bath bathroom beach beans bear beautiful bed bedroom bee beep behind big bike bikes bin bird birds birthday black blocks blub blue board boat body book books boots box boy boys bread breakfast brother brown brush bunny burger bus buses but butterflies butterfly bye cake camera can candle candy cap car care careful carrot carrots cars cat catch caterpillar caterpillars cats chair cheese chicken children chips chocolate circle clap classroom clean climb clock close closed clothes cloud cloudy coat coconut cold color colors colour come comes computer cook cookie cookies corn count cousin cow crayon crayons cream crocodile cut dad daddy dan dance day desk did dinner dirty do dog dogs doll dolls dolphin done donkey door down draw dress drink drive drum duck ear ears eat egg eggs eight eighteen elephant eleven emma eraser evening excellent eye eyes face fall family farm fast fat father feet fifteen find fine finger fingers fish five floor flower flowers fly food foot for four fourteen fox friday friend friends fries frog frogs fruit funny garden giraffe girl girls give glasses gloves glue go goat goes gold good good-morning good-night goodbye goose grandma grandpa grapes grass gray great green grey guitar hair hamster hand hands happy hare has hat have he head heart helicopter hello help helps her here hi hippo his home honk hooray hop horse hot house how hungry i ice ice-cream idea in insect is it jacket jeans jellyfish job juice jump jungle kangaroo kick kid kim kitchen kite kitty knee knees know ladybug ladybugs lake lamp leaf leaves left leg legs lemon lemonade letter letters like likes lion listen living-room lizard long look looks loud love lunch make makes man mango many me meow milk mirror missing mom mommy monday monkey moon morning mother motorbike mountain mouse mouth mouths my name neck new next next-to nice night nine nineteen no noodles nose not now number octopus of off oh ok old on one onion open orange ostrich our out owl ox paint pair pajamas panda pants paper parents park party patter pear peas pen pencil pencil-case pencils penguin penny people pet peter phone piano picky pig pineapple pink pippa pitter pizza plane play playground please point pop potato present pull purple put puts puzzle quack quiet rabbit rabbits race rain rainbow rainy read rectangle red rice ride right ring river robot rock rubber ruler run sad salad sandwich sandwiches saturday say scared scarf school scissors scooter sea see sees seesaw seven seventeen share shark she sheep shirt shoe shoes short shorts shoulders shower sick silver sing sings sister sit sit-down six sixteen skip skirt sky sleep sleepy slide slow small snail snake snow snowy sock socks sofa sorry soup spider spin spring square squeak squirrel stand stand-up star stomp stop store strawberry street summer sun sunday sunny super sweater swim swing t-shirt table tablet take talk tall tea teacher teddy teddy-bear teeth television ten thank thank-you thanks that the there these they thin thirsty thirteen this those three throw thursday tiger tired to today toes together tomato tommy too tooth tortoise touch toy toys train trains trash tree trees triangle truck try tuesday tummy turn turtle twelve twenty two uh-oh umbrella uncle under uniform up van vegetables very wake-up walk wall want wants wash watch water watermelon wave we wednesday week well whale what wheel where white who wind window windy wins winter with woman woof worm worms wow write yay yellow yes you young your yummy zebra zero zoo".split(" "), tenTu = w => w.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+let phAu = null;
+function phSayMay(w) { try { const u = new SpeechSynthesisUtterance(w); u.lang = "en-US"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function phSay(w) {
+  const k = tenTu(w); if (TU.indexOf(k) < 0) return phSayMay(w);
+  try { speechSynthesis.cancel(); } catch (e) {}
+  phAu = phAu || new Audio(); phAu.src = "tu/" + k + ".mp3"; const p = phAu.play(); if (p && p.catch) p.catch(e => { if (e.name !== "AbortError") phSayMay(w); });
+}
 function burst(el) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const r = el.getBoundingClientRect(); for (let i = 0; i < 14; i++) { const s = document.createElement("span"); s.className = "confetti"; s.textContent = ["⭐", "✨", "🌟"][i % 3]; s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px"; s.style.setProperty("--x", (Math.random() * 220 - 110) + "px"); s.style.setProperty("--y", (-Math.random() * 160 - 40) + "px"); document.body.appendChild(s); setTimeout(() => s.remove(), 1200); } }
 const PH_MORE = [["qua", "Điểm & quà", "gift", "sun"], ["nx", "Nhận xét", "chat", "sky"], ["ct", "Chương trình", "book", "lilac"], ["kq", "Kết quả thi", "award", "sun"], ["nghi", "Xin nghỉ", "calx", "peach"]];
 function phRender() {
   const P = PH, h = P.hv, l = P.lop || {}, c = phCalc(P);
   const ten = h.goi || h.ten;
   const nghiCho = P.nghi.filter(x => x.tt === "Chờ xác nhận").length;
-  const gameUrl = `https://vocab.azenglish.vn/azkid/game/?ma=${encodeURIComponent(P.code)}`;
+  const gameUrl = `https://kid.azenglish.vn/game/?ma=${encodeURIComponent(P.code)}`;
   const nkS = [...P.nk].sort((a, b) => b.ngay.localeCompare(a.ngay)), lastN = nkS[0], lastD = lastN ? (P.dd.find(x => x.ngay === lastN.ngay) || {}) : {};
   const praiseSrc = [...P.dd].filter(x => x.nx).sort((a, b) => b.ngay.localeCompare(a.ngay))[0];
   const coTen = l.gv ? (/^(cô|thầy|ms|mr)/i.test(l.gv) ? l.gv : "Cô " + l.gv) : "Cô";
@@ -880,7 +890,7 @@ function phRender() {
   const logout = () => { LS.set("azk_ph", null); LS.set("azk_ph_c", null); PH = null; phLogin(); };
   $("#out").onclick = logout; $("#out2").onclick = logout;
   $$("[data-nav]").forEach(b => b.onclick = () => { phTab = b.dataset.nav; phRender(); window.scrollTo(0, 0); });
-  $("#phtm").onclick = () => { location.href = "https://vocab.azenglish.vn/azkid/game/to-mau.html"; };
+  $("#phtm").onclick = () => { location.href = "https://kid.azenglish.vn/game/to-mau.html"; };
   const sh = $("#phsh"); $("#phmore").onclick = () => { sh.hidden = false; }; $("#phshx").onclick = () => { sh.hidden = true; }; sh.onclick = e => { if (e.target === sh) sh.hidden = true; };
   $(".phnav .mid").addEventListener("click", e => burst(e.currentTarget));
   const B = $("#phb"), ddOf = d => P.dd.find(x => x.ngay === d) || {};
@@ -1625,7 +1635,7 @@ const LEAD_TT = ["Mới", "Đã liên hệ", "Hẹn gặp / kiểm tra", "Đã t
 const LEAD_CL = {"Mới": "r", "Đã liên hệ": "a", "Hẹn gặp / kiểm tra": "b", "Học thử": "b", "Đã đăng ký": "g"};
 const NGUON = ["Facebook", "Zalo", "Người quen giới thiệu", "Phụ huynh AZ giới thiệu", "Đi ngang / biển hiệu", "Học viên AZ cũ", "Khác"];
 const CHANG = ["Pre-Starters", "Starters", "Movers", "Flyers", "KET", "PET"];
-const GOI = [["Tháng (8 buổi × 225.000đ)", 1800000, 1, 8], ["Khoá 3 tháng (24 buổi × 200.000đ)", 4800000, 3, 24], ["Khác", 0, 0, 0]];
+const GOI = [["Theo số buổi", 0, 0, 0], ["Tháng (8 buổi × 225.000đ)", 1800000, 1, 8], ["Khoá 3 tháng (24 buổi × 200.000đ)", 4800000, 3, 24], ["Khác", 0, 0, 0]];
 let tvF = "dang";
 const tvOpen = l => !["Đã đăng ký", "Chưa theo"].includes(l.tt);
 const tvDue = () => (GV.lead || []).filter(l => tvOpen(l) && (l.tt === "Mới" || (l.hen && l.hen <= GV.today))).length;
@@ -1638,7 +1648,7 @@ function tvText(l) {
     `• Lộ trình Cambridge AZKid: Pre-Starters → Starters → Movers → Flyers → KET → PET → IELTS`,
     `• Lớp nhóm 5 bạn · 90 phút/buổi · ${L.lich || "Thứ Bảy + Chủ Nhật buổi sáng"}`,
     `• Học phí: 225.000đ/buổi khi đóng theo tháng (8 buổi = 1.800.000đ) · 200.000đ/buổi khi đóng khoá 3 tháng (24 buổi = 4.800.000đ)`,
-    `• Mỗi buổi con có nhận xét riêng trong sổ liên lạc online, cuối tháng có báo cáo; con luyện ở nhà bằng game lớp học: https://vocab.azenglish.vn/azkid/game/`,
+    `• Mỗi buổi con có nhận xét riêng trong sổ liên lạc online, cuối tháng có báo cáo; con luyện ở nhà bằng game lớp học: https://kid.azenglish.vn/game/`,
     `Ba mẹ muốn AZ giữ chỗ cho con thì nhắn lại giúp AZ ạ. Cảm ơn ba mẹ!`].join("\n");
 }
 function gvTV(B) {
@@ -1800,18 +1810,19 @@ function tkForm(a) {
 /* ---------------- Học phí (chỉ quản lý) ---------------- */
 function gvHP(B) {
   const m = GV.today.slice(0, 7), thu = GV.hp.filter(p => p.ngay.startsWith(m)).reduce((a, p) => a + p.tien, 0);
-  const kids = GV.hv.filter(h => h.trangthai !== "Nghỉ học"), last = id => GV.hp.filter(p => p.hv === id).sort((a, b) => (b.den || "").localeCompare(a.den || ""))[0];
+  const kids = GV.hv.filter(h => h.trangthai !== "Nghỉ học"), last = id => GV.hp.filter(p => p.hv === id).sort((a, b) => (b.ngay || "").localeCompare(a.ngay || "") || b._r - a._r)[0];
   const soon = (() => { const x = new Date(GV.today + "T12:00"); x.setDate(x.getDate() + 7); return x.toISOString().slice(0, 10); })();
   B.innerHTML = `<div class="grid3"><div class="card"><div class="small muted">Thu tháng ${m.slice(5)}</div><div style="font-size:26px;font-weight:700">${money(thu)}</div><div class="small muted">${Math.round(thu / 500000)}% mục tiêu 50 triệu</div></div>
     <div class="card"><div class="small muted">Chưa đóng / hết hạn</div><div style="font-size:26px;font-weight:700">${kids.filter(h => { const p = last(h.id); return !p || (p.den && p.den < GV.today); }).length}</div></div>
     <div class="card"><div class="small muted">Sắp hết trong 7 ngày</div><div style="font-size:26px;font-weight:700">${kids.filter(h => { const p = last(h.id); return p && p.den >= GV.today && p.den <= soon; }).length}</div></div></div>
     <div class="card"><h3>Tình trạng từng bé</h3><p class="small muted">Còn buổi = buổi đã đóng − buổi đã học (Có mặt, Muộn, Vắng không phép). Nghỉ có phép không trừ, để học bù.</p><div class="scroll"><table class="t" style="margin-top:8px"><tr><th>Bé</th><th>Lớp</th><th>Gói gần nhất</th><th>Còn buổi</th><th>Hiệu lực đến</th><th></th></tr>
-    ${kids.map(h => { const p = last(h.id), c = !p || (p.den && p.den < GV.today) ? "r" : p.den <= soon ? "a" : "g", g = goiOf(h.id);
-      return `<tr><td><b>${esc(h.goi || h.ten)}</b></td><td>${esc(lopOf(h.lop).ten || h.lop)}</td><td>${p ? esc(p.goi) + " · " + money(p.tien) : "—"}</td><td>${g ? `<span class="chip ${g.con <= 0 ? "r" : g.con <= 2 ? "a" : "g"}">${g.con}/${g.mua}</span>` : "—"}</td><td><span class="chip ${c}">${p && p.den ? vnDate(p.den) : "Chưa đóng"}</span></td><td><button class="btn sm" data-thu="${esc(h.id)}">Ghi thu</button> <button class="btn sm" data-nhac="${esc(h.id)}">${I("copy")} Nhắc phí</button></td></tr>`; }).join("")}</table></div></div>
+    ${kids.map(h => { const p = last(h.id), c = !p || (p.den && p.den < GV.today) ? "r" : !p.den ? "g" : p.den <= soon ? "a" : "g", g = goiOf(h.id);
+      return `<tr><td><b>${esc(h.goi || h.ten)}</b></td><td>${esc(lopOf(h.lop).ten || h.lop)}</td><td>${p ? esc(p.goi) + (p.tien ? " · " + money(p.tien) : "") : "—"}</td><td>${g ? `<span class="chip ${g.con <= 0 ? "r" : g.con <= 2 ? "a" : "g"}">${g.con}/${g.mua}</span>` : "—"}</td><td><span class="chip ${c}">${!p ? "Chưa có gói" : p.den ? vnDate(p.den) : "Theo số buổi"}</span></td><td><button class="btn sm" data-thu="${esc(h.id)}">Thêm buổi</button> <button class="btn sm" data-nhac="${esc(h.id)}">${I("copy")} Nhắc phí</button></td></tr>`; }).join("")}</table></div></div>
     <div id="hpf"></div>
-    <div class="card"><h3>Lịch sử thu</h3><div class="scroll"><table class="t" style="margin-top:8px"><tr><th>Ngày</th><th>Bé</th><th>Gói</th><th>Số tiền</th><th>Đến</th><th>Người thu</th><th></th></tr>
-    ${[...GV.hp].sort((a, b) => b.ngay.localeCompare(a.ngay)).map(p => `<tr><td>${vnDate(p.ngay)}</td><td>${esc(p.ten)}</td><td>${esc(p.goi)}</td><td>${money(p.tien)}</td><td>${vnDate(p.den)}</td><td>${esc(p.nguoi || "")}</td><td><button class="btn sm" data-bn="${p._r}">Biên nhận</button> <button class="btn sm ghost" data-xp="${p._r}">Xoá</button></td></tr>`).join("") || `<tr><td colspan="7" class="muted">Chưa có khoản thu.</td></tr>`}</table></div></div>`;
+    <div class="card"><h3>Lịch sử thu</h3><div class="scroll"><table class="t" style="margin-top:8px"><tr><th>Ngày</th><th>Bé</th><th>Gói</th><th>Số buổi</th><th>Số tiền</th><th>Đến</th><th>Người thu</th><th></th></tr>
+    ${[...GV.hp].sort((a, b) => b.ngay.localeCompare(a.ngay)).map(p => `<tr><td>${vnDate(p.ngay)}</td><td>${esc(p.ten)}</td><td>${esc(p.goi)}</td><td>${p.sobuoi || "—"}</td><td>${p.tien ? money(p.tien) : `<span class="muted">Chưa nhập</span>`}</td><td>${vnDate(p.den) || "—"}</td><td>${esc(p.nguoi || "")}</td><td><button class="btn sm" data-sp="${p._r}">Sửa</button> ${p.tien ? `<button class="btn sm" data-bn="${p._r}">Biên nhận</button>` : ""} <button class="btn sm ghost" data-xp="${p._r}">Xoá</button></td></tr>`).join("") || `<tr><td colspan="8" class="muted">Chưa có khoản thu.</td></tr>`}</table></div></div>`;
   $$("[data-thu]").forEach(b => b.onclick = () => hpForm(b.dataset.thu, last(b.dataset.thu)));
+  $$("[data-sp]").forEach(b => b.onclick = () => { const p = GV.hp.find(x => x._r === +b.dataset.sp); hpForm(p.hv, null, p); });
   $$("[data-nhac]").forEach(b => b.onclick = () => { const h = GV.hv.find(k => k.id === b.dataset.nhac), g = goiOf(h.id), p = last(h.id);
     copy(`Dạ AZKid gửi ba mẹ bé ${h.goi || h.ten} ạ 🌟\n${g ? `Gói học của con còn ${Math.max(0, g.con)} buổi` : "Con chưa có gói học"}${p && p.den ? ` (hiệu lực đến ${vnDate(p.den)})` : ""}.\nĐể con học liền mạch, ba mẹ gia hạn giúp AZ nhé:\n• Gói tháng: 8 buổi = 1.800.000đ (225.000đ/buổi)\n• Gói 3 tháng: 24 buổi = 4.800.000đ (200.000đ/buổi, tiết kiệm 600.000đ)\nBa mẹ chuyển khoản hoặc đóng tại trung tâm 100 Hà Thanh, AZ gửi biên nhận ngay ạ. Cảm ơn ba mẹ!`); });
   $$("[data-bn]").forEach(b => b.onclick = () => { const p = GV.hp.find(x => x._r === +b.dataset.bn), h = GV.hv.find(k => k.id === p.hv) || {ten: p.ten};
@@ -1821,21 +1832,21 @@ function gvHP(B) {
       <div style="display:flex;justify-content:space-between;margin-top:40px;text-align:center"><div>Phụ huynh<br><br><br><br>……………………</div><div>Đại diện AZKid<br><br><br><br>……………………</div></div>`); });
   $$("[data-xp]").forEach(b => b.onclick = async () => { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Chắc chắn?"; return; } if (await gvSend({t: "gv_hp", hp: {del: true, _r: +b.dataset.xp}}, "Đã xoá")) gvRender(); });
 }
-function hpForm(hv, prev) {
-  const h = GV.hv.find(k => k.id === hv), from = prev && prev.den && prev.den > GV.today ? prev.den : GV.today, F = $("#hpf");
-  F.innerHTML = `<div class="card"><h3>Ghi thu học phí · ${esc(h.goi || h.ten)}</h3><div class="grid3">
-    <div><label class="f">Gói</label><select class="in" id="p_goi">${GOI.map((g, i) => `<option value="${i}">${g[0]}</option>`).join("")}</select></div>
-    <div><label class="f">Số tiền</label><input class="in" id="p_tien" inputmode="numeric" value="${GOI[0][1]}"></div>
-    <div><label class="f">Ngày thu</label><input class="in" type="date" id="p_ngay" value="${GV.today}"></div>
-    <div><label class="f">Hiệu lực đến</label><input class="in" type="date" id="p_den" value="${addMonth(from, 1)}"></div>
-    <div><label class="f">Số buổi trong gói</label><input class="in" id="p_sobuoi" inputmode="numeric" value="8"></div>
-    <div><label class="f">Người thu</label><input class="in" id="p_nguoi"></div><div><label class="f">Ghi chú</label><input class="in" id="p_ghichu"></div></div>
+function hpForm(hv, prev, cu) {                                          // cu = sửa dòng đã ghi (vd. điền tiền sau)
+  const h = GV.hv.find(k => k.id === hv) || {ten: cu ? cu.ten : ""}, G = cu && !GOI.some(g => g[0] === cu.goi) ? [[cu.goi || "—", 0, 0, 0], ...GOI] : GOI, c = cu || {goi: G[0][0], tien: 0, ngay: GV.today, den: "", sobuoi: "", nguoi: "", ghichu: ""}, from = prev && prev.den && prev.den > GV.today ? prev.den : GV.today, F = $("#hpf");
+  F.innerHTML = `<div class="card"><h3>${cu ? "Sửa gói học" : "Thêm số buổi"} · ${esc(h.goi || h.ten)}</h3><p class="small muted">Chỉ cần số buổi là lưu được. Số tiền để trống, khi nào chốt thì bấm Sửa để điền.</p><div class="grid3">
+    <div><label class="f">Gói</label><select class="in" id="p_goi">${G.map((g, i) => `<option value="${i}" ${g[0] === c.goi ? "selected" : ""}>${esc(g[0])}</option>`).join("")}</select></div>
+    <div><label class="f">Số buổi trong gói</label><input class="in" id="p_sobuoi" inputmode="numeric" placeholder="vd. 8" value="${c.sobuoi || ""}"></div>
+    <div><label class="f">Số tiền (có thể để sau)</label><input class="in" id="p_tien" inputmode="numeric" value="${c.tien || ""}"></div>
+    <div><label class="f">Ngày thu</label><input class="in" type="date" id="p_ngay" value="${c.ngay}"></div>
+    <div><label class="f">Hiệu lực đến (không bắt buộc)</label><input class="in" type="date" id="p_den" value="${c.den}"></div>
+    <div><label class="f">Người thu</label><input class="in" id="p_nguoi" value="${esc(c.nguoi || "")}"></div><div><label class="f">Ghi chú</label><input class="in" id="p_ghichu" value="${esc(c.ghichu || "")}"></div></div>
     <div class="row" style="margin-top:12px"><button class="btn pri" id="p_save">${I("save")} Lưu</button><button class="btn" id="p_x">Đóng</button></div></div>`;
   F.scrollIntoView({behavior: "smooth"});
-  $("#p_goi").onchange = e => { const g = GOI[+e.target.value]; if (g[1]) $("#p_tien").value = g[1]; if (g[2]) $("#p_den").value = addMonth(from, g[2]); if (g[3]) $("#p_sobuoi").value = g[3]; };
+  $("#p_goi").onchange = e => { const g = G[+e.target.value]; if (g[1]) $("#p_tien").value = g[1]; if (g[2]) $("#p_den").value = addMonth(from, g[2]); if (g[3]) $("#p_sobuoi").value = g[3]; };
   $("#p_x").onclick = () => F.innerHTML = "";
-  $("#p_save").onclick = async () => { $("#p_save").disabled = true;
-    const r = await gvSend({t: "gv_hp", hp: {hv, goi: GOI[+$("#p_goi").value][0], tien: $("#p_tien").value, ngay: $("#p_ngay").value, den: $("#p_den").value, nguoi: $("#p_nguoi").value, ghichu: $("#p_ghichu").value, sobuoi: $("#p_sobuoi").value}}, "Đã ghi học phí ✓");
+  $("#p_save").onclick = async () => { if (!(+$("#p_sobuoi").value > 0) && !/[1-9]/.test($("#p_tien").value)) return toast("Nhập số buổi"); $("#p_save").disabled = true;
+    const r = await gvSend({t: "gv_hp", hp: {...(cu ? {sua: true, _r: cu._r} : {hv}), goi: G[+$("#p_goi").value][0], tien: $("#p_tien").value, ngay: $("#p_ngay").value, den: $("#p_den").value, nguoi: $("#p_nguoi").value, ghichu: $("#p_ghichu").value, sobuoi: $("#p_sobuoi").value}}, "Đã lưu ✓");
     if (r) gvRender(); else $("#p_save").disabled = false; };
 }
 route();
